@@ -2,7 +2,7 @@
 /**
  * Admin Overview Tab (`tab=overview`).
  *
- * Pure status, compliance feed, quick navigation, and live footer preview —
+ * Pure status, compliance feed, quick navigation, and live footer preview,
  * optional feature switches live cleanly under `设置 → 功能`.
  *
  * @var Wenpai_Admin_Settings $settings

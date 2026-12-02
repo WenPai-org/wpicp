@@ -3,7 +3,7 @@
  * Offline prototype generator for WPICP 4.0.
  *
  * Renders real plugin templates via vendored kit helpers across normal, empty,
- * and error states — zero hand-written HTML, zero inline `style` attributes.
+ * and error states: zero hand-written HTML, zero inline `style` attributes.
  *
  * Usage:
  *   php prototypes/wpicp/build.php

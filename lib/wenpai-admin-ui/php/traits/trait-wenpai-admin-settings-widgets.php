@@ -217,7 +217,7 @@ if ( ! trait_exists( 'Wenpai_Admin_Settings_Widgets', false ) ) {
 		 * Repeater control (Track D / E08): existing rows + one empty row;
 		 * each row fieldset + legend「第 N 项」; delete「删除第 N 项」.
 		 * presentation=card wraps the row body with existing .card classes
-		 * (Card composition — never EndpointCard / ModuleCard / StrategyCard).
+		 * (Card composition, never EndpointCard / ModuleCard / StrategyCard).
 		 *
 		 * @param string $id   Field id.
 		 * @param array  $f    Schema.

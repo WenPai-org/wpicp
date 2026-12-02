@@ -176,7 +176,7 @@ trait SettingsFrameworkAuditTrait {
 				'default'     => $defaults['expected_provider_ips'],
 				'label'       => __( '预期接入商服务器 IP / CIDR', 'wpicp' ),
 				'placeholder' => '47.115.120.18, 47.115.120.0/24',
-				'desc'        => __( '定期校验 A / AAAA / CNAME 最终落地 IP，脱离该集合即标记接入不符风险。', 'wpicp' ),
+				'desc'        => __( '定期校验 A / AAAA / CNAME 最终解析 IP，脱离该集合即标记接入不符风险。', 'wpicp' ),
 				'depends_on'  => array(
 					'field' => 'keepalive_enabled',
 					'value' => true,

@@ -377,7 +377,7 @@ if ( 'access' === $wpicp_section ) :
 					<tr>
 						<th scope="col"><?php esc_html_e( '时间', 'wpicp' ); ?></th>
 						<th scope="col"><?php esc_html_e( '目标地址', 'wpicp' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'DNS 落地 IP', 'wpicp' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'DNS 解析 IP', 'wpicp' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'HTTP / 耗时', 'wpicp' ); ?></th>
 						<th scope="col"><?php esc_html_e( '校验结果', 'wpicp' ); ?></th>
 					</tr>
