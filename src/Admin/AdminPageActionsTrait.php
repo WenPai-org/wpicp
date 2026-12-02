@@ -233,10 +233,28 @@ trait AdminPageActionsTrait {
 			$ver
 		);
 
+		$admin_parts = array(
+			'wpicp-admin-core'         => 'assets/js/admin-parts/01-core.js',
+			'wpicp-admin-badges'       => 'assets/js/admin-parts/02-badges.js',
+			'wpicp-admin-certificates' => 'assets/js/admin-parts/03-certificates.js',
+			'wpicp-admin-audit'        => 'assets/js/admin-parts/04-audit.js',
+		);
+		$prev_handle = Wenpai_Admin_Loader::SCRIPT_HANDLE;
+		foreach ( $admin_parts as $part_handle => $part_rel ) {
+			wp_register_script(
+				$part_handle,
+				WPICP_PLUGIN_URL . $part_rel,
+				array( $prev_handle ),
+				$ver,
+				true
+			);
+			$prev_handle = $part_handle;
+		}
+
 		wp_enqueue_script(
 			'wpicp-admin',
 			WPICP_PLUGIN_URL . 'assets/js/admin.js',
-			array( Wenpai_Admin_Loader::SCRIPT_HANDLE ),
+			array_merge( array( Wenpai_Admin_Loader::SCRIPT_HANDLE ), array_keys( $admin_parts ) ),
 			$ver,
 			true
 		);
