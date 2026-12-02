@@ -387,17 +387,17 @@ class AccessMonitor {
 	 * @return array<string, mixed>
 	 */
 	public static function check_homepage_url( $url, array $cfg ) {
-		if ( '' === trim( $url ) || ! function_exists( 'wp_remote_get' ) ) {
+		if ( '' === trim( $url ) || ! function_exists( 'wp_safe_remote_get' ) ) {
 			return self::inspect_homepage_html( '', 0, 0, $cfg );
 		}
 
 		$start    = microtime( true );
-		$response = wp_remote_get(
+		$response = wp_safe_remote_get(
 			$url,
 			array(
 				'timeout'     => 10,
-				'redirection' => 3,
-				'sslverify'   => false,
+				'redirection' => 2,
+				'sslverify'   => true,
 				'user-agent'  => 'WPICP-ComplianceCheck/' . ( defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '4.0.0' ),
 			)
 		);
@@ -433,13 +433,14 @@ class AccessMonitor {
 		$http_code  = 0;
 		$latency_ms = 0;
 		$body       = '';
-		if ( function_exists( 'wp_remote_get' ) ) {
+		if ( function_exists( 'wp_safe_remote_get' ) ) {
 			$start      = microtime( true );
-			$response   = wp_remote_get(
+			$response   = wp_safe_remote_get(
 				$url,
 				array(
 					'timeout'     => 10,
 					'redirection' => 2,
+					'sslverify'   => true,
 					'user-agent'  => 'WordYeah-ComplianceProbe/' . ( defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '4.0.0' ),
 				)
 			);

@@ -187,8 +187,10 @@ class Updater {
 	private function api_request( $endpoint, ?array $body = null ) {
 		$url  = self::API_URL . '/' . ltrim( (string) $endpoint, '/' );
 		$args = array(
-			'timeout' => 10,
-			'headers' => array(
+			'timeout'     => 10,
+			'redirection' => 2,
+			'sslverify'   => true,
+			'headers'     => array(
 				'Accept' => 'application/json',
 			),
 		);
@@ -196,9 +198,9 @@ class Updater {
 		if ( null !== $body ) {
 			$args['headers']['Content-Type'] = 'application/json';
 			$args['body']                    = wp_json_encode( $body );
-			$response                        = wp_remote_post( $url, $args );
+			$response                        = wp_safe_remote_post( $url, $args );
 		} else {
-			$response = wp_remote_get( $url, $args );
+			$response = wp_safe_remote_get( $url, $args );
 		}
 
 		if ( is_wp_error( $response ) ) {

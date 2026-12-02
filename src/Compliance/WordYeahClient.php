@@ -139,7 +139,7 @@ class WordYeahClient {
 		$url     = self::endpoint_url();
 		$now_str = function_exists( 'wp_date' ) ? wp_date( 'Y-m-d H:i' ) : gmdate( 'Y-m-d H:i' );
 
-		if ( ! function_exists( 'wp_remote_get' ) ) {
+		if ( ! function_exists( 'wp_safe_remote_get' ) ) {
 			return array(
 				'ok'           => false,
 				'status'       => 'offline',
@@ -156,12 +156,14 @@ class WordYeahClient {
 			$headers['If-None-Match'] = $cached['etag'];
 		}
 
-		$response = wp_remote_get(
+		$response = wp_safe_remote_get(
 			$url,
 			array(
-				'timeout'    => 10,
-				'headers'    => $headers,
-				'user-agent' => 'WPICP/' . ( defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '4.0.0' ) . '; WordYeah-Client',
+				'timeout'     => 10,
+				'redirection' => 2,
+				'sslverify'   => true,
+				'headers'     => $headers,
+				'user-agent'  => 'WPICP/' . ( defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '4.0.0' ) . '; WordYeah-Client',
 			)
 		);
 
