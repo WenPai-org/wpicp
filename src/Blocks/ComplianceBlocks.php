@@ -55,17 +55,27 @@ class ComplianceBlocks {
 			$ver
 		);
 
+		$block_deps = array(
+			'wp-blocks',
+			'wp-element',
+			'wp-block-editor',
+			'wp-components',
+			'wp-server-side-render',
+			'wp-i18n',
+		);
+
+		wp_register_script(
+			'wpicp-blocks-part-01',
+			WPICP_PLUGIN_URL . 'assets/js/blocks-parts/01-primary-blocks.js',
+			$block_deps,
+			$ver,
+			true
+		);
+
 		wp_register_script(
 			'wpicp-blocks-editor',
 			WPICP_PLUGIN_URL . 'assets/js/blocks.js',
-			array(
-				'wp-blocks',
-				'wp-element',
-				'wp-block-editor',
-				'wp-components',
-				'wp-server-side-render',
-				'wp-i18n',
-			),
+			array_merge( $block_deps, array( 'wpicp-blocks-part-01' ) ),
 			$ver,
 			true
 		);
