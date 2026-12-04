@@ -5,6 +5,7 @@
  * @package WenPai\ICP
  */
 
+use WenPai\ICP\Admin\AdminPage;
 use WenPai\ICP\Compliance\AccessMonitor;
 use WenPai\ICP\Compliance\SiteHealthCheck;
 use WenPai\ICP\Options\SettingsStore;
