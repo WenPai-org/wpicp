@@ -1,0 +1,11 @@
+.git/
+.github/
+.gitignore
+.distignore
+prototypes/
+tests/
+scripts/
+phpcs.xml.dist
+README.md
+*.zip
+.DS_Store
