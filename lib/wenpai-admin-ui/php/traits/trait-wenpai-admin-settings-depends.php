@@ -197,7 +197,7 @@ if ( ! trait_exists( 'Wenpai_Admin_Settings_Depends', false ) ) {
 		 * data-wenpai-dep-hidden' is added when it fails, so the block is right
 		 * without JS. Hand-written blocks only get hide mode on the server; put
 		 * fields with mode=disable|exclude through render_field(). For exclude,
-		 * kit JS disables the block's controls on boot; without JS they would
+		 * kit JS disables the block's controls on boot — without JS they would
 		 * still submit, so hand-written forms must validate server-side anyway.
 		 *
 		 * @param array $depends_on Same shape as the schema key.
