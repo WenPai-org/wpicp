@@ -7,6 +7,7 @@
 
 namespace WenPai\ICP;
 
+use WenPai\ICP\Abilities\AbilitiesRegistrar;
 use WenPai\ICP\Admin\AdminPage;
 use WenPai\ICP\Admin\EditorAudit;
 use WenPai\ICP\Blocks\ComplianceBlocks;
@@ -69,6 +70,7 @@ final class Plugin {
 		Renderer::register_hooks();
 		ComplianceBlocks::register_hooks();
 		AuditController::register_hooks();
+		AbilitiesRegistrar::register_hooks();
 		EditorAudit::register_hooks();
 		AdminPage::register_hooks();
 
