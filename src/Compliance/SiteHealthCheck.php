@@ -247,7 +247,8 @@ class SiteHealthCheck {
 		}
 
 		// 5. Frontend Output Channel Check.
-		$bisheng_on = defined( 'BISHENG_HTML_VERSION' ) || class_exists( 'BishengHtml_Wenpai_Suite' );
+		$bisheng_on = defined( 'BISHENG_VERSION' ) || class_exists( 'Bisheng_Wenpai_Suite' )
+			|| defined( 'BISHENG_HTML_VERSION' ) || class_exists( 'BishengHtml_Wenpai_Suite' );
 		if ( ! empty( $cfg['auto_footer'] ) ) {
 			$style_map = array(
 				'minimal'  => __( '极简文字单行', 'wpicp' ),
@@ -267,7 +268,7 @@ class SiteHealthCheck {
 				'label'  => __( '前台合规输出通道', 'wpicp' ),
 				'value'  => __( '笔笙画布接管', 'wpicp' ),
 				'state'  => 'ok',
-				'detail' => __( '已通过生态契约向笔笙（Bisheng HTML）页脚合规槽同步资质。', 'wpicp' ),
+				'detail' => __( '已通过生态契约向笔笙（Bisheng）页脚合规槽同步资质。', 'wpicp' ),
 			);
 		} else {
 			$checks[] = array(
