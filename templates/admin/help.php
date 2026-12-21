@@ -8,22 +8,44 @@
  * @package WenPai\ICP
  */
 
+use WenPai\ICP\Admin\AdminPage;
 use WenPai\ICP\Plugin;
 
 defined( 'ABSPATH' ) || exit;
 
 $wpicp_whitelabel = ! empty( $display['whitelabel'] ) || ! empty( $display['hide_links'] );
 $wpicp_docs_url   = isset( $display['docs_url'] ) ? trim( (string) $display['docs_url'] ) : '';
-$wpicp_home_url   = isset( $display['help_url'] ) ? trim( (string) $display['help_url'] ) : '';
 if ( '' === $wpicp_docs_url && ! $wpicp_whitelabel ) {
 	$wpicp_docs_url = 'https://wpcy.com/document';
-}
-if ( '' === $wpicp_home_url && ! $wpicp_whitelabel ) {
-	$wpicp_home_url = 'https://wpcy.com/icp';
 }
 $wpicp_docs_host = '' !== $wpicp_docs_url ? (string) wp_parse_url( $wpicp_docs_url, PHP_URL_HOST ) : '';
 if ( '' === $wpicp_docs_host && '' !== $wpicp_docs_url ) {
 	$wpicp_docs_host = 'wpcy.com';
+}
+
+$wpicp_quick_links = array(
+	array(
+		'icon'  => 'settings',
+		'title' => __( '备案设置', 'wpicp' ),
+		'desc'  => __( '维护 ICP、公安网安备案号与页脚展示方式', 'wpicp' ),
+		'href'  => AdminPage::shell_tab_url( $shell, 'settings' ),
+	),
+	array(
+		'icon'  => 'tools',
+		'title' => __( '维护工具', 'wpicp' ),
+		'desc'  => __( '导入导出配置、旧版迁移与恢复默认设置', 'wpicp' ),
+		'href'  => AdminPage::shell_tab_url( $shell, 'tools' ),
+	),
+);
+if ( '' !== $wpicp_docs_url ) {
+	$wpicp_quick_links[] = array(
+		'icon'     => 'external',
+		'title'    => __( '使用文档', 'wpicp' ),
+		'desc'     => __( '查阅备案公示规范、原生区块与排障手册', 'wpicp' ),
+		'href'     => $wpicp_docs_url,
+		'target'   => '_blank',
+		'official' => 'https://wpcy.com/document' === rtrim( $wpicp_docs_url, '/' ),
+	);
 }
 
 $wpicp_reset_doc_html = '' !== $wpicp_docs_url
@@ -36,13 +58,11 @@ $wpicp_reset_doc_html = '' !== $wpicp_docs_url
 
 $wpicp_help_groups = array(
 	array(
-		'title'       => __( '快速上手与全站双向同步', 'wpicp' ),
-		'desc'        => __( '一处维护，核心与生态自动同步', 'wpicp' ),
-		'icon'        => 'shield-check',
-		'collapsible' => true,
-		'open'        => true,
-		'numbered'    => true,
-		'steps'       => array(
+		'title' => __( '快速上手与全站双向同步', 'wpicp' ),
+		'desc'  => __( '一处维护，核心与生态自动同步', 'wpicp' ),
+		'icon'  => 'shield-check',
+		'open'  => true,
+		'steps' => array(
 			array(
 				'title' => __( '填写基础备案与网站登记名称', 'wpicp' ),
 				'body'  => __( '在「备案资质」页填入工信部 ICP 备案号、工信部登记网站名称、公安联网备案号及主办单位法定全称。保存后自动双向同步至 WordPress「设置 → 常规」中的 ICP 备案号选项。', 'wpicp' ),
@@ -58,13 +78,11 @@ $wpicp_help_groups = array(
 		),
 	),
 	array(
-		'title'       => __( '接入商合规保活与无言（WordYeah）远程词库', 'wpicp' ),
-		'desc'        => __( '按天/周低频保活探测与 api.wpcy.com 单向词库同步', 'wpicp' ),
-		'icon'        => 'cloud',
-		'collapsible' => true,
-		'open'        => false,
-		'numbered'    => false,
-		'steps'       => array(
+		'title' => __( '接入商合规保活与无言（WordYeah）远程词库', 'wpicp' ),
+		'desc'  => __( '按天/周低频保活探测与 api.wpcy.com 单向词库同步', 'wpicp' ),
+		'icon'  => 'cloud',
+		'open'  => false,
+		'steps' => array(
 			array(
 				'title' => __( '首页备案自检与接入商子域名保活', 'wpicp' ),
 				'body'  => __( '每日自动检查首页可达性、底部备案号、beian.miit.gov.cn 官方链接与标题一致性。采用多云或 CDN 时，可导出单文件合规保活页部署至原备案接入商内地服务器，由插件按天或按周低频探测 DNS 归属与 HTTP 200 状态。', 'wpicp' ),
@@ -76,13 +94,11 @@ $wpicp_help_groups = array(
 		),
 	),
 	array(
-		'title'       => __( '古腾堡原生区块与传统短代码对照', 'wpicp' ),
-		'desc'        => __( '推荐新站优先使用 4 个原生区块，同时 100% 兼容旧版 12 个短代码', 'wpicp' ),
-		'icon'        => 'copy',
-		'collapsible' => true,
-		'open'        => false,
-		'numbered'    => false,
-		'steps'       => array(
+		'title' => __( '古腾堡原生区块与传统短代码对照', 'wpicp' ),
+		'desc'  => __( '推荐新站优先使用 4 个原生区块，同时 100% 兼容旧版 12 个短代码', 'wpicp' ),
+		'icon'  => 'copy',
+		'open'  => false,
+		'steps' => array(
 			array(
 				'title'     => __( '4 个原生古腾堡动态区块（推荐）', 'wpicp' ),
 				'body_html' => '<p>' . esc_html__( '在区块编辑器或全站编辑（FSE）中直接搜索「文派」即可插入：', 'wpicp' )
@@ -99,13 +115,11 @@ $wpicp_help_groups = array(
 		),
 	),
 	array(
-		'title'       => __( '多站点继承、导入导出与重置说明', 'wpicp' ),
-		'desc'        => __( '安全备份与恢复边界', 'wpicp' ),
-		'icon'        => 'tools',
-		'collapsible' => true,
-		'open'        => false,
-		'numbered'    => false,
-		'steps'       => array(
+		'title' => __( '多站点继承、导入导出与重置说明', 'wpicp' ),
+		'desc'  => __( '安全备份与恢复边界', 'wpicp' ),
+		'icon'  => 'tools',
+		'open'  => false,
+		'steps' => array(
 			array(
 				'title' => __( 'WordPress 多站点网络管理', 'wpicp' ),
 				'body'  => __( '网络管理中心「设置 → 备案」可配置全网默认备案与徽章；开启「允许子站点覆盖网络配置」后，各子站可单独填写自身主体与备案号。', 'wpicp' ),
@@ -118,24 +132,6 @@ $wpicp_help_groups = array(
 	),
 );
 
-$wpicp_help_links = array();
-if ( '' !== $wpicp_docs_url ) {
-	$wpicp_help_links[] = array(
-		'label'    => __( '在线文档中心', 'wpicp' ),
-		'href'     => $wpicp_docs_url,
-		'new_tab'  => true,
-		'official' => 'https://wpcy.com/document' === rtrim( $wpicp_docs_url, '/' ),
-	);
-}
-if ( '' !== $wpicp_home_url ) {
-	$wpicp_help_links[] = array(
-		'label'    => __( '产品主页', 'wpicp' ),
-		'href'     => $wpicp_home_url,
-		'new_tab'  => true,
-		'official' => 'https://wpcy.com/icp' === rtrim( $wpicp_home_url, '/' ),
-	);
-}
-
 $wpicp_diagnostics = Plugin::diagnostics_card();
 
 Wenpai_Admin_Shell::open( $shell );
@@ -146,27 +142,15 @@ Wenpai_Admin_Shell::page_head(
 ?>
 <div class="wenpai-stack">
 <?php
-if ( method_exists( 'Wenpai_Admin_UI', 'help_page' ) ) {
-	Wenpai_Admin_UI::help_page(
-		array(
-			'slug'        => 'wpicp',
-			'whitelabel'  => $wpicp_whitelabel,
-			'wrap'        => false,
-			'groups'      => $wpicp_help_groups,
-			'links'       => $wpicp_help_links,
-			'diagnostics' => $wpicp_diagnostics,
-		)
-	);
-} else {
-	Wenpai_Admin_UI::card_open();
-	Wenpai_Admin_UI::help(
-		array(
-			'groups' => $wpicp_help_groups,
-			'links'  => $wpicp_help_links,
-		)
-	);
-	Wenpai_Admin_UI::card_close();
-}
+Wenpai_Admin_UI::help_page(
+	array(
+		'slug'        => 'wpicp',
+		'whitelabel'  => $wpicp_whitelabel,
+		'quick_links' => $wpicp_quick_links,
+		'groups'      => $wpicp_help_groups,
+		'diagnostics' => $wpicp_diagnostics,
+	)
+);
 
 if ( method_exists( 'Wenpai_Admin_UI', 'affiliated_plugins' ) ) {
 	Wenpai_Admin_UI::affiliated_plugins(

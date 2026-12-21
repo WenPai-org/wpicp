@@ -167,7 +167,14 @@ require $plugin_root . '/templates/admin/help.php';
 $help_normal_html = (string) ob_get_clean();
 
 wpicp_assert(
-	false !== strpos( $help_normal_html, '文派联属插件' )
+	array() === $shell['links']
+	&& '使用文档' === $shell['doc_label']
+	&& false !== strpos( $help_normal_html, 'wenpai-help-page' )
+	&& false !== strpos( $help_normal_html, 'wenpai-quick-bar' )
+	&& false === strpos( $help_normal_html, 'is-numbered' )
+	&& false === strpos( $help_normal_html, '在线文档中心' )
+	&& false === strpos( $help_normal_html, '产品主页' )
+	&& false !== strpos( $help_normal_html, '文派联属插件' )
 	&& false !== strpos( $help_normal_html, '文派叶子' )
 	&& false !== strpos( $help_normal_html, '文派心思' )
 	&& false !== strpos( $help_normal_html, '笔笙编辑器' )
@@ -177,7 +184,7 @@ wpicp_assert(
 	&& false === strpos( $help_normal_html, '文派字库' )
 	&& false !== strpos( $help_normal_html, '环境与支持信息' )
 	&& false !== strpos( $help_normal_html, 'wpcy.com' ),
-	'Help tab renders affiliated_plugins strictly limited to wp-china-yes, wpmind, bisheng plus D-54 diagnostics card'
+	'Help tab uses unified Wenpai_Admin_UI::help_page() (quick_bar, dotless FAQs, D-54 diagnostics, zero duplicate links), D-53 clean footer, and affiliated_plugins limited to wp-china-yes, wpmind, bisheng'
 );
 
 // Apply white-label override with whitelabel=true (no custom URL overrides).

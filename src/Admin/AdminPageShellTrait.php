@@ -411,14 +411,6 @@ trait AdminPageShellTrait {
 			'help'     => $url_for( 'help' ),
 		);
 
-		$footer_links = array();
-		if ( '' !== $display['help_url'] ) {
-			$footer_links[] = array(
-				'url'   => $display['help_url'],
-				'label' => __( '产品主页', 'wpicp' ),
-			);
-		}
-
 		return array(
 			'slug'               => 'wpicp',
 			'name'               => $display['brand'],
@@ -437,7 +429,7 @@ trait AdminPageShellTrait {
 			'version'            => self::footer_plugin_name( $display ) . ' ' . $ver,
 			'doc_url'            => $display['docs_url'],
 			'doc_label'          => __( '使用文档', 'wpicp' ),
-			'links'              => $footer_links,
+			'links'              => array(),
 		);
 	}
 }
