@@ -65,8 +65,9 @@ class AdminPage {
 
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 
+		add_action( 'admin_init', array( __CLASS__, 'register_plugin_links' ), 5 );
+
 		if ( defined( 'WPICP_PLUGIN_BASENAME' ) ) {
-			add_filter( 'plugin_action_links_' . WPICP_PLUGIN_BASENAME, array( __CLASS__, 'filter_action_links' ) );
 			add_filter( 'network_admin_plugin_action_links_' . WPICP_PLUGIN_BASENAME, array( __CLASS__, 'filter_network_action_links' ) );
 		}
 	}

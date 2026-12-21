@@ -181,25 +181,23 @@ trait AdminPageShellTrait {
 	}
 
 	/**
-	 * Add quick links on `plugins.php`.
+	 * Register standardized WordPress Plugins list (`plugins.php`) action and row meta links.
 	 *
-	 * @param string[] $links Existing action links.
-	 * @return string[]
+	 * @return void
 	 */
-	public static function filter_action_links( $links ) {
-		if ( ! is_array( $links ) ) {
-			$links = array();
+	public static function register_plugin_links() {
+		if ( ! defined( 'WPICP_PLUGIN_FILE' ) || ! class_exists( 'Wenpai_Admin_Shell', false ) ) {
+			return;
 		}
-		$cfg     = SettingsStore::effective();
-		$set_url = self::tab_url( 'settings', false );
-		$custom  = array(
-			'settings' => '<a href="' . esc_url( $set_url ) . '">' . esc_html__( '设置', 'wpicp' ) . '</a>',
+		\Wenpai_Admin_Shell::register_plugin_links(
+			WPICP_PLUGIN_FILE,
+			array(
+				'slug'         => 'wpicp',
+				'menu_slug'    => 'wpicp',
+				'homepage_url' => 'https://wpcy.com/icp',
+				'docs_url'     => 'https://wpcy.com/document',
+			)
 		);
-		if ( SettingsStore::module_enabled( 'module_access', $cfg ) || SettingsStore::module_enabled( 'module_adlaw', $cfg ) ) {
-			$audit_url       = self::tab_url( 'audit', false );
-			$custom['audit'] = '<a href="' . esc_url( $audit_url ) . '">' . esc_html__( '巡检', 'wpicp' ) . '</a>';
-		}
-		return array_merge( $custom, $links );
 	}
 
 	/**

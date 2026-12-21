@@ -1,13 +1,13 @@
 <?php
 /**
- * Plugin Name:       WPICP
+ * Plugin Name:       文派备案
  * Plugin URI:        https://wpcy.com/icp
- * Description:       中国站点一站式备案资质公示、电子证照信任徽章与离线《广告法》内容合规巡检中枢。
+ * Description:       文派备案（WPICP）：中国站点一站式 ICP 与公安网安备案公示、电子证照信任徽章与离线《广告法》内容合规巡检中枢。
  * Version:           4.0.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
- * Author:            WenPai
- * Author URI:        https://wpcy.com/icp
+ * Author:            文派开源
+ * Author URI:        https://wpcy.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       wpicp

@@ -108,7 +108,7 @@ $expected_methods = array(
 	'handle_network_save',
 	'handle_export_keepalive_html',
 	'enqueue_assets',
-	'filter_action_links',
+	'register_plugin_links',
 	'filter_network_action_links',
 	'get_settings_instance',
 	'normalize_tab',
