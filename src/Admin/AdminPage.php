@@ -45,6 +45,14 @@ class AdminPage {
 	 * @return void
 	 */
 	public static function register_hooks() {
+		if ( function_exists( 'is_admin' ) && ! is_admin()
+			&& ( ! function_exists( 'wp_doing_ajax' ) || ! wp_doing_ajax() )
+			&& ( ! defined( 'REST_REQUEST' ) || ! REST_REQUEST )
+			&& ( ! defined( 'WP_CLI' ) || ! WP_CLI )
+		) {
+			return;
+		}
+
 		self::$site_settings = SettingsStore::register_framework( SettingsStore::OPTION_SITE );
 		if ( function_exists( 'is_multisite' ) && is_multisite() ) {
 			self::$network_settings = SettingsStore::register_framework( SettingsStore::OPTION_NETWORK );
