@@ -23,33 +23,117 @@ trait AdminPageShellTrait {
 	/**
 	 * Resolve suite-wide display metadata via `wenpai_plugin_display` white-label contract.
 	 *
-	 * @return array{brand:string, plugin_name:string, help_url:string, feedback_url:string, docs_url:string, news_feed_url:string}
+	 * @return array{
+	 *     brand:string,
+	 *     plugin_name:string,
+	 *     homepage_url:string,
+	 *     help_url:string,
+	 *     feedback_url:string,
+	 *     docs_url:string,
+	 *     news_feed_url:string,
+	 *     whitelabel:bool,
+	 *     hide_links:bool
+	 * }
 	 */
 	public static function display_meta() {
-		$defaults = array(
-			'brand'         => __( '文派备案', 'wpicp' ),
+		$default_brand = __( '文派备案', 'wpicp' );
+		$defaults      = array(
+			'brand'         => $default_brand,
 			'plugin_name'   => 'WPICP',
+			'homepage_url'  => 'https://wpcy.com/icp',
 			'help_url'      => 'https://wpcy.com/icp',
 			'feedback_url'  => 'https://wpcy.com/support',
 			'docs_url'      => 'https://wpcy.com/document',
 			'news_feed_url' => 'https://wptea.com/wp-json/wp/v2/posts',
+			'whitelabel'    => false,
+			'hide_links'    => false,
 		);
 
 		$filtered = function_exists( 'apply_filters' )
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared WenPai suite display contract.
 			? apply_filters( 'wenpai_plugin_display', $defaults, 'wpicp' )
 			: $defaults;
 
 		if ( ! is_array( $filtered ) ) {
-			return $defaults;
+			$filtered = $defaults;
 		}
 
-		foreach ( $defaults as $k => $v ) {
-			if ( empty( $filtered[ $k ] ) || ! is_string( $filtered[ $k ] ) ) {
-				$filtered[ $k ] = $v;
+		$merged = array_merge( $defaults, $filtered );
+
+		$brand       = isset( $merged['brand'] ) && is_scalar( $merged['brand'] ) && '' !== trim( (string) $merged['brand'] )
+			? trim( (string) $merged['brand'] )
+			: $default_brand;
+		$plugin_name = isset( $merged['plugin_name'] ) && is_scalar( $merged['plugin_name'] ) && '' !== trim( (string) $merged['plugin_name'] )
+			? trim( (string) $merged['plugin_name'] )
+			: 'WPICP';
+
+		$const_wl   = ( defined( 'WPCY_WHITELABEL' ) && (bool) constant( 'WPCY_WHITELABEL' ) )
+			|| ( defined( 'WPCY_WHITELABEL_HIDE_LINKS' ) && (bool) constant( 'WPCY_WHITELABEL_HIDE_LINKS' ) );
+		$hide_links = ! empty( $merged['hide_links'] ) || ! empty( $merged['whitelabel'] ) || $const_wl;
+		$whitelabel = $hide_links;
+
+		$homepage_url = isset( $merged['homepage_url'] ) && is_scalar( $merged['homepage_url'] ) ? trim( (string) $merged['homepage_url'] ) : '';
+		$help_url     = isset( $merged['help_url'] ) && is_scalar( $merged['help_url'] ) ? trim( (string) $merged['help_url'] ) : '';
+		if ( $homepage_url !== $defaults['homepage_url'] && $help_url === $defaults['help_url'] ) {
+			$help_url = $homepage_url;
+		} elseif ( $help_url !== $defaults['help_url'] && $homepage_url === $defaults['homepage_url'] ) {
+			$homepage_url = $help_url;
+		}
+		$docs_url     = isset( $merged['docs_url'] ) && is_scalar( $merged['docs_url'] ) ? trim( (string) $merged['docs_url'] ) : '';
+		$feedback_url = isset( $merged['feedback_url'] ) && is_scalar( $merged['feedback_url'] ) ? trim( (string) $merged['feedback_url'] ) : '';
+		$news_url     = isset( $merged['news_feed_url'] ) && is_scalar( $merged['news_feed_url'] ) ? trim( (string) $merged['news_feed_url'] ) : '';
+
+		if ( $hide_links ) {
+			if ( $homepage_url === $defaults['homepage_url'] ) {
+				$homepage_url = '';
+			}
+			if ( $help_url === $defaults['help_url'] ) {
+				$help_url = '';
+			}
+			if ( $docs_url === $defaults['docs_url'] ) {
+				$docs_url = '';
+			}
+			if ( $feedback_url === $defaults['feedback_url'] ) {
+				$feedback_url = '';
+			}
+			if ( $news_url === $defaults['news_feed_url'] ) {
+				$news_url = '';
 			}
 		}
 
-		return $filtered;
+		return array(
+			'brand'         => $brand,
+			'plugin_name'   => $plugin_name,
+			'homepage_url'  => $homepage_url,
+			'help_url'      => $help_url,
+			'feedback_url'  => $feedback_url,
+			'docs_url'      => $docs_url,
+			'news_feed_url' => $news_url,
+			'whitelabel'    => $whitelabel,
+			'hide_links'    => $hide_links,
+		);
+	}
+
+	/**
+	 * Resolve white-label-safe plugin name for footer and diagnostics summaries (D-53).
+	 *
+	 * @param array<string, mixed>|null $display Optional resolved display metadata.
+	 * @return string
+	 */
+	public static function footer_plugin_name( ?array $display = null ) {
+		$meta          = is_array( $display ) ? $display : self::display_meta();
+		$default_brand = __( '文派备案', 'wpicp' );
+		$plugin_name   = isset( $meta['plugin_name'] ) && is_scalar( $meta['plugin_name'] ) && '' !== trim( (string) $meta['plugin_name'] )
+			? trim( (string) $meta['plugin_name'] )
+			: 'WPICP';
+		$brand         = isset( $meta['brand'] ) && is_scalar( $meta['brand'] ) && '' !== trim( (string) $meta['brand'] )
+			? trim( (string) $meta['brand'] )
+			: $default_brand;
+
+		if ( ! empty( $meta['whitelabel'] ) && 'WPICP' === $plugin_name && $brand !== $default_brand ) {
+			return $brand;
+		}
+		return $plugin_name;
 	}
 
 	/**
@@ -327,6 +411,14 @@ trait AdminPageShellTrait {
 			'help'     => $url_for( 'help' ),
 		);
 
+		$footer_links = array();
+		if ( '' !== $display['help_url'] ) {
+			$footer_links[] = array(
+				'url'   => $display['help_url'],
+				'label' => __( '产品主页', 'wpicp' ),
+			);
+		}
+
 		return array(
 			'slug'               => 'wpicp',
 			'name'               => $display['brand'],
@@ -341,15 +433,11 @@ trait AdminPageShellTrait {
 			'feedback_url'       => $display['feedback_url'],
 			'feedback_label'     => __( '反馈', 'wpicp' ),
 			'feedback_icon_html' => $ico( 'feedback' ),
-			'version'            => $display['plugin_name'] . ' ' . $ver,
+			'whitelabel'         => ! empty( $display['whitelabel'] ),
+			'version'            => self::footer_plugin_name( $display ) . ' ' . $ver,
 			'doc_url'            => $display['docs_url'],
 			'doc_label'          => __( '使用文档', 'wpicp' ),
-			'links'              => array(
-				array(
-					'url'   => $display['help_url'],
-					'label' => __( '产品主页', 'wpicp' ),
-				),
-			),
+			'links'              => $footer_links,
 		);
 	}
 }

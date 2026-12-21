@@ -11,6 +11,7 @@
 
 namespace WenPai\ICP\Compliance;
 
+use WenPai\ICP\Admin\AdminPage;
 use WenPai\ICP\Options\SettingsStore;
 use Wenpai_Admin_Capability;
 use Wenpai_Admin_Menu;
@@ -94,13 +95,16 @@ class WpmindReviewer {
 	}
 
 	/**
-	 * Resolve WPMind settings URL through `Wenpai_Admin_Menu::url()` when available.
+	 * Resolve WPMind settings URL through `Wenpai_Admin_Menu::plugin_url()` when available.
 	 *
 	 * @return string
 	 */
 	public static function wpmind_settings_url() {
 		if ( class_exists( 'Wenpai_Admin_Menu', false ) ) {
-			return Wenpai_Admin_Menu::url( 'wpmind' );
+			if ( method_exists( 'Wenpai_Admin_Menu', 'plugin_url' ) ) {
+				return (string) Wenpai_Admin_Menu::plugin_url( 'wpmind' );
+			}
+			return (string) Wenpai_Admin_Menu::url( 'wpmind' );
 		}
 		if ( function_exists( 'admin_url' ) ) {
 			return admin_url( 'options-general.php?page=wpmind' );
@@ -114,12 +118,15 @@ class WpmindReviewer {
 	 * @return array<string, mixed>
 	 */
 	public static function capability_args() {
+		$display   = class_exists( AdminPage::class ) ? AdminPage::display_meta() : array( 'hide_links' => false );
+		$learn_url = ! empty( $display['hide_links'] ) ? '' : 'https://wpcy.com/mind';
+
 		return array(
 			'plugin'           => self::WPMIND_PLUGIN_FILE,
 			'slot'             => 'wpicp-mind-adlaw',
 			'product'          => __( '文派心思', 'wpicp' ),
 			'available'        => array( __CLASS__, 'is_wpmind_available' ),
-			'learn_url'        => 'https://wpcy.com/mind',
+			'learn_url'        => $learn_url,
 			'settings_url'     => self::wpmind_settings_url(),
 			'hint_missing'     => __( '推荐', 'wpicp' ),
 			'available_status' => array(

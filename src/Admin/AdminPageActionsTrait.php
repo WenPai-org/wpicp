@@ -197,16 +197,29 @@ trait AdminPageActionsTrait {
 	/**
 	 * Enqueue kit CSS/JS, media modal, and WPICP admin script on WPICP admin pages only.
 	 *
+	 * Works both standalone (`options-general.php?page=wpicp`), grouped under the WPCY parent menu
+	 * (`admin.php?page=wpicp`), and in Network Admin (`settings.php?page=wpicp`), without leaking
+	 * WPICP assets onto sibling WenPai plugin screens.
+	 *
+	 * @param string $hook_suffix Optional WordPress admin hook suffix.
 	 * @return void
 	 */
-	public static function enqueue_assets() {
+	public static function enqueue_assets( $hook_suffix = '' ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only page routing check.
-		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( (string) $_GET['page'] ) ) : '';
-		if ( '' === $page || ! class_exists( 'Wenpai_Admin_Menu', false ) || ! Wenpai_Admin_Menu::owns_page( $page ) ) {
+		$page    = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( (string) $_GET['page'] ) ) : '';
+		$is_page = in_array( $page, array( 'wpicp', 'wpicp_license_settings' ), true );
+		if ( ! $is_page && is_string( $hook_suffix ) && '' !== $hook_suffix ) {
+			$expected_hook = class_exists( 'Wenpai_Admin_Menu', false ) ? Wenpai_Admin_Menu::hook( 'wpicp' ) : '';
+			$is_page       = ( '' !== $expected_hook && $hook_suffix === $expected_hook )
+				|| '_page_wpicp' === substr( $hook_suffix, -11 );
+		}
+		if ( ! $is_page ) {
 			return;
 		}
 
-		Wenpai_Admin_Loader::enqueue( array( 'body' => 'wpicp-admin' ) );
+		if ( class_exists( 'Wenpai_Admin_Loader', false ) ) {
+			Wenpai_Admin_Loader::enqueue( array( 'body' => 'wpicp-admin' ) );
+		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab check.
 		$tab = isset( $_GET['tab'] ) ? self::normalize_tab( wp_unslash( (string) $_GET['tab'] ) ) : 'overview';

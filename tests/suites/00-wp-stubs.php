@@ -321,3 +321,54 @@ function do_test_shortcode( $tag, $atts = array() ) {
 	}
 	return call_user_func( $GLOBALS['_test_shortcodes'][ $tag ], $atts );
 }
+
+$GLOBALS['_test_enqueued_styles']  = array();
+$GLOBALS['_test_enqueued_scripts'] = array();
+$GLOBALS['_test_registered_scripts'] = array();
+
+function plugins_url( $path = '', $plugin = '' ) {
+	unset( $plugin );
+	return 'https://example.com/wp-content/plugins/wpicp/' . ltrim( (string) $path, '/' );
+}
+function wp_register_style( $handle, $src = '', $deps = array(), $ver = false ) {
+	unset( $handle, $src, $deps, $ver );
+	return true;
+}
+function wp_enqueue_style( $handle, $src = '', $deps = array(), $ver = false ) {
+	unset( $src, $deps, $ver );
+	$GLOBALS['_test_enqueued_styles'][] = (string) $handle;
+}
+function wp_register_script( $handle, $src = '', $deps = array(), $ver = false, $in_footer = false ) {
+	unset( $src, $deps, $ver, $in_footer );
+	$GLOBALS['_test_registered_scripts'][] = (string) $handle;
+	return true;
+}
+function wp_enqueue_script( $handle, $src = '', $deps = array(), $ver = false, $in_footer = false ) {
+	unset( $src, $deps, $ver, $in_footer );
+	$GLOBALS['_test_enqueued_scripts'][] = (string) $handle;
+}
+function wp_localize_script( $handle, $object_name, $l10n ) {
+	unset( $handle, $object_name, $l10n );
+	return true;
+}
+function wp_create_nonce( $action = -1 ) {
+	return 'nonce_' . sanitize_key( (string) $action );
+}
+function add_options_page( $page_title, $menu_title, $capability, $menu_slug, $cb = '' ) {
+	unset( $page_title, $menu_title, $capability, $cb );
+	return 'settings_page_' . sanitize_key( (string) $menu_slug );
+}
+function add_menu_page( $page_title, $menu_title, $capability, $menu_slug, $cb = '', $icon = '', $pos = null ) {
+	unset( $page_title, $menu_title, $capability, $cb, $icon, $pos );
+	return 'toplevel_page_' . sanitize_key( (string) $menu_slug );
+}
+function add_submenu_page( $parent_slug, $page_title, $menu_title, $capability, $menu_slug, $cb = '' ) {
+	unset( $page_title, $menu_title, $capability, $cb );
+	return sanitize_key( (string) $parent_slug ) . '_page_' . sanitize_key( (string) $menu_slug );
+}
+function esc_html_e( $s ) {
+	echo esc_html( $s );
+}
+function esc_attr_e( $s ) {
+	echo esc_attr( $s );
+}

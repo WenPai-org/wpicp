@@ -53,6 +53,7 @@ function wpicp_assert( $cond, $label ) {
 
 require __DIR__ . '/suites/01-scanner-migration-shortcodes.php';
 require __DIR__ . '/suites/02-modules-wpmind.php';
+require __DIR__ . '/suites/03-l0-diagnostics-v015.php';
 
 if ( $failed > 0 ) {
 	fwrite( STDERR, "FAILED: {$failed} failed, {$passed} passed\n" );
