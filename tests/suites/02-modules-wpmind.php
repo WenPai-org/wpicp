@@ -100,7 +100,7 @@ if ( \WenPai\ICP\Media\CertificateWatermark::gd_available() ) {
 	);
 } else {
 	wpicp_assert(
-		false !== strpos( $wm_certs_html, 'https://example.com/wp-content/uploads/42-' )
+		false !== strpos( $wm_certs_html, 'https://example.com/uploads/img-42-full.png' )
 		&& false !== strpos( $wm_certs_html, 'data-wpicp-anti-save="1"' ),
 		'Certificate gallery falls back cleanly to attachment URL when GD is unavailable and sets anti-save attribute'
 	);
