@@ -18,3 +18,7 @@ README.md
 *.zip
 *.sha256
 .DS_Store
+AGENTS.md
+CHANGELOG.md
+SECURITY.md
+wenpai-plugin.json
