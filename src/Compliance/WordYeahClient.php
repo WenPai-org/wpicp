@@ -139,6 +139,22 @@ class WordYeahClient {
 		$url     = self::endpoint_url();
 		$now_str = function_exists( 'wp_date' ) ? wp_date( 'Y-m-d H:i' ) : gmdate( 'Y-m-d H:i' );
 
+		if ( class_exists( '\WenPai\PluginCore\Ecosystem\EcoServiceGuard' ) ) {
+			$eco_guard = new \WenPai\PluginCore\Ecosystem\EcoServiceGuard(
+				'wpicp',
+				array( 'wpbridge_updates', 'wpcy_icp_compliance' )
+			);
+			if ( ! $eco_guard->is_service_enabled( 'wpcy_icp_compliance' ) ) {
+				return array(
+					'ok'           => false,
+					'status'       => 'disabled',
+					'version'      => '' !== $cached['version'] ? $cached['version'] : self::BUILTIN_VER,
+					'remote_count' => count( $cached['terms'] ),
+					'message'      => __( '生态服务已停用云端合规词库同步，当前仅使用随包离线基础词库。', 'wpicp' ),
+				);
+			}
+		}
+
 		if ( ! function_exists( 'wp_safe_remote_get' ) ) {
 			return array(
 				'ok'           => false,
