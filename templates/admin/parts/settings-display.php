@@ -5,7 +5,9 @@
  * @package WenPai\ICP
  */
 
+use WenPai\ICP\Admin\MultisiteUI;
 use WenPai\ICP\Frontend\Renderer;
+use WenPai\ICP\Options\MultisiteStore;
 
 defined( 'ABSPATH' ) || exit;
 ?>
@@ -23,6 +25,9 @@ defined( 'ABSPATH' ) || exit;
 	?>
 	<input type="hidden" name="_wpicp_section" value="display">
 	<input type="hidden" name="_wpicp_mode" value="<?php echo esc_attr( $wpicp_mode ); ?>">
+	<?php if ( $wpicp_is_network ) : ?>
+		<input type="hidden" name="_wenpai_lock_scope" value="display">
+	<?php endif; ?>
 
 	<?php
 	$wpicp_stage_controls = '<div class="wenpai-head-actions">'
@@ -91,10 +96,10 @@ defined( 'ABSPATH' ) || exit;
 			'tile'  => false,
 		)
 	);
-	$settings->render_field( 'auto_footer' );
-	$settings->render_field( 'footer_style' );
-	$settings->render_field( 'footer_align' );
-	$settings->render_field( 'footer_separator' );
+	MultisiteUI::render_field( $settings, 'auto_footer', $wpicp_is_network );
+	MultisiteUI::render_field( $settings, 'footer_style', $wpicp_is_network );
+	MultisiteUI::render_field( $settings, 'footer_align', $wpicp_is_network );
+	MultisiteUI::render_field( $settings, 'footer_separator', $wpicp_is_network );
 	?>
 	<div<?php echo Wenpai_Admin_UI::mode_attrs( 'simple' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- safe kit attribute helper. ?>>
 		<?php
@@ -125,10 +130,19 @@ defined( 'ABSPATH' ) || exit;
 				'tile'  => false,
 			)
 		);
-		$settings->render_field( 'footer_items' );
-		$settings->render_field( 'custom_css_class' );
+		MultisiteUI::render_field( $settings, 'footer_items', $wpicp_is_network );
+		MultisiteUI::render_field( $settings, 'custom_css_class', $wpicp_is_network );
 		if ( $wpicp_is_network ) {
 			$settings->render_field( 'allow_subsite_override' );
+			echo '<input type="hidden" name="_wenpai_hide_subsite_menu_present" value="1">';
+			if ( method_exists( 'Wenpai_Admin_UI', 'network_hide_subsite_menu_row' ) ) {
+				Wenpai_Admin_UI::network_hide_subsite_menu_row(
+					array(
+						'name'    => '_wenpai_hide_subsite_menu',
+						'checked' => MultisiteStore::is_subsite_menu_hidden(),
+					)
+				);
+			}
 		}
 		Wenpai_Admin_UI::card_foot(
 			array(
