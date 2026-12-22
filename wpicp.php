@@ -43,6 +43,10 @@ $wpicp_kit_load = WPICP_PLUGIN_DIR . 'lib/wenpai-admin-ui/php/load.php';
 if ( is_readable( $wpicp_kit_load ) ) {
 	require_once $wpicp_kit_load;
 }
+$wpicp_core_load = WPICP_PLUGIN_DIR . 'lib/wenpai-admin-ui/core/load.php';
+if ( is_readable( $wpicp_core_load ) ) {
+	require_once $wpicp_core_load;
+}
 
 spl_autoload_register(
 	static function ( $class_name ) {
@@ -89,7 +93,12 @@ register_deactivation_hook(
 	static function () {
 		wp_clear_scheduled_hook( 'wpicp_daily_status_check' );
 		wp_clear_scheduled_hook( 'wpicp_weekly_compliance_check' );
+		wp_clear_scheduled_hook( 'wenpai_core_usage_beacon_wpicp' );
 	}
 );
 
 add_action( 'plugins_loaded', array( \WenPai\ICP\Plugin::class, 'boot' ), 10 );
+
+if ( defined( 'WP_CLI' ) && WP_CLI && class_exists( 'WP_CLI' ) ) {
+	\WP_CLI::add_command( 'wpicp demo', \WenPai\ICP\Demo\DemoCliCommand::class );
+}

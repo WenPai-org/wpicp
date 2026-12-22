@@ -7,6 +7,7 @@
 
 namespace WenPai\ICP\Admin;
 
+use WenPai\ICP\Options\MultisiteStore;
 use WenPai\ICP\Options\SettingsStore;
 use Wenpai_Admin_Icons;
 use Wenpai_Admin_Menu;
@@ -142,7 +143,7 @@ trait AdminPageShellTrait {
 	 * @return void
 	 */
 	public static function register_site_menu() {
-		if ( ! class_exists( 'Wenpai_Admin_Menu', false ) ) {
+		if ( ! class_exists( 'Wenpai_Admin_Menu', false ) || MultisiteStore::should_hide_subsite_menu() ) {
 			return;
 		}
 		$display = self::display_meta();
