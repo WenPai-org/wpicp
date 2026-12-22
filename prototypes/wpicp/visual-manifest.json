@@ -1,0 +1,21 @@
+{
+  "plugin": "wpicp",
+  "widths": [1280, 390],
+  "pages": [
+    { "id": "overview", "state": "ok", "path": "overview.html" },
+    { "id": "overview", "state": "empty", "path": "overview-empty.html" },
+    { "id": "overview", "state": "error", "path": "overview-error.html" },
+    { "id": "filing", "state": "simple", "path": "filing.html" },
+    { "id": "filing", "state": "advanced", "path": "filing-advanced.html?mode=advanced" },
+    { "id": "badges", "state": "presets", "path": "badges.html" },
+    { "id": "badges", "state": "custom", "path": "badges-custom.html?section=custom" },
+    { "id": "badges", "state": "certificates", "path": "badges-certificates.html?section=certificates" },
+    { "id": "display", "state": "simple", "path": "display.html" },
+    { "id": "display", "state": "advanced", "path": "display-advanced.html?mode=advanced" },
+    { "id": "settings", "state": "modules", "path": "settings-modules.html?section=modules" },
+    { "id": "audit", "state": "access", "path": "audit.html" },
+    { "id": "audit", "state": "adlaw", "path": "audit-adlaw.html?section=adlaw" },
+    { "id": "tools", "state": "ok", "path": "tools.html" },
+    { "id": "help", "state": "ok", "path": "help.html" }
+  ]
+}
