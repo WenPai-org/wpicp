@@ -10,6 +10,7 @@ namespace WenPai\ICP;
 use WenPai\ICP\Abilities\AbilitiesRegistrar;
 use WenPai\ICP\Admin\AdminPage;
 use WenPai\ICP\Admin\EditorAudit;
+use WenPai\ICP\Admin\Telemetry;
 use WenPai\ICP\Blocks\ComplianceBlocks;
 use WenPai\ICP\Compliance\AccessMonitor;
 use WenPai\ICP\Compliance\AdLawScanner;
@@ -19,6 +20,7 @@ use WenPai\ICP\Compliance\WpmindReviewer;
 use WenPai\ICP\Frontend\Renderer;
 use WenPai\ICP\Media\CertificateWatermark;
 use WenPai\ICP\Migration\LegacyMigrator;
+use WenPai\ICP\Options\MultisiteStore;
 use WenPai\ICP\Options\SettingsStore;
 use WenPai\ICP\Rest\AuditController;
 
@@ -73,7 +75,8 @@ final class Plugin {
 		AbilitiesRegistrar::register_hooks();
 		EditorAudit::register_hooks();
 		AdminPage::register_hooks();
-
+		MultisiteStore::register_cleanup_hook();
+		Telemetry::init();
 		self::register_suite_contracts();
 
 		if ( defined( 'WPICP_PLUGIN_BASENAME' ) && defined( 'WPICP_VERSION' ) ) {
@@ -95,27 +98,18 @@ final class Plugin {
 	/**
 	 * Register suite-wide filter contracts consumed by WP-China-Yes and Bisheng HTML.
 	 *
-	 * Contracts:
-	 *  1. `wenpai_plugin_display`         (consumed in `AdminPage::display_meta()`)
-	 *  2. `wpcy_service_status`           (populates `$status['wpicp']` and legacy `$status['compliance']`)
-	 *  3. `wenpai_site_diagnostics`       (and `wenpai_admin_ui_site_diagnostics`, secret-free D-54 diagnostics)
-	 *  4. `wenpai_site_compliance`        (single source of truth for Bisheng HTML & themes)
-	 *  5. `wenpai_ad_law_scan`            (registered in `AdLawScanner::register()`)
-	 *  6. `wpmind_ecosystem_integrations` (registers active semantic review integration in WPMind)
-	 *
 	 * @return void
 	 */
 	public static function register_suite_contracts() {
 		if ( ! function_exists( 'add_filter' ) ) {
 			return;
 		}
-
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared WenPai suite contract.
-		add_filter( 'wpcy_service_status', array( __CLASS__, 'filter_wpcy_service_status' ), 10, 2 );
+		add_filter( 'wpcy_service_status', array( __CLASS__, 'filter_wpcy_service_status' ), 20, 2 );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared WenPai suite diagnostics contract (D-54).
-		add_filter( 'wenpai_site_diagnostics', array( __CLASS__, 'filter_site_diagnostics' ), 10, 1 );
+		add_filter( 'wenpai_site_diagnostics', array( __CLASS__, 'filter_site_diagnostics' ), 20, 1 );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared WenPai suite diagnostics alias (D-54).
-		add_filter( 'wenpai_admin_ui_site_diagnostics', array( __CLASS__, 'filter_site_diagnostics' ), 10, 1 );
+		add_filter( 'wenpai_admin_ui_site_diagnostics', array( __CLASS__, 'filter_site_diagnostics' ), 20, 1 );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared WenPai suite contract.
 		add_filter( 'wenpai_site_compliance', array( __CLASS__, 'filter_site_compliance' ), 10, 1 );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared WenPai suite contract.
@@ -170,8 +164,10 @@ final class Plugin {
 			'action_url'   => $manage_url,
 		);
 
-		$status['wpicp']      = $entry;
-		$status['compliance'] = $entry;
+		$prev                 = isset( $status['wpicp'] ) && is_array( $status['wpicp'] ) ? $status['wpicp'] : array();
+		$merged               = array_merge( $prev, $entry );
+		$status['wpicp']      = $merged;
+		$status['compliance'] = $merged;
 
 		return $status;
 	}
@@ -179,26 +175,15 @@ final class Plugin {
 	/**
 	 * Build secret-free WPICP diagnostics snapshot shared by `wenpai_site_diagnostics` and Help page.
 	 *
-	 * Contains zero secrets, tokens, emails, phone numbers, or private endpoints.
-	 *
 	 * @param array<string, mixed>|null $settings Optional settings snapshot.
-	 * @return array{
-	 *     slug:string,
-	 *     label:string,
-	 *     name:string,
-	 *     plugin_name:string,
-	 *     version:string,
-	 *     status:string,
-	 *     summary:string,
-	 *     items:array<int, array{label:string, value:string, tone?:string}>
-	 * }
+	 * @return array<string, mixed>
 	 */
 	public static function diagnostics_snapshot( ?array $settings = null ) {
 		$cfg         = is_array( $settings ) ? SettingsStore::normalize( $settings ) : SettingsStore::effective();
 		$audit       = SiteHealthCheck::audit( $cfg );
 		$display     = AdminPage::display_meta();
 		$plugin_name = AdminPage::footer_plugin_name( $display );
-		$version     = defined( 'WPICP_VERSION' ) ? (string) WPICP_VERSION : '1.0.0';
+		$version     = defined( 'WPICP_VERSION' ) ? (string) WPICP_VERSION : '1.1.0';
 		$status      = (string) $audit['overall_state'];
 
 		$has_icp = '' !== trim( (string) $cfg['icp_number'] );
@@ -333,7 +318,8 @@ final class Plugin {
 	 */
 	public static function filter_site_diagnostics( $entries ) {
 		$list          = is_array( $entries ) ? $entries : array();
-		$list['wpicp'] = self::diagnostics_snapshot();
+		$prev          = isset( $list['wpicp'] ) && is_array( $list['wpicp'] ) ? $list['wpicp'] : array();
+		$list['wpicp'] = array_merge( $prev, self::diagnostics_snapshot() );
 		return $list;
 	}
 
@@ -464,7 +450,7 @@ final class Plugin {
 			'desc'         => __( '广告法极限词巡检已开启文派心思语义复核，结合语境剔除明显误报。', 'wpicp' ),
 			'feature'      => __( '广告法语义复核', 'wpicp' ),
 			'icon'         => 'lock',
-			'version'      => defined( 'WPICP_VERSION' ) ? (string) WPICP_VERSION : '1.0.0',
+			'version'      => defined( 'WPICP_VERSION' ) ? (string) WPICP_VERSION : '1.1.0',
 			'settings_url' => AdminPage::tab_url( 'audit', false, array( 'section' => 'adlaw' ) ),
 			'requests'     => (int) ( $stats['requests'] ?? 0 ),
 			'tokens'       => (int) ( $stats['tokens'] ?? 0 ),

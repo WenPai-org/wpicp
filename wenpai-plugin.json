@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "slug": "wpicp",
+  "name_zh": "文派备案",
+  "name_en": "WPICP",
+  "tagline_zh": "中国站点一站式 ICP 与公安网安备案公示、电子证照信任徽章与离线《广告法》内容合规巡检工具。",
+  "tier": "A",
+  "brand_style": "wenpai",
+  "channel": "wenpai",
+  "multisite_profile": "M1",
+  "lifecycle": "active",
+  "version": "1.1.0",
+  "requires_wp": "6.2",
+  "tested_wp": "7.2",
+  "requires_php": "7.4",
+  "urls": {
+    "home": "https://wpcy.com/icp",
+    "docs": "https://wpcy.com/document",
+    "support": "https://meta.cyberforums.com/c/wenpai-org/2"
+  },
+  "affiliated_plugins": [
+    "wp-china-yes",
+    "wpmind",
+    "bisheng"
+  ],
+  "include_paths": [
+    "wpicp.php",
+    "uninstall.php",
+    "readme.txt",
+    "LICENSE",
+    "assets",
+    "languages",
+    "lib",
+    "src",
+    "templates"
+  ]
+}

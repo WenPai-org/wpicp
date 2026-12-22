@@ -7,6 +7,7 @@
 
 namespace WenPai\ICP\Admin;
 
+use WenPai\ICP\Options\MultisiteStore;
 use WenPai\ICP\Options\SettingsStore;
 use Wenpai_Admin_Icons;
 use Wenpai_Admin_Menu;
@@ -142,7 +143,7 @@ trait AdminPageShellTrait {
 	 * @return void
 	 */
 	public static function register_site_menu() {
-		if ( ! class_exists( 'Wenpai_Admin_Menu', false ) ) {
+		if ( ! class_exists( 'Wenpai_Admin_Menu', false ) || MultisiteStore::should_hide_subsite_menu() ) {
 			return;
 		}
 		$display = self::display_meta();
@@ -353,7 +354,7 @@ trait AdminPageShellTrait {
 			return class_exists( 'Wenpai_Admin_Icons', false ) ? Wenpai_Admin_Icons::svg( $name ) : '';
 		};
 		$mark_svg = self::brand_mark_svg();
-		$ver      = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.0.0';
+		$ver      = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.1.0';
 
 		$show_badges = SettingsStore::module_enabled( 'module_badges', $cfg ) || 'badges' === $current;
 		$show_audit  = SettingsStore::module_enabled( 'module_access', $cfg )

@@ -81,7 +81,7 @@ class Renderer {
 		if ( ! function_exists( 'wp_register_style' ) || ! defined( 'WPICP_PLUGIN_URL' ) ) {
 			return;
 		}
-		$ver = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.0.0';
+		$ver = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.1.0';
 		wp_register_style(
 			'wpicp-frontend',
 			WPICP_PLUGIN_URL . 'assets/css/frontend.css',

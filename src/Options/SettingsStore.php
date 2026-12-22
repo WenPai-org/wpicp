@@ -50,6 +50,9 @@ class SettingsStore {
 		}
 		self::$hooked = true;
 
+		if ( function_exists( 'add_filter' ) ) {
+			add_filter( 'pre_update_option_' . self::OPTION_SITE, array( MultisiteStore::class, 'filter_pre_update_site_option' ), 10, 2 );
+		}
 		add_action( 'add_option_' . self::OPTION_SITE, array( __CLASS__, 'on_site_option_added' ), 10, 2 );
 		add_action( 'update_option_' . self::OPTION_SITE, array( __CLASS__, 'on_site_option_updated' ), 10, 2 );
 
@@ -196,23 +199,17 @@ class SettingsStore {
 		if ( $is_ms ) {
 			$net_raw  = function_exists( 'get_site_option' ) ? get_site_option( self::OPTION_NETWORK, null ) : null;
 			$net_norm = is_array( $net_raw ) ? self::normalize( $net_raw ) : self::fallback_from_legacy( true );
-
 			if ( ! self::allows_subsite_override() ) {
-				return $net_norm;
+				return self::normalize( MultisiteStore::apply_locks_to_effective( $net_norm, $net_norm ) );
 			}
-
 			$site_raw = get_option( self::OPTION_SITE, null );
-			if ( ! is_array( $site_raw ) ) {
-				return $net_norm;
-			}
-			return self::normalize( array_merge( $net_norm, $site_raw ) );
+			$merged   = is_array( $site_raw ) ? array_merge( $net_norm, $site_raw ) : $net_norm;
+			return self::normalize( MultisiteStore::apply_locks_to_effective( $merged, $net_norm ) );
 		}
 
 		$site_raw = get_option( self::OPTION_SITE, null );
-		if ( ! is_array( $site_raw ) ) {
-			return self::fallback_from_legacy( false );
-		}
-		return self::normalize( $site_raw );
+		$base     = is_array( $site_raw ) ? self::normalize( $site_raw ) : self::fallback_from_legacy( false );
+		return self::normalize( MultisiteStore::apply_locks_to_effective( $base, array() ) );
 	}
 
 	/**
@@ -228,7 +225,9 @@ class SettingsStore {
 			$values['ai_review_enabled'] = 'wpmind' === (string) $values['ai_engine'];
 		}
 		$current = get_option( self::OPTION_SITE, array() );
-		$merged  = is_array( $current ) ? array_merge( $current, $values ) : $values;
+		$cur_arr = is_array( $current ) ? $current : array();
+		$values  = MultisiteStore::filter_subsite_save( $values, $cur_arr );
+		$merged  = array_merge( $cur_arr, $values );
 		$clean   = self::normalize( $merged );
 		update_option( self::OPTION_SITE, $clean );
 		self::mirror_to_core_and_legacy( $clean, false );
@@ -253,6 +252,7 @@ class SettingsStore {
 		if ( function_exists( 'update_site_option' ) ) {
 			update_site_option( self::OPTION_NETWORK, $clean );
 		}
+		MultisiteStore::save_network_values( $clean );
 		self::mirror_to_core_and_legacy( $clean, true );
 		return $clean;
 	}

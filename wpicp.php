@@ -3,7 +3,7 @@
  * Plugin Name:       文派备案
  * Plugin URI:        https://wpcy.com/icp
  * Description:       文派备案（WPICP）：中国站点一站式 ICP 与公安网安备案公示、电子证照信任徽章与离线《广告法》内容合规巡检中枢。
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            文派开源
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'WPICP_VERSION' ) ) {
-	define( 'WPICP_VERSION', '1.0.0' );
+	define( 'WPICP_VERSION', '1.1.0' );
 }
 if ( ! defined( 'WPICP_PLUGIN_FILE' ) ) {
 	define( 'WPICP_PLUGIN_FILE', __FILE__ );
@@ -34,14 +34,18 @@ if ( ! defined( 'WPICP_PLUGIN_DIR' ) ) {
 if ( ! defined( 'WPICP_PLUGIN_URL' ) ) {
 	define( 'WPICP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 }
-if ( ! defined( 'WPICP_PLUGIN_BASENAME' ) ) {
-	define( 'WPICP_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
+if ( ! defined( 'WPICP_BASENAME' ) ) {
+	define( 'WPICP_BASENAME', plugin_basename( __FILE__ ) );
 }
 
-// Register vendored wenpai-admin-ui copy at file load time so plugins_loaded@1 winner election picks the newest kit.
+// Load shared wenpai-admin-ui kit and wenpai-plugin-core runtime (highest version wins across active WenPai plugins).
 $wpicp_kit_load = WPICP_PLUGIN_DIR . 'lib/wenpai-admin-ui/php/load.php';
 if ( is_readable( $wpicp_kit_load ) ) {
 	require_once $wpicp_kit_load;
+}
+$wpicp_core_load = WPICP_PLUGIN_DIR . 'lib/wenpai-admin-ui/core/load.php';
+if ( is_readable( $wpicp_core_load ) ) {
+	require_once $wpicp_core_load;
 }
 
 spl_autoload_register(
@@ -87,12 +91,13 @@ register_activation_hook(
 register_deactivation_hook(
 	__FILE__,
 	static function ( $network_wide = false ) {
-		$hooks = array(
+		$hooks       = array(
 			'wpicp_daily_home_check',
 			'wpicp_keepalive_probe',
 			'wpicp_wordyeah_sync',
 			'wpicp_daily_status_check',
 			'wpicp_weekly_compliance_check',
+			'wenpai_core_usage_beacon_wpicp',
 		);
 		$clear_hooks = static function () use ( $hooks ) {
 			if ( ! function_exists( 'wp_clear_scheduled_hook' ) ) {
@@ -129,3 +134,7 @@ register_deactivation_hook(
 );
 
 add_action( 'plugins_loaded', array( \WenPai\ICP\Plugin::class, 'boot' ), 10 );
+
+if ( defined( 'WP_CLI' ) && WP_CLI && class_exists( 'WP_CLI' ) ) {
+	\WP_CLI::add_command( 'wpicp demo', \WenPai\ICP\Demo\DemoCliCommand::class );
+}

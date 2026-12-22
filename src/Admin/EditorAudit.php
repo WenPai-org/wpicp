@@ -67,7 +67,7 @@ class EditorAudit {
 			return;
 		}
 
-		$ver = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.0.0';
+		$ver = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.1.0';
 		wp_enqueue_script(
 			'wpicp-editor-audit',
 			WPICP_PLUGIN_URL . 'assets/js/editor-audit.js',

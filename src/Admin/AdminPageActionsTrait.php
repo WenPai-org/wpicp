@@ -9,6 +9,7 @@ namespace WenPai\ICP\Admin;
 
 use WenPai\ICP\Compliance\AccessMonitor;
 use WenPai\ICP\Migration\LegacyMigrator;
+use WenPai\ICP\Options\MultisiteStore;
 use WenPai\ICP\Options\SettingsStore;
 use Wenpai_Admin_Action;
 use Wenpai_Admin_Loader;
@@ -153,6 +154,22 @@ trait AdminPageActionsTrait {
 		$sanitized = $fw->sanitize( $raw );
 		SettingsStore::save_network( $sanitized );
 
+		if ( isset( $_POST['_wenpai_hide_subsite_menu_present'] ) ) {
+			MultisiteStore::set_subsite_menu_hidden( ! empty( $_POST['_wenpai_hide_subsite_menu'] ) );
+		}
+		if ( isset( $_POST['_wenpai_lock_scope'] ) ) {
+			$lock_scope   = sanitize_key( wp_unslash( (string) $_POST['_wenpai_lock_scope'] ) );
+			$scope_keys   = MultisiteStore::SECTION_KEY_GROUPS[ $lock_scope ] ?? array();
+			$posted_locks = isset( $_POST['_wenpai_locked_keys'] ) && is_array( $_POST['_wenpai_locked_keys'] )
+				? array_map( 'sanitize_key', wp_unslash( $_POST['_wenpai_locked_keys'] ) )
+				: array();
+			if ( array() !== $scope_keys ) {
+				$kept = array_values( array_diff( MultisiteStore::get_locked_keys(), $scope_keys ) );
+				$add  = array_values( array_intersect( $scope_keys, $posted_locks ) );
+				MultisiteStore::set_locked_keys( array_merge( $kept, $add ) );
+			}
+		}
+
 		$mode    = isset( $_POST['_wpicp_mode'] ) ? sanitize_key( wp_unslash( (string) $_POST['_wpicp_mode'] ) ) : '';
 		$section = isset( $_POST['_wpicp_section'] ) ? sanitize_key( wp_unslash( (string) $_POST['_wpicp_section'] ) ) : '';
 		if ( '' === $section && 'settings' === $tab && in_array( $raw_tab, array( 'filing', 'display', 'modules' ), true ) ) {
@@ -198,7 +215,7 @@ trait AdminPageActionsTrait {
 	 * Enqueue kit CSS/JS, media modal, and WPICP admin script on WPICP admin pages only.
 	 *
 	 * Works both standalone (`options-general.php?page=wpicp`), grouped under the WPCY parent menu
-	 * (`admin.php?page=wpicp`), and in Network Admin (`settings.php?page=wpicp`), without leaking
+	 * (`Wenpai_Admin_Menu::url( 'wpicp' )`), and in Network Admin (`settings.php?page=wpicp`), without leaking
 	 * WPICP assets onto sibling WenPai plugin screens.
 	 *
 	 * @param string $hook_suffix Optional WordPress admin hook suffix.
@@ -230,7 +247,7 @@ trait AdminPageActionsTrait {
 		if ( ! defined( 'WPICP_PLUGIN_URL' ) ) {
 			return;
 		}
-		$ver = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.0.0';
+		$ver = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.1.0';
 
 		wp_enqueue_style(
 			'wpicp-frontend',

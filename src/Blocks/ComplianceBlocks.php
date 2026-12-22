@@ -46,7 +46,7 @@ class ComplianceBlocks {
 			return;
 		}
 
-		$ver = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.0.0';
+		$ver = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.1.0';
 
 		wp_register_style(
 			'wpicp-frontend',

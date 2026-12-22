@@ -9,6 +9,7 @@
  */
 
 use WenPai\ICP\Admin\AdminPage;
+use WenPai\ICP\Admin\Telemetry;
 use WenPai\ICP\Plugin;
 
 defined( 'ABSPATH' ) || exit;
@@ -144,11 +145,12 @@ Wenpai_Admin_Shell::page_head(
 <?php
 Wenpai_Admin_UI::help_page(
 	array(
-		'slug'        => 'wpicp',
-		'whitelabel'  => $wpicp_whitelabel,
-		'quick_links' => $wpicp_quick_links,
-		'groups'      => $wpicp_help_groups,
-		'diagnostics' => $wpicp_diagnostics,
+		'slug'             => 'wpicp',
+		'whitelabel'       => $wpicp_whitelabel,
+		'quick_links'      => $wpicp_quick_links,
+		'groups'           => $wpicp_help_groups,
+		'diagnostics'      => $wpicp_diagnostics,
+		'telemetry_opt_in' => Telemetry::help_page_config( $display ),
 	)
 );
 

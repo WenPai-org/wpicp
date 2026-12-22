@@ -4,3 +4,5 @@ vendor/
 *.zip
 .phpunit.result.cache
 prototypes/wpicp/.visual-gate/
+__pycache__/
+*.pyc

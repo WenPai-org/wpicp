@@ -73,7 +73,7 @@ if ( $wpicp_audit['is_empty'] ) {
 	$wpicp_lede = __( '备案公示已启用，单点数据已同步至 WordPress 核心与文派生态。', 'wpicp' );
 }
 
-$wpicp_head_actions  = '<div class="wenpai-head-actions">';
+$wpicp_head_actions  = '<div class="wenpai-actions">';
 $wpicp_head_actions .= Wenpai_Admin_UI::button_html(
 	array(
 		'label'   => __( '编辑备案', 'wpicp' ),
