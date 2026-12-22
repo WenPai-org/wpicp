@@ -1,5 +1,5 @@
 /**
- * WPICP 4.0 Admin Part 02: Preset badges catalog, display preview workbench, and license/badge editors.
+ * WPICP Admin Part 02: Preset badges catalog, display preview workbench, and license/badge editors.
  */
 ( function () {
 	'use strict';

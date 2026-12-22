@@ -1,6 +1,6 @@
 <?php
 /**
- * Main WPICP 4.0 plugin controller and WenPai suite contract provider.
+ * Main WPICP plugin controller and WenPai suite contract provider.
  *
  * @package WenPai\ICP
  */
@@ -93,7 +93,7 @@ final class Plugin {
 	}
 
 	/**
-	 * Register suite-wide filter contracts consumed by WP-China-Yes 4.0 and Bisheng HTML.
+	 * Register suite-wide filter contracts consumed by WP-China-Yes and Bisheng HTML.
 	 *
 	 * Contracts:
 	 *  1. `wenpai_plugin_display`         (consumed in `AdminPage::display_meta()`)
@@ -123,7 +123,7 @@ final class Plugin {
 	}
 
 	/**
-	 * Populate `$status['wpicp']` (and legacy alias `$status['compliance']`) for WP-China-Yes 4.0 Services catalog.
+	 * Populate `$status['wpicp']` (and legacy alias `$status['compliance']`) for WP-China-Yes Services catalog.
 	 *
 	 * @param array<string, mixed> $status   Existing service status map.
 	 * @param array<string, mixed> $settings WPCY settings snapshot (unused).
@@ -198,7 +198,7 @@ final class Plugin {
 		$audit       = SiteHealthCheck::audit( $cfg );
 		$display     = AdminPage::display_meta();
 		$plugin_name = AdminPage::footer_plugin_name( $display );
-		$version     = defined( 'WPICP_VERSION' ) ? (string) WPICP_VERSION : '4.0.0';
+		$version     = defined( 'WPICP_VERSION' ) ? (string) WPICP_VERSION : '1.0.0';
 		$status      = (string) $audit['overall_state'];
 
 		$has_icp = '' !== trim( (string) $cfg['icp_number'] );
@@ -385,7 +385,7 @@ final class Plugin {
 	/**
 	 * Provide authoritative site compliance metadata for `wenpai_site_compliance`.
 	 *
-	 * Matches `BishengHtml_Wenpai_Suite::site_compliance()` and WPICP 4.0 handoff §4.3.
+	 * Matches `BishengHtml_Wenpai_Suite::site_compliance()` and WPICP suite contract.
 	 *
 	 * @param array<string, mixed> $data Existing compliance array.
 	 * @return array<string, mixed>
@@ -464,7 +464,7 @@ final class Plugin {
 			'desc'         => __( '广告法极限词巡检已开启文派心思语义复核，结合语境剔除明显误报。', 'wpicp' ),
 			'feature'      => __( '广告法语义复核', 'wpicp' ),
 			'icon'         => 'lock',
-			'version'      => defined( 'WPICP_VERSION' ) ? (string) WPICP_VERSION : '4.0.0',
+			'version'      => defined( 'WPICP_VERSION' ) ? (string) WPICP_VERSION : '1.0.0',
 			'settings_url' => AdminPage::tab_url( 'audit', false, array( 'section' => 'adlaw' ) ),
 			'requests'     => (int) ( $stats['requests'] ?? 0 ),
 			'tokens'       => (int) ( $stats['tokens'] ?? 0 ),

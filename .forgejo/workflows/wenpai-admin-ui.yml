@@ -1,4 +1,4 @@
-# 使用方插件的 kit 与工程门禁（wenpai-admin-ui · Wave B3 wpicp 4.0）。
+# 使用方插件的 kit 与工程门禁（wenpai-admin-ui · Wave B3 wpicp）。
 # 参考套件仓库 templates/ci/forgejo-plugin-check.yml 与 docs/ci.md。
 # 只依赖 shell + runner 主机自带的 php / python3 / node（如需 phpcs 则含 composer）。
 name: wenpai-admin-ui 门禁
@@ -22,7 +22,7 @@ jobs:
       WENPAI_STRICT_COLORS: '0'
       # '1'：产品 CSS 里的刻度内手写间距从 WARN 改为 FAIL（--strict-spacing）。
       WENPAI_STRICT_SPACING: '0'
-      # wpicp 4.0 当前为零 Composer 依赖结构（无 composer.json / vendor/bin/phpcs），暂关内置 phpcs 步骤。
+      # wpicp 当前为零 Composer 依赖结构（无 composer.json / vendor/bin/phpcs），暂关内置 phpcs 步骤。
       WENPAI_RUN_PHPCS: '0'
       COMPOSER_MAX_PARALLEL_HTTP: '1'
     steps:

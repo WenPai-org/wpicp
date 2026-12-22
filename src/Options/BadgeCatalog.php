@@ -76,7 +76,7 @@ class BadgeCatalog {
 	/**
 	 * Official HTTPS preset trust badges.
 	 *
-	 * Includes the 12 primary official presets shown in the 4.0 catalog plus
+	 * Includes the 12 primary official presets shown in the admin catalog plus
 	 * legacy keys (`szcert`, `sz315`, `trustasia`) for lossless migration from `wpicp-license`.
 	 *
 	 * @param bool $include_legacy Whether to include legacy-only preset keys.

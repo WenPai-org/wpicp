@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <ruleset name="WPICP">
-	<description>WordPress Coding Standards for WPICP 4.0.</description>
+	<description>WordPress Coding Standards for WPICP.</description>
 	<arg name="extensions" value="php"/>
 	<file>.</file>
 	<exclude-pattern>/lib/wenpai-admin-ui/*</exclude-pattern>

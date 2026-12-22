@@ -4,7 +4,7 @@ Tags: icp, compliance, china, beian, wangan
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.0.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 == Description ==
 
-文派备案（WPICP 4.0）面向在中国大陆部署与运营的 WordPress 网站，提供统一的监管备案公示、电子证照亮照、信任徽章管理与离线《广告法》内容合规检查能力。
+文派备案（WPICP）面向在中国大陆部署与运营的 WordPress 网站，提供统一的监管备案公示、电子证照亮照、信任徽章管理与离线《广告法》内容合规检查能力。
 
 主要功能：
 
@@ -31,7 +31,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 == Frequently Asked Questions ==
 
-= 升级到 4.0 后原有的 `[wpicp_license]` 和 `[wpicp_wangan]` 短代码还能用吗？ =
+= 启用或迁移后原有的 `[wpicp_license]` 和 `[wpicp_wangan]` 短代码还能用吗？ =
 
 完全兼容。旧版全部 12 个短代码均保留支持，老页面无需改动任何内容即可正常渲染，同时自动修复了旧版公安图标路径与 HTTPS 跳转链接。
 
@@ -41,12 +41,12 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 = 插件会创建自定义数据库表吗？ =
 
-不会。WPICP 4.0 采用零自定义数据表架构，配置存储于标准 `wp_options` / `wp_sitemeta` 中，默认卸载时保留备案配置以防误删。
+不会。文派备案采用零自定义数据表架构，配置存储于标准 `wp_options` / `wp_sitemeta` 中，默认卸载时保留备案配置以防误删。
 
 == Changelog ==
 
-= 4.0.0 =
-* 全新重设为文派备案（WPICP 4.0），接入 `wenpai-admin-ui` 标准后台架构（概览 / 备案资质 / 证照徽章 / 前台展示 / 合规巡检 / 工具）。
+= 1.0.0 =
+* 发布文派备案（WPICP 1.0.0），接入 `wenpai-admin-ui` 标准后台架构（概览 / 备案资质 / 证照徽章 / 前台展示 / 合规巡检 / 工具）。
 * 新增生成式人工智能服务备案号、境内互联网算法备案号与自定义扩展行业许可证管理。
 * 新增与 WordPress 核心 `zh_cn_l10n_icp_num` 及 `cn_icp` / `cn_ga` 双向实时同步。
 * 新增 `wpicp/compliance-bar` 与 `wpicp/trust-badges` 原生古腾堡动态区块及三套页脚自动注入版式。

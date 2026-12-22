@@ -6,7 +6,7 @@
 declare(strict_types=1);
 
 define( 'ABSPATH', __DIR__ . '/../' );
-define( 'WPICP_VERSION', '4.0.0' );
+define( 'WPICP_VERSION', '1.0.0' );
 
 $GLOBALS['__wp_safe_calls']   = array();
 $GLOBALS['__wp_unsafe_calls'] = array();

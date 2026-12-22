@@ -1,5 +1,5 @@
 /**
- * WPICP 4.0 Admin Interactions entry point.
+ * WPICP Admin Interactions entry point.
  *
  * Boots ordered browser modules registered under `assets/js/admin-parts/`:
  * 01-core.js -> 02-badges.js -> 03-certificates.js -> 04-audit.js

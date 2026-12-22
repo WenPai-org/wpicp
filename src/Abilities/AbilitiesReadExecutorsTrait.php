@@ -48,7 +48,7 @@ trait AbilitiesReadExecutorsTrait {
 		$total_hits    = isset( $scan_meta['total_hits'] ) ? (int) $scan_meta['total_hits'] : 0;
 
 		return array(
-			'plugin_version'         => defined( 'WPICP_VERSION' ) ? (string) WPICP_VERSION : '4.0.0',
+			'plugin_version'         => defined( 'WPICP_VERSION' ) ? (string) WPICP_VERSION : '1.0.0',
 			'source'                 => $source,
 			'is_multisite'           => (bool) $is_ms,
 			'blog_id'                => function_exists( 'get_current_blog_id' ) ? (int) get_current_blog_id() : 1,

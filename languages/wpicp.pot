@@ -1,184 +1,337 @@
-# Copyright (C) 2026 WenPai
+# Copyright (C) 2026 文派开源
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPICP 4.0.0\n"
+"Project-Id-Version: 文派备案 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpicp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-22T07:23:59+00:00\n"
+"POT-Creation-Date: 2026-12-22T05:25:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wpicp\n"
 
 #. Plugin Name of the plugin
 #: wpicp.php
-msgid "WPICP"
+#: src/Abilities/AbilitiesRegistrar.php:101
+#: src/Admin/AdminPageShellTrait.php:39
+#: src/Admin/AdminPageShellTrait.php:125
+msgid "文派备案"
 msgstr ""
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
 #: wpicp.php
 msgid "https://wpcy.com/icp"
 msgstr ""
 
 #. Description of the plugin
 #: wpicp.php
-#: src/Updater.php:174
-msgid "中国站点一站式备案资质公示、电子证照信任徽章与离线《广告法》内容合规巡检中枢。"
+msgid "文派备案（WPICP）：中国站点一站式 ICP 与公安网安备案公示、电子证照信任徽章与离线《广告法》内容合规巡检中枢。"
 msgstr ""
 
 #. Author of the plugin
 #: wpicp.php
-msgid "WenPai"
+msgid "文派开源"
 msgstr ""
 
-#: src/Admin/AdminPage.php:96
+#. Author URI of the plugin
+#: wpicp.php
+msgid "https://wpcy.com"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:46
+msgid "查看站点备案与合规公示状态"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:47
+msgid "只读返回当前站点（或多站点子站覆盖态）的 ICP 备案号、公安联网备案号、主办单位名称、页脚公示位置开关、合规健康摘要及最近一次《广告法》巡检统计。"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:62
+msgid "离线扫描《广告法》极限词"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:63
+msgid "按 post_id 或纯文本与 HTML 片段 content 运行离线《广告法》极限词巡检，返回命中词条、风险等级、分类标签、位置片段与合规替换建议，全程无外部网络请求且不写数据库。"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:72
+msgid "待扫描的文章或页面 ID（与 content 至少提供一项）。"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:76
+msgid "待扫描的纯文本或 HTML 片段（与 post_id 至少提供一项）。"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:80
+msgid "本次扫描附加忽略的合规词条白名单。"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:94
+msgid "读取当前生效备案配置"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:95
+msgid "只读读取当前站点生效的备案与公示配置，并标明配置来源（network_inherited、subsite_override 或 single）及多站点覆盖锁状态。"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:110
+msgid "更新站点备案公示配置"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:111
+msgid "受控修改白名单备案字段（ICP 备案号、公安联网备案号、主办单位名称、页脚公示开关）并校验备案号格式。默认开启预演模式仅返回变更前后差异；多站点网络锁定子站覆盖时拒绝写入并返回 403；显式关闭预演模式才写入配置。"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:119
+msgid "工信部 ICP 备案号（示例：粤ICP备2023091240号-1，传空字符串可清空）。"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:123
+msgid "公安机关联网备案号（示例：粤公网安备44010602000000号，传空字符串可清空）。"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:127
+msgid "主办单位法定名称。"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:131
+msgid "是否在站点页脚自动输出备案合规栏。"
+msgstr ""
+
+#: src/Abilities/AbilitiesDefinitionsTrait.php:136
+msgid "默认开启预演模式，仅校验格式并返回变更前后差异；设为 false 才正式写入配置。"
+msgstr ""
+
+#: src/Abilities/AbilitiesFilingExecutorsTrait.php:34
+#: src/Abilities/AbilitiesReadExecutorsTrait.php:33
+#: src/Abilities/AbilitiesReadExecutorsTrait.php:222
+msgid "当前用户缺少 manage_options 权限。"
+msgstr ""
+
+#: src/Abilities/AbilitiesFilingExecutorsTrait.php:38
+msgid "备案更新参数必须是对象。"
+msgstr ""
+
+#. translators: %s: disallowed field name
+#: src/Abilities/AbilitiesFilingExecutorsTrait.php:48
+#, php-format
+msgid "不允许通过此工具修改字段：%s。仅允许 icp_number、police_number、company_name、show_footer。"
+msgstr ""
+
+#: src/Abilities/AbilitiesFilingExecutorsTrait.php:60
+msgid "请至少提供一个白名单备案字段（icp_number、police_number、company_name、show_footer）。"
+msgstr ""
+
+#: src/Abilities/AbilitiesFilingExecutorsTrait.php:66
+msgid "预演模式参数必须是布尔值。"
+msgstr ""
+
+#: src/Abilities/AbilitiesFilingExecutorsTrait.php:73
+msgid "当前多站点网络已锁定统一备案配置，拒绝子站覆写。"
+msgstr ""
+
+#: src/Abilities/AbilitiesFilingExecutorsTrait.php:165
+msgid "icp_number 必须是字符串。"
+msgstr ""
+
+#: src/Abilities/AbilitiesFilingExecutorsTrait.php:175
+msgid "ICP 备案号格式不规范，标准格式示例：粤ICP备2023091240号-1。"
+msgstr ""
+
+#: src/Abilities/AbilitiesFilingExecutorsTrait.php:186
+msgid "police_number 必须是字符串。"
+msgstr ""
+
+#: src/Abilities/AbilitiesFilingExecutorsTrait.php:197
+msgid "公安联网备案号格式不规范，须包含省份简称与 14 位数字编码（示例：粤公网安备44010602000000号）。"
+msgstr ""
+
+#: src/Abilities/AbilitiesFilingExecutorsTrait.php:209
+msgid "company_name 必须是字符串。"
+msgstr ""
+
+#: src/Abilities/AbilitiesFilingExecutorsTrait.php:217
+msgid "主办单位名称格式不规范或超过 120 字长度上限。"
+msgstr ""
+
+#: src/Abilities/AbilitiesFilingExecutorsTrait.php:226
+msgid "show_footer 必须是布尔值。"
+msgstr ""
+
+#: src/Abilities/AbilitiesReadExecutorsTrait.php:99
+msgid "当前用户缺少 edit_posts 权限。"
+msgstr ""
+
+#: src/Abilities/AbilitiesReadExecutorsTrait.php:107
+msgid "请提供 post_id 或待扫描的 content 文本。"
+msgstr ""
+
+#: src/Abilities/AbilitiesReadExecutorsTrait.php:116
+#: src/Abilities/AbilitiesReadExecutorsTrait.php:120
+msgid "post_id 必须是大于 0 的整数。"
+msgstr ""
+
+#: src/Abilities/AbilitiesReadExecutorsTrait.php:125
+msgid "未找到指定 ID 的文章或页面。"
+msgstr ""
+
+#: src/Abilities/AbilitiesReadExecutorsTrait.php:131
+msgid "当前用户无权扫描该受限文章。"
+msgstr ""
+
+#: src/Abilities/AbilitiesReadExecutorsTrait.php:152
+msgid "content 必须是字符串。"
+msgstr ""
+
+#: src/Abilities/AbilitiesReadExecutorsTrait.php:156
+msgid "待扫描的 content 不能为空。"
+msgstr ""
+
+#: src/Abilities/AbilitiesReadExecutorsTrait.php:166
+msgid "allowlist 必须是字符串数组。"
+msgstr ""
+
+#: src/Abilities/AbilitiesRegistrar.php:102
+msgid "中国站点 ICP 备案与公安联网备案公示、配置读取更新及离线《广告法》极限词合规巡检工具。"
+msgstr ""
+
+#: src/Admin/AdminPage.php:111
+msgid "您没有权限访问此页面。"
+msgstr ""
+
+#: src/Admin/AdminPageActionsTrait.php:49
 msgid "已重新读取旧版选项与核心备案项并同步至当前设置。"
 msgstr ""
 
-#: src/Admin/AdminPage.php:112
+#: src/Admin/AdminPageActionsTrait.php:65
 msgid "站点已绑定有效的前台「资质与证照公示」页面，可直接点击预览。"
 msgstr ""
 
-#: src/Admin/AdminPage.php:118
+#: src/Admin/AdminPageActionsTrait.php:71
 msgid "当前环境不支持自动创建页面。"
 msgstr ""
 
-#: src/Admin/AdminPage.php:123
-#: templates/admin/badges.php:367
+#: src/Admin/AdminPageActionsTrait.php:76
+#: templates/admin/parts/badges-certificates.php:25
 msgid "资质与证照公示"
 msgstr ""
 
-#: src/Admin/AdminPage.php:134
+#: src/Admin/AdminPageActionsTrait.php:87
 msgid "创建证照公示合集页失败，请检查站点写入权限。"
 msgstr ""
 
-#: src/Admin/AdminPage.php:149
+#: src/Admin/AdminPageActionsTrait.php:102
 msgid "已创建并绑定前台「资质与证照公示」合集页（内置「文派证照公示合集」区块），现在可点击预览。"
 msgstr ""
 
 #. translators: %d: number of dropped legacy tables
-#: src/Admin/AdminPage.php:166
+#: src/Admin/AdminPageActionsTrait.php:119
 #, php-format
 msgid "已清理 %d 张 2025 早期版本遗留的废弃数据表。"
 msgstr ""
 
-#: src/Admin/AdminPage.php:182
-msgid "文派备案"
-msgstr ""
-
-#: src/Admin/AdminPage.php:220
-#: src/Admin/AdminPage.php:242
-#: templates/admin/settings.php:30
-msgid "备案"
-msgstr ""
-
-#: src/Admin/AdminPage.php:258
+#: src/Admin/AdminPageActionsTrait.php:135
 msgid "您没有权限修改网络备案配置。"
 msgstr ""
 
-#: src/Admin/AdminPage.php:307
+#: src/Admin/AdminPageActionsTrait.php:184
 msgid "您没有权限导出保活页面。"
 msgstr ""
 
-#: src/Admin/AdminPage.php:384
+#: src/Admin/AdminPageActionsTrait.php:292
 msgid "正在扫描站点内容…"
 msgstr ""
 
-#: src/Admin/AdminPage.php:385
+#: src/Admin/AdminPageActionsTrait.php:293
 msgid "扫描完成，未发现《广告法》极限词风险。"
 msgstr ""
 
 #. translators: %d: number of detected risk expressions
-#: src/Admin/AdminPage.php:387
+#: src/Admin/AdminPageActionsTrait.php:295
 #, php-format
 msgid "扫描完成，共发现 %d 处风险表达。"
 msgstr ""
 
-#: src/Admin/AdminPage.php:388
+#: src/Admin/AdminPageActionsTrait.php:296
 msgid "巡检请求未完成，请稍后重试。"
 msgstr ""
 
-#: src/Admin/AdminPage.php:389
+#: src/Admin/AdminPageActionsTrait.php:297
 msgid "直达编辑"
 msgstr ""
 
-#: src/Admin/AdminPage.php:390
+#: src/Admin/AdminPageActionsTrait.php:298
 msgid "加入白名单"
 msgstr ""
 
-#: src/Admin/AdminPage.php:391
+#: src/Admin/AdminPageActionsTrait.php:299
 msgid "已加入白名单"
 msgstr ""
 
-#: src/Admin/AdminPage.php:392
+#: src/Admin/AdminPageActionsTrait.php:300
 msgid "选择媒体图片"
 msgstr ""
 
-#: src/Admin/AdminPage.php:393
+#: src/Admin/AdminPageActionsTrait.php:301
 msgid "使用此图片"
 msgstr ""
 
-#: src/Admin/AdminPage.php:394
+#: src/Admin/AdminPageActionsTrait.php:302
 msgid "检测中…"
 msgstr ""
 
-#: src/Admin/AdminPage.php:395
+#: src/Admin/AdminPageActionsTrait.php:303
 msgid "同步中…"
 msgstr ""
 
-#: src/Admin/AdminPage.php:414
-#: src/Admin/AdminPage.php:611
-#: templates/admin/settings.php:71
-msgid "设置"
+#: src/Admin/AdminPageShellTrait.php:152
+#: src/Admin/AdminPageShellTrait.php:174
+#: templates/admin/settings.php:30
+msgid "备案"
 msgstr ""
 
-#: src/Admin/AdminPage.php:418
-#: src/Admin/AdminPage.php:629
-msgid "巡检"
-msgstr ""
-
-#: src/Admin/AdminPage.php:435
+#: src/Admin/AdminPageShellTrait.php:215
 msgid "网络设置"
 msgstr ""
 
-#: src/Admin/AdminPage.php:605
+#: src/Admin/AdminPageShellTrait.php:366
 #: templates/admin/overview.php:113
 msgid "概览"
 msgstr ""
 
-#: src/Admin/AdminPage.php:620
+#: src/Admin/AdminPageShellTrait.php:372
+#: templates/admin/settings.php:71
+msgid "设置"
+msgstr ""
+
+#: src/Admin/AdminPageShellTrait.php:381
 msgid "证照"
 msgstr ""
 
-#: src/Admin/AdminPage.php:637
+#: src/Admin/AdminPageShellTrait.php:390
+msgid "巡检"
+msgstr ""
+
+#: src/Admin/AdminPageShellTrait.php:398
 #: templates/admin/tools.php:24
 msgid "工具"
 msgstr ""
 
-#: src/Admin/AdminPage.php:660
+#: src/Admin/AdminPageShellTrait.php:421
 msgid "帮助"
 msgstr ""
 
-#: src/Admin/AdminPage.php:663
+#: src/Admin/AdminPageShellTrait.php:424
 msgid "反馈"
 msgstr ""
 
-#: src/Admin/AdminPage.php:667
+#: src/Admin/AdminPageShellTrait.php:429
+#: templates/admin/help.php:43
 msgid "使用文档"
-msgstr ""
-
-#: src/Admin/AdminPage.php:671
-#: templates/admin/help.php:124
-msgid "产品主页"
-msgstr ""
-
-#: src/Admin/AdminPage.php:686
-msgid "您没有权限访问此页面。"
 msgstr ""
 
 #: src/Admin/EditorAudit.php:128
@@ -199,198 +352,198 @@ msgstr ""
 msgid "命中 %d 处风险词"
 msgstr ""
 
-#: src/Blocks/ComplianceBlocks.php:397
+#: src/Blocks/ComplianceBlocks.php:407
 msgid "（当前字段未填写，请在文派备案后台补充）"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:71
-#: src/Compliance/AccessMonitor.php:113
-#: src/Options/SettingsStore.php:1397
-msgid "每 3 天 1 次"
+#. translators: %s: site name
+#: src/Compliance/AccessMonitorNetworkTrait.php:306
+#, php-format
+msgid "[%s] 备案首页自检或接入商保活异常提醒"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:75
-#: src/Compliance/AccessMonitor.php:114
-#: src/Options/SettingsStore.php:1398
-msgid "每周 1 次"
+#: src/Compliance/AccessMonitorNetworkTrait.php:309
+msgid "文派备案（WPICP）连续检测到以下合规或接入异常，请在接入商常规整改期内（通常 5 个工作日）及时核对："
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:79
-#: src/Compliance/AccessMonitor.php:115
-#: src/Options/SettingsStore.php:1399
-msgid "每 2 周 1 次"
-msgstr ""
-
-#: src/Compliance/AccessMonitor.php:112
-#: src/Options/SettingsStore.php:1396
-msgid "每天 1 次"
-msgstr ""
-
-#: src/Compliance/AccessMonitor.php:128
-msgid "境内接入商"
-msgstr ""
-
-#: src/Compliance/AccessMonitor.php:138
-msgid "阿里云（Aliyun）"
-msgstr ""
-
-#: src/Compliance/AccessMonitor.php:139
-msgid "腾讯云（Tencent Cloud）"
-msgstr ""
-
-#: src/Compliance/AccessMonitor.php:140
-msgid "华为云（Huawei Cloud）"
-msgstr ""
-
-#: src/Compliance/AccessMonitor.php:141
-msgid "百度智能云"
-msgstr ""
-
-#: src/Compliance/AccessMonitor.php:142
-msgid "火山引擎"
-msgstr ""
-
-#: src/Compliance/AccessMonitor.php:143
-msgid "其他境内接入商"
-msgstr ""
-
-#: src/Compliance/AccessMonitor.php:268
+#: src/Compliance/AccessMonitorProbeTrait.php:45
 msgid "首页备案自检存在异常"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:277
+#: src/Compliance/AccessMonitorProbeTrait.php:54
 msgid "保活子域名检测未通过"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:320
+#: src/Compliance/AccessMonitorProbeTrait.php:97
 msgid "首页 HTTP 可达性（无空壳/阻断页）"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:324
+#: src/Compliance/AccessMonitorProbeTrait.php:101
 msgid "检测到疑似阻断页特征词"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:325
+#: src/Compliance/AccessMonitorProbeTrait.php:102
 msgid "请核查站点是否可公开访问且未出现云厂商阻断页。"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:329
+#: src/Compliance/AccessMonitorProbeTrait.php:106
 msgid "首页底部 ICP 备案号悬挂"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:331
+#: src/Compliance/AccessMonitorProbeTrait.php:108
 msgid "未登记备案号"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:331
+#: src/Compliance/AccessMonitorProbeTrait.php:108
 msgid "首页未检出"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:332
+#: src/Compliance/AccessMonitorProbeTrait.php:109
 msgid "请在「前台展示」开启自动页脚注入或在主题页脚插入 [wpicp]。"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:336
+#: src/Compliance/AccessMonitorProbeTrait.php:113
 msgid "工信部官方超链接规范（无旧域名死链）"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:339
+#: src/Compliance/AccessMonitorProbeTrait.php:116
 msgid "存在已停用旧域名 miitbeian.gov.cn"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:340
+#: src/Compliance/AccessMonitorProbeTrait.php:117
 msgid "缺少官方链接"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:341
+#: src/Compliance/AccessMonitorProbeTrait.php:118
 msgid "备案号须链接至 https://beian.miit.gov.cn/，不可使用旧域名。"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:345
+#: src/Compliance/AccessMonitorProbeTrait.php:122
 msgid "首页 <title> 与工信部登记名称一致性"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:348
+#: src/Compliance/AccessMonitorProbeTrait.php:125
 msgid "未指定核对名"
 msgstr ""
 
 #. translators: %s: registered site name
-#: src/Compliance/AccessMonitor.php:352
+#: src/Compliance/AccessMonitorProbeTrait.php:129
 #, php-format
 msgid "含「%s」"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:355
+#: src/Compliance/AccessMonitorProbeTrait.php:132
 msgid "标题未含备案名"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:356
+#: src/Compliance/AccessMonitorProbeTrait.php:133
 msgid "首页标题建议完整包含工信部登记的网站名称。"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:377
+#: src/Compliance/AccessMonitorProbeTrait.php:154
 msgid "首页 4 项备案规范检测全部通过。"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:378
+#: src/Compliance/AccessMonitorProbeTrait.php:155
 msgid "首页备案公示或标题一致性存在待修正项。"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:427
+#: src/Compliance/AccessMonitorProbeTrait.php:204
 msgid "解析失败"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:458
+#: src/Compliance/AccessMonitorProbeTrait.php:236
 msgid "正常 · 含备案号"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:460
+#: src/Compliance/AccessMonitorProbeTrait.php:238
 msgid "DNS IP 漂移"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:462
+#: src/Compliance/AccessMonitorProbeTrait.php:240
 msgid "命中阻断特征词"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:466
+#: src/Compliance/AccessMonitorProbeTrait.php:244
 msgid "未检出校验关键词"
 msgstr ""
 
 #. translators: 1: host, 2: IP
-#: src/Compliance/AccessMonitor.php:487
+#: src/Compliance/AccessMonitorProbeTrait.php:265
 #, php-format
 msgid "%1$s 解析至 %2$s 且保活访问 200 OK。"
 msgstr ""
 
 #. translators: 1: host, 2: failure reason
-#: src/Compliance/AccessMonitor.php:493
+#: src/Compliance/AccessMonitorProbeTrait.php:271
 #, php-format
 msgid "保活子域名 %1$s 异常：%2$s"
 msgstr ""
 
-#. translators: %s: site name
-#: src/Compliance/AccessMonitor.php:787
-#, php-format
-msgid "[%s] 备案首页自检或接入商保活异常提醒"
+#: src/Compliance/AccessMonitorScheduleTrait.php:46
+#: src/Compliance/AccessMonitorScheduleTrait.php:88
+#: src/Options/SettingsFrameworkAuditTrait.php:194
+msgid "每 3 天 1 次"
 msgstr ""
 
-#: src/Compliance/AccessMonitor.php:790
-msgid "文派备案（WPICP）连续检测到以下合规或接入异常，请在接入商常规整改期内（通常 5 个工作日）及时核对："
+#: src/Compliance/AccessMonitorScheduleTrait.php:50
+#: src/Compliance/AccessMonitorScheduleTrait.php:89
+#: src/Options/SettingsFrameworkAuditTrait.php:195
+msgid "每周 1 次"
 msgstr ""
 
-#: src/Compliance/AdLawScanner.php:161
+#: src/Compliance/AccessMonitorScheduleTrait.php:54
+#: src/Compliance/AccessMonitorScheduleTrait.php:90
+#: src/Options/SettingsFrameworkAuditTrait.php:196
+msgid "每 2 周 1 次"
+msgstr ""
+
+#: src/Compliance/AccessMonitorScheduleTrait.php:87
+#: src/Options/SettingsFrameworkAuditTrait.php:193
+msgid "每天 1 次"
+msgstr ""
+
+#: src/Compliance/AccessMonitorScheduleTrait.php:103
+msgid "境内接入商"
+msgstr ""
+
+#: src/Compliance/AccessMonitorScheduleTrait.php:113
+msgid "阿里云（Aliyun）"
+msgstr ""
+
+#: src/Compliance/AccessMonitorScheduleTrait.php:114
+msgid "腾讯云（Tencent Cloud）"
+msgstr ""
+
+#: src/Compliance/AccessMonitorScheduleTrait.php:115
+msgid "华为云（Huawei Cloud）"
+msgstr ""
+
+#: src/Compliance/AccessMonitorScheduleTrait.php:116
+msgid "百度智能云"
+msgstr ""
+
+#: src/Compliance/AccessMonitorScheduleTrait.php:117
+msgid "火山引擎"
+msgstr ""
+
+#: src/Compliance/AccessMonitorScheduleTrait.php:118
+msgid "其他境内接入商"
+msgstr ""
+
+#: src/Compliance/AdLawScannerDictionaryTrait.php:25
 msgid "无法证实承诺"
 msgstr ""
 
-#: src/Compliance/AdLawScanner.php:163
+#: src/Compliance/AdLawScannerDictionaryTrait.php:27
 msgid "违规权威背书"
 msgstr ""
 
-#: src/Compliance/AdLawScanner.php:165
+#: src/Compliance/AdLawScannerDictionaryTrait.php:29
 msgid "医疗/金融敏感词"
 msgstr ""
 
-#: src/Compliance/AdLawScanner.php:168
+#: src/Compliance/AdLawScannerDictionaryTrait.php:32
 msgid "绝对化极限词"
 msgstr ""
 
@@ -425,14 +578,15 @@ msgstr ""
 #: src/Compliance/SiteHealthCheck.php:141
 #: src/Compliance/SiteHealthCheck.php:149
 #: src/Compliance/SiteHealthCheck.php:157
-#: src/Options/SettingsStore.php:931
-#: src/Options/SettingsStore.php:1296
+#: src/Options/SettingsFrameworkAuditTrait.php:93
+#: src/Options/SettingsFrameworkFilingTrait.php:102
 msgid "工信部 ICP 备案号"
 msgstr ""
 
 #: src/Compliance/SiteHealthCheck.php:142
 #: src/Compliance/SiteHealthCheck.php:176
 #: src/Compliance/SiteHealthCheck.php:203
+#: src/Plugin.php:231
 msgid "未填写"
 msgstr ""
 
@@ -473,7 +627,7 @@ msgid "14 位联网备案编码规范，已附公安网安徽标与查验链接�
 msgstr ""
 
 #: src/Compliance/SiteHealthCheck.php:202
-#: src/Options/SettingsStore.php:971
+#: src/Options/SettingsFrameworkFilingTrait.php:142
 msgid "主办单位法定全称"
 msgstr ""
 
@@ -482,8 +636,8 @@ msgid "填写营业执照或备案主体全称有助于提升站点可信度与�
 msgstr ""
 
 #: src/Compliance/SiteHealthCheck.php:210
-#: src/Frontend/Renderer.php:525
-#: templates/admin/badges.php:515
+#: src/Frontend/RendererCertificatesTrait.php:218
+#: templates/admin/parts/badges-certificates.php:173
 msgid "增值电信许可"
 msgstr ""
 
@@ -528,349 +682,355 @@ msgstr ""
 msgid "可在 WordPress「设置」中指定合规声明页以便页脚联动显示。"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:253
+#: src/Compliance/SiteHealthCheck.php:254
 msgid "极简文字单行"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:254
+#: src/Compliance/SiteHealthCheck.php:255
 msgid "标准图文双行"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:255
+#: src/Compliance/SiteHealthCheck.php:256
 msgid "完整信任徽章栏"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:259
-#: src/Compliance/SiteHealthCheck.php:267
-#: src/Compliance/SiteHealthCheck.php:275
+#: src/Compliance/SiteHealthCheck.php:260
+#: src/Compliance/SiteHealthCheck.php:268
+#: src/Compliance/SiteHealthCheck.php:276
 msgid "前台合规输出通道"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:260
+#: src/Compliance/SiteHealthCheck.php:261
 msgid "页脚自动注入"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:262
+#: src/Compliance/SiteHealthCheck.php:263
 msgid "当前版式："
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:268
+#: src/Compliance/SiteHealthCheck.php:269
+#: src/Plugin.php:251
 msgid "笔笙画布接管"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:270
-msgid "已通过生态契约向笔笙（Bisheng HTML）页脚合规槽同步资质。"
+#: src/Compliance/SiteHealthCheck.php:271
+msgid "已通过生态契约向笔笙（Bisheng）页脚合规槽同步资质。"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:276
+#: src/Compliance/SiteHealthCheck.php:277
 msgid "区块 / 短代码按需调用"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:278
+#: src/Compliance/SiteHealthCheck.php:279
 msgid "可使用 [wpicp] 短代码、古腾堡合规区块，或在设置中开启页脚自动注入。"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:285
+#: src/Compliance/SiteHealthCheck.php:286
 msgid "内置基础词库"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:292
+#: src/Compliance/SiteHealthCheck.php:293
 msgid "WordPress 核心备案项"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:293
+#: src/Compliance/SiteHealthCheck.php:294
 msgid "双向实时同步"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:298
+#: src/Compliance/SiteHealthCheck.php:299
 msgid "无言（WordYeah）合规"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:300
-#: templates/admin/audit.php:186
-#: templates/admin/overview.php:242
+#: src/Compliance/SiteHealthCheck.php:301
+#: src/Plugin.php:264
+#: templates/admin/parts/audit-access.php:49
+#: templates/admin/parts/overview-stats.php:130
 msgid "未开启"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:301
+#: src/Compliance/SiteHealthCheck.php:302
 msgid "本地内置模式"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:306
+#: src/Compliance/SiteHealthCheck.php:307
 msgid "文派叶子（WPCY）"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:307
+#: src/Compliance/SiteHealthCheck.php:308
 msgid "服务页已协同"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:307
-#: src/Compliance/WpmindReviewer.php:132
-#: templates/admin/audit.php:199
+#: src/Compliance/SiteHealthCheck.php:308
+#: src/Compliance/WpmindReviewer.php:139
+#: templates/admin/parts/audit-access.php:62
 msgid "未启用"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:312
+#: src/Compliance/SiteHealthCheck.php:313
 msgid "笔笙（Bisheng HTML）"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:313
+#: src/Compliance/SiteHealthCheck.php:314
 msgid "资质与词库已共享"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:313
+#: src/Compliance/SiteHealthCheck.php:314
 msgid "待接入"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:331
+#: src/Compliance/SiteHealthCheck.php:332
 msgid "电子证照"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:339
+#: src/Compliance/SiteHealthCheck.php:340
 msgid "电子证照有效期提醒"
 msgstr ""
 
 #. translators: %d: expiring certificate count
-#: src/Compliance/SiteHealthCheck.php:342
+#: src/Compliance/SiteHealthCheck.php:343
 #, php-format
 msgid "%d 项即将或已到期"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:362
+#: src/Compliance/SiteHealthCheck.php:363
 msgid "尚未填写 ICP 备案号与主体信息，请前往设置页完成登记。"
 msgstr ""
 
-#: src/Compliance/SiteHealthCheck.php:364
+#: src/Compliance/SiteHealthCheck.php:365
 msgid "检测到备案编号格式有误，请核对工信部或公安网安备案号。"
 msgstr ""
 
 #. translators: %d: filled item count
-#: src/Compliance/SiteHealthCheck.php:368
+#: src/Compliance/SiteHealthCheck.php:369
 #, php-format
 msgid "已登记 %d 项资质，部分推荐公示项待完善。"
 msgstr ""
 
 #. translators: %d: filled item count
-#: src/Compliance/SiteHealthCheck.php:374
+#: src/Compliance/SiteHealthCheck.php:375
 #, php-format
 msgid "已完整登记 %d 项合规资质并实时同步全站。"
 msgstr ""
 
-#: src/Compliance/WordYeahClient.php:148
+#: src/Compliance/WordYeahClient.php:153
+msgid "生态服务已停用云端合规词库同步，当前仅使用随包离线基础词库。"
+msgstr ""
+
+#: src/Compliance/WordYeahClient.php:164
 msgid "当前运行环境不支持 HTTP 同步，已自动使用内置基础词库。"
 msgstr ""
 
-#: src/Compliance/WordYeahClient.php:174
+#: src/Compliance/WordYeahClient.php:192
 msgid "暂无法连接无言（WordYeah）词库接口，已继续使用本地缓存/内置词库。"
 msgstr ""
 
-#: src/Compliance/WordYeahClient.php:187
+#: src/Compliance/WordYeahClient.php:205
 msgid "本地无言（WordYeah）词库已是最新版本，无需重复下载。"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: src/Compliance/WordYeahClient.php:199
+#: src/Compliance/WordYeahClient.php:217
 #, php-format
 msgid "远程词库接口返回 HTTP %d，已自动回退至本地词库。"
 msgstr ""
 
-#: src/Compliance/WordYeahClient.php:213
+#: src/Compliance/WordYeahClient.php:231
 msgid "远程词库返回格式无效，已保留当前本地词库。"
 msgstr ""
 
 #. translators: 1: version string, 2: term count
-#: src/Compliance/WordYeahClient.php:235
+#: src/Compliance/WordYeahClient.php:253
 #, php-format
 msgid "已从 api.wpcy.com 同步无言（WordYeah）词库 %1$s（共 %2$d 条远程规则）。"
 msgstr ""
 
-#: src/Compliance/WpmindReviewer.php:120
+#: src/Compliance/WpmindReviewer.php:127
 msgid "文派心思"
 msgstr ""
 
-#: src/Compliance/WpmindReviewer.php:124
+#: src/Compliance/WpmindReviewer.php:131
 msgid "推荐"
 msgstr ""
 
-#: src/Compliance/WpmindReviewer.php:126
-#: src/Compliance/WpmindReviewer.php:184
+#: src/Compliance/WpmindReviewer.php:133
+#: src/Compliance/WpmindReviewer.php:191
 msgid "已就绪"
 msgstr ""
 
-#: src/Compliance/WpmindReviewer.php:128
+#: src/Compliance/WpmindReviewer.php:135
 msgid "离线词库命中疑似极限词后，将交由文派心思结合语境剔除明显误报。"
 msgstr ""
 
-#: src/Compliance/WpmindReviewer.php:134
+#: src/Compliance/WpmindReviewer.php:141
 msgid "已安装文派心思但尚未启用，当前自动使用纯离线词库扫描。"
 msgstr ""
 
-#: src/Compliance/WpmindReviewer.php:138
+#: src/Compliance/WpmindReviewer.php:145
 msgid "需配置"
 msgstr ""
 
-#: src/Compliance/WpmindReviewer.php:140
+#: src/Compliance/WpmindReviewer.php:147
 msgid "文派心思尚未完成模型或云端算力配置，当前自动退回纯离线词库扫描。"
 msgstr ""
 
-#: src/Compliance/WpmindReviewer.php:144
-#: src/Compliance/WpmindReviewer.php:197
+#: src/Compliance/WpmindReviewer.php:151
+#: src/Compliance/WpmindReviewer.php:204
 msgid "未安装"
 msgstr ""
 
-#: src/Compliance/WpmindReviewer.php:146
+#: src/Compliance/WpmindReviewer.php:153
 msgid "安装文派心思（WPMind）后可开启广告法语义复核，甄别客观陈述与误报。"
 msgstr ""
 
-#: src/Compliance/WpmindReviewer.php:186
+#: src/Compliance/WpmindReviewer.php:193
 msgid "文派心思通道可用，开启后将在离线命中后执行语境复核。"
 msgstr ""
 
-#: src/Compliance/WpmindReviewer.php:190
+#: src/Compliance/WpmindReviewer.php:197
 msgid "打开设置"
 msgstr ""
 
-#: src/Compliance/WpmindReviewer.php:199
+#: src/Compliance/WpmindReviewer.php:206
 msgid "未检测到可用的文派心思（WPMind），当前仅使用纯离线词库扫描。"
 msgstr ""
 
-#: src/Frontend/Renderer.php:446
+#: src/Frontend/RendererBarTrait.php:183
+#: src/Options/SettingsFrameworkFilingTrait.php:143
+msgid "示例科技有限公司"
+msgstr ""
+
+#: src/Frontend/RendererBarTrait.php:217
+msgid "合规声明"
+msgstr ""
+
+#: src/Frontend/RendererBarTrait.php:238
+msgid "增值电信业务经营许可证："
+msgstr ""
+
+#: src/Frontend/RendererBarTrait.php:241
+msgid "生成式人工智能服务备案："
+msgstr ""
+
+#: src/Frontend/RendererBarTrait.php:244
+msgid "互联网算法备案："
+msgstr ""
+
+#: src/Frontend/RendererBarTrait.php:247
+msgid "APP备案："
+msgstr ""
+
+#: src/Frontend/RendererBarTrait.php:250
+msgid "小程序备案："
+msgstr ""
+
+#: src/Frontend/RendererBarTrait.php:319
+msgid "网站备案与合规公示信息"
+msgstr ""
+
+#: src/Frontend/RendererBarTrait.php:343
+msgid "举报邮箱："
+msgstr ""
+
+#: src/Frontend/RendererBarTrait.php:346
+msgid "举报电话："
+msgstr ""
+
+#: src/Frontend/RendererCertificatesTrait.php:139
 msgid "电子证照查看"
 msgstr ""
 
-#: src/Frontend/Renderer.php:454
-#: src/Frontend/Renderer.php:679
+#: src/Frontend/RendererCertificatesTrait.php:147
+#: src/Frontend/RendererCertificatesTrait.php:372
 msgid "关闭"
 msgstr ""
 
-#: src/Frontend/Renderer.php:501
-#: src/Frontend/Renderer.php:517
-#: src/Options/SettingsStore.php:270
-#: src/Options/SettingsStore.php:1093
-#: templates/admin/badges.php:374
-#: templates/admin/badges.php:457
-#: templates/admin/badges.php:514
+#: src/Frontend/RendererCertificatesTrait.php:194
+#: src/Frontend/RendererCertificatesTrait.php:210
+#: src/Options/SettingsFrameworkFilingTrait.php:264
+#: src/Options/SettingsNormalizeTrait.php:117
+#: templates/admin/parts/badges-certificates.php:32
+#: templates/admin/parts/badges-certificates.php:115
+#: templates/admin/parts/badges-certificates.php:172
 msgid "营业执照"
 msgstr ""
 
-#: src/Frontend/Renderer.php:516
+#: src/Frontend/RendererCertificatesTrait.php:209
 msgid "企业营业执照副本（示例）"
 msgstr ""
 
-#: src/Frontend/Renderer.php:524
+#: src/Frontend/RendererCertificatesTrait.php:217
 msgid "增值电信业务经营许可证（示例）"
 msgstr ""
 
-#: src/Frontend/Renderer.php:532
+#: src/Frontend/RendererCertificatesTrait.php:225
 msgid "ISO/IEC 27001 信息安全体系认证（示例）"
 msgstr ""
 
-#: src/Frontend/Renderer.php:533
-#: templates/admin/badges.php:523
+#: src/Frontend/RendererCertificatesTrait.php:226
+#: templates/admin/parts/badges-certificates.php:181
 msgid "ISO 体系认证"
 msgstr ""
 
-#: src/Frontend/Renderer.php:571
+#: src/Frontend/RendererCertificatesTrait.php:264
 msgid "企业资质与电子证照公示"
 msgstr ""
 
-#: src/Frontend/Renderer.php:576
+#: src/Frontend/RendererCertificatesTrait.php:269
 msgid "站点主体资质公示"
 msgstr ""
 
 #. translators: %d: published certificate count
-#: src/Frontend/Renderer.php:597
+#: src/Frontend/RendererCertificatesTrait.php:290
 #, php-format
 msgid "已公示 %d 项证照"
 msgstr ""
 
-#: src/Frontend/Renderer.php:605
+#: src/Frontend/RendererCertificatesTrait.php:298
 msgid "暂未上传公开展示的电子证照复印件，请前往后台「设置 → 备案 → 证照徽章」上传。"
 msgstr ""
 
-#: src/Frontend/Renderer.php:608
-#: templates/admin/badges.php:428
+#: src/Frontend/RendererCertificatesTrait.php:301
+#: templates/admin/parts/badges-certificates.php:86
 msgid "按证照分类筛选"
 msgstr ""
 
 #. translators: %d: total count
-#. translators: %d: total preset badge count
 #. translators: %d: total uploaded certificate count
-#: src/Frontend/Renderer.php:612
-#: templates/admin/badges.php:175
-#: templates/admin/badges.php:371
+#. translators: %d: total preset badge count
+#: src/Frontend/RendererCertificatesTrait.php:305
+#: templates/admin/parts/badges-certificates.php:29
+#: templates/admin/parts/badges-presets.php:15
 #, php-format
 msgid "全部 (%d)"
 msgstr ""
 
-#: src/Frontend/Renderer.php:636
-#: templates/admin/badges.php:485
+#: src/Frontend/RendererCertificatesTrait.php:329
+#: templates/admin/parts/badges-certificates.php:143
 msgid "长期有效"
 msgstr ""
 
-#: src/Frontend/Renderer.php:653
+#: src/Frontend/RendererCertificatesTrait.php:346
 msgid "有效期至 "
 msgstr ""
 
-#: src/Frontend/Renderer.php:664
+#: src/Frontend/RendererCertificatesTrait.php:357
 msgid "电子证照高清查看"
 msgstr ""
 
-#: src/Frontend/Renderer.php:676
+#: src/Frontend/RendererCertificatesTrait.php:369
 msgid "上一张"
 msgstr ""
 
-#: src/Frontend/Renderer.php:678
+#: src/Frontend/RendererCertificatesTrait.php:371
 msgid "下一张"
 msgstr ""
 
-#: src/Frontend/Renderer.php:716
+#: src/Frontend/RendererCertificatesTrait.php:409
 msgid "证照公示"
 msgstr ""
 
-#: src/Frontend/Renderer.php:887
-#: src/Options/SettingsStore.php:972
-msgid "示例科技有限公司"
-msgstr ""
-
-#: src/Frontend/Renderer.php:921
-msgid "合规声明"
-msgstr ""
-
-#: src/Frontend/Renderer.php:942
-msgid "增值电信业务经营许可证："
-msgstr ""
-
-#: src/Frontend/Renderer.php:945
-msgid "生成式人工智能服务备案："
-msgstr ""
-
-#: src/Frontend/Renderer.php:948
-msgid "互联网算法备案："
-msgstr ""
-
-#: src/Frontend/Renderer.php:951
-msgid "APP备案："
-msgstr ""
-
-#: src/Frontend/Renderer.php:954
-msgid "小程序备案："
-msgstr ""
-
-#: src/Frontend/Renderer.php:1023
-msgid "网站备案与合规公示信息"
-msgstr ""
-
-#: src/Frontend/Renderer.php:1047
-msgid "举报邮箱："
-msgstr ""
-
-#: src/Frontend/Renderer.php:1050
-msgid "举报电话："
-msgstr ""
-
 #: src/Media/CertificateWatermark.php:70
-#: src/Options/SettingsStore.php:1124
+#: src/Options/SettingsFrameworkFilingTrait.php:295
 msgid "仅供 {site_name} 官网亮照公示使用，他用无效"
 msgstr ""
 
@@ -1051,7 +1211,7 @@ msgstr ""
 
 #: src/Options/BadgeCatalog.php:119
 #: src/Options/BadgeCatalog.php:125
-#: templates/admin/badges.php:520
+#: templates/admin/parts/badges-certificates.php:178
 msgid "主体亮照"
 msgstr ""
 
@@ -1108,693 +1268,813 @@ msgstr ""
 msgid "TrustAsia 数字安全认证"
 msgstr ""
 
-#: src/Options/SettingsStore.php:921
-msgid "文章"
+#: src/Options/SettingsFrameworkAuditTrait.php:36
+msgid "自动注入站点页脚"
 msgstr ""
 
-#: src/Options/SettingsStore.php:922
-msgid "页面"
+#: src/Options/SettingsFrameworkAuditTrait.php:37
+msgid "免改主题模板，自动在页脚输出合规公示栏。"
 msgstr ""
 
-#: src/Options/SettingsStore.php:933
-msgid "自动识别主体号与网站序号，跳转工信部公示页。"
+#: src/Options/SettingsFrameworkAuditTrait.php:44
+msgid "页脚合规栏版式"
 msgstr ""
 
-#: src/Options/SettingsStore.php:943
-msgid "工信部登记网站名称"
+#: src/Options/SettingsFrameworkAuditTrait.php:45
+msgid "跟随宿主主题文字颜色，自动适配浅色与深色页脚。"
 msgstr ""
 
-#: src/Options/SettingsStore.php:944
-msgid "文派示例站"
+#: src/Options/SettingsFrameworkAuditTrait.php:47
+#: src/Plugin.php:237
+#: templates/admin/parts/overview-stats.php:104
+msgid "极简单行"
 msgstr ""
 
-#: src/Options/SettingsStore.php:945
-msgid "用于首页合规自检核对网页标题是否与备案名称一致。"
+#: src/Options/SettingsFrameworkAuditTrait.php:48
+#: src/Plugin.php:238
+#: templates/admin/parts/overview-stats.php:105
+msgid "标准双行"
 msgstr ""
 
-#: src/Options/SettingsStore.php:951
-msgid "公安联网备案省份"
+#: src/Options/SettingsFrameworkAuditTrait.php:49
+#: src/Plugin.php:239
+#: templates/admin/parts/overview-stats.php:106
+msgid "含信任徽章"
 msgstr ""
 
-#: src/Options/SettingsStore.php:952
-msgid "选择备案属地简称，留空时按备案号自动识别。"
+#: src/Options/SettingsFrameworkAuditTrait.php:61
+msgid "合规栏对齐方式"
 msgstr ""
 
-#: src/Options/SettingsStore.php:959
-#: src/Options/SettingsStore.php:1297
+#: src/Options/SettingsFrameworkAuditTrait.php:63
+msgid "居中对齐"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:64
+msgid "靠左对齐"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:65
+msgid "两端分散"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:77
+msgid "条目分隔符"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:79
+msgid "竖线 |"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:80
+msgid "圆点 ·"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:81
+msgid "纯留白"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:89
+msgid "合规栏默认显示项"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:90
+msgid "仅实际填写了内容的项目会在前台输出。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:92
+msgid "主办单位名称"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:94
+#: src/Options/SettingsFrameworkFilingTrait.php:130
 msgid "公安机关联网备案号"
 msgstr ""
 
-#: src/Options/SettingsStore.php:961
-msgid "支持填纯数字或完整网安备号，自动提取编码。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:973
-msgid "与营业执照及工信部备案主体名称保持一致。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:979
-#: src/Options/SettingsStore.php:1298
+#: src/Options/SettingsFrameworkAuditTrait.php:95
+#: src/Options/SettingsFrameworkFilingTrait.php:150
 msgid "增值电信业务经营许可证"
 msgstr ""
 
-#: src/Options/SettingsStore.php:981
-msgid "经营性站点填写的 ICP 证或 EDI 许可证编号。"
+#: src/Options/SettingsFrameworkAuditTrait.php:96
+msgid "生成式 AI 服务备案号"
 msgstr ""
 
-#: src/Options/SettingsStore.php:987
-msgid "生成式人工智能服务备案号"
-msgstr ""
-
-#: src/Options/SettingsStore.php:989
-msgid "接入大模型或生成式 AI 服务的网信办备案编号。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:995
-#: src/Options/SettingsStore.php:1300
+#: src/Options/SettingsFrameworkAuditTrait.php:97
+#: src/Options/SettingsFrameworkFilingTrait.php:166
 msgid "境内互联网算法备案号"
 msgstr ""
 
-#: src/Options/SettingsStore.php:997
-msgid "互联网信息服务算法推荐管理系统的公示备案号。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1003
-#: src/Options/SettingsStore.php:1301
+#: src/Options/SettingsFrameworkAuditTrait.php:98
+#: src/Options/SettingsFrameworkFilingTrait.php:174
 msgid "移动应用 APP 备案号"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1005
-msgid "配套移动客户端在工信部登记的 APP 备案号。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1011
-#: src/Options/SettingsStore.php:1302
+#: src/Options/SettingsFrameworkAuditTrait.php:99
+#: src/Options/SettingsFrameworkFilingTrait.php:182
 msgid "小程序备案号"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1013
-msgid "微信、支付宝或抖音等平台小程序备案编号。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1019
-msgid "不良信息举报邮箱"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1021
-msgid "用于页脚公示违法和不良信息受理邮箱。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1027
-msgid "投诉与举报电话"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1029
-msgid "用于页脚公示客户投诉或违法信息举报热线。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1037
-#: src/Options/SettingsStore.php:1303
+#: src/Options/SettingsFrameworkAuditTrait.php:100
+#: src/Options/SettingsFrameworkFilingTrait.php:208
 #: templates/admin/settings.php:205
 msgid "扩展行业行政许可证"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1038
+#: src/Options/SettingsFrameworkAuditTrait.php:101
+msgid "举报邮箱与投诉电话"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:102
+msgid "站点合规政策声明链接"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:103
+msgid "电子证照公示合集页入口"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:111
+msgid "证照与徽章默认图幅"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:113
+msgid "缩略图"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:114
+msgid "原始尺寸"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:121
+msgid "附加 CSS 类名"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:123
+msgid "附加到前台短代码与区块外层容器的自定义类名。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:129
+msgid "允许子站点覆盖网络配置"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:130
+msgid "关闭后全网子站点强制继承网络管理端的备案配置。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:136
+msgid "卸载时清理插件配置"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:137
+msgid "仅在开启此项并删除插件时移除本插件保存的设置。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:143
+msgid "备案接入服务商"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:144
+msgid "标记当前域名 ICP 备案所在的中国内地云服务商。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:151
+msgid "启用首页备案定时自检"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:152
+msgid "每日检查首页可达性、底部 ICP 备案号、beian.miit.gov.cn 链接及标题一致性。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:158
+msgid "启用接入商子域名保活访问"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:159
+msgid "按天或按周低频请求解析至原接入商中国内地服务器 IP 的子域名，核对 DNS 并产生合规访问记录。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:165
+msgid "保活子域名地址"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:167
+msgid "将该子域名解析到原接入商中国内地服务器并放置含备案号的合规落地页。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:177
+msgid "预期接入商服务器 IP / CIDR"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:179
+msgid "定期校验 A / AAAA / CNAME 最终解析 IP，脱离该集合即标记接入不符风险。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:190
+msgid "定时访问与探测频率"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:191
+msgid "按天或按周低频访问即可维持接入活跃与日志，避免触发 WAF 防护。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:207
+msgid "响应体校验关键词"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:208
+msgid "留空自动使用 ICP 备案号"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:209
+msgid "状态码 200 且正文含该关键词、不含阻断/取消接入提示词才判通过。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:219
+msgid "异常告警接收邮箱"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:221
+msgid "连续 2 次检测异常时发送提醒，预留 5 个工作日整改缓冲期。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:227
+msgid "启用《广告法》极限词巡检"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:228
+msgid "本地毫秒级检测违禁词，内容不上传外部接口，向生态插件开放巡检钩子。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:234
+msgid "启用无言（WordYeah）远程词库"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:235
+msgid "从 api.wpcy.com 单向拉取无言（WordYeah）维护的最新极限词与安全复合词清单至本地缓存。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:246
+msgid "极限词复核方式"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:247
+msgid "默认仅用本地词库扫描；启用文派心思后可在离线命中时结合语境甄别客观陈述与误报。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:251
+msgid "纯离线词库"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:252
+msgid "本地毫秒级匹配无言词库，文章内容不上传外部接口。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:259
+msgid "文派心思语义复核"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:260
+msgid "离线命中后由文派心思判断语境剔除误报，不可用时自动退回离线结果。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:276
+msgid "文派心思通道"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:290
+msgid "远程词库更新频率"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:291
+msgid "离线或网络受限时自动回退至插件内置基础词库，不影响本地扫描。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:293
+#: templates/admin/parts/audit-adlaw.php:192
+msgid "每天同步"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:294
+#: templates/admin/parts/audit-adlaw.php:193
+msgid "每周同步"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:295
+msgid "仅手动同步"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:306
+msgid "无言词库启用分组"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:307
+msgid "按站点所属行业勾选需要巡检的规则分类，减少跨行业误报。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:309
+msgid "绝对化用语（最/第一/顶级）"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:310
+msgid "无法证实承诺（永久/100%/包治）"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:311
+msgid "违规权威背书（国家级/特供/驰名）"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:312
+msgid "医疗与金融行业敏感词"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:323
+msgid "编辑器实时巡检与发布前提示"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:324
+msgid "写作时标出极限词风险与替换建议，不强制阻断发布。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:334
+msgid "全站巡检内容类型"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:335
+msgid "选择全站批量巡检扫描的公开内容类型。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:346
+msgid "站点自定义豁免词白名单"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:347
+msgid "内置 30 条安全复合词，可在此补充品牌专有豁免短语。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:357
+#: templates/admin/parts/overview-stats.php:178
+#: templates/admin/parts/settings-modules.php:58
+#: templates/admin/parts/settings-modules.php:62
+msgid "证照与徽章"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:358
+msgid "开启后显示「证照」标签页，支持官方预设徽标、电子证照防盗水印亮照与前台合集页。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:364
+#: templates/admin/audit.php:32
+#: templates/admin/parts/settings-modules.php:77
+#: templates/admin/parts/settings-modules.php:81
+msgid "备案与接入保活"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:365
+msgid "开启后显示「巡检」入口，提供首页备案合规定时自检与接入商子域名低频保活探测。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:371
+#: templates/admin/parts/settings-modules.php:91
+#: templates/admin/parts/settings-modules.php:95
+msgid "广告法极限词巡检"
+msgstr ""
+
+#: src/Options/SettingsFrameworkAuditTrait.php:372
+msgid "开启后显示「巡检」入口，提供编辑器发布前风险提示、全站扫描与无言远程词库同步。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:64
+msgid "文章"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:65
+msgid "页面"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:104
+msgid "自动识别主体号与网站序号，跳转工信部公示页。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:114
+msgid "工信部登记网站名称"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:115
+msgid "文派示例站"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:116
+msgid "用于首页合规自检核对网页标题是否与备案名称一致。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:122
+msgid "公安联网备案省份"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:123
+msgid "选择备案属地简称，留空时按备案号自动识别。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:132
+msgid "支持填纯数字或完整网安备号，自动提取编码。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:144
+msgid "与营业执照及工信部备案主体名称保持一致。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:152
+msgid "经营性站点填写的 ICP 证或 EDI 许可证编号。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:158
+msgid "生成式人工智能服务备案号"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:160
+msgid "接入大模型或生成式 AI 服务的网信办备案编号。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:168
+msgid "互联网信息服务算法推荐管理系统的公示备案号。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:176
+msgid "配套移动客户端在工信部登记的 APP 备案号。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:184
+msgid "微信、支付宝或抖音等平台小程序备案编号。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:190
+msgid "不良信息举报邮箱"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:192
+msgid "用于页脚公示违法和不良信息受理邮箱。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:198
+msgid "投诉与举报电话"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:200
+msgid "用于页脚公示客户投诉或违法信息举报热线。"
+msgstr ""
+
+#: src/Options/SettingsFrameworkFilingTrait.php:209
 msgid "可添加网络文化、广播电视或出版物等行业许可证。"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1042
+#: src/Options/SettingsFrameworkFilingTrait.php:213
 #: templates/admin/settings.php:223
 #: templates/admin/settings.php:235
 msgid "证照名称"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1043
+#: src/Options/SettingsFrameworkFilingTrait.php:214
 #: templates/admin/settings.php:235
 msgid "网络文化经营许可证"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1048
+#: src/Options/SettingsFrameworkFilingTrait.php:219
 #: templates/admin/settings.php:224
 #: templates/admin/settings.php:236
 msgid "许可证编号"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1054
+#: src/Options/SettingsFrameworkFilingTrait.php:225
 #: templates/admin/settings.php:225
 msgid "查验链接（选填）"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1066
+#: src/Options/SettingsFrameworkFilingTrait.php:237
 msgid "官方监管与信任预设徽章"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1067
+#: src/Options/SettingsFrameworkFilingTrait.php:238
 msgid "勾选需要展示的权威机构徽标，外链均采用 HTTPS。"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1076
+#: src/Options/SettingsFrameworkFilingTrait.php:247
 msgid "电子证照亮照列表"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1077
+#: src/Options/SettingsFrameworkFilingTrait.php:248
 msgid "从媒体库选择营业执照或许可证扫描件用于前台亮照。"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1081
+#: src/Options/SettingsFrameworkFilingTrait.php:252
 msgid "证照扫描图片"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1086
-#: templates/admin/badges.php:487
-#: templates/admin/badges.php:506
+#: src/Options/SettingsFrameworkFilingTrait.php:257
+#: templates/admin/parts/badges-certificates.php:145
+#: templates/admin/parts/badges-certificates.php:164
 msgid "证照标题"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1087
+#: src/Options/SettingsFrameworkFilingTrait.php:258
 msgid "营业执照电子亮照"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1092
+#: src/Options/SettingsFrameworkFilingTrait.php:263
 msgid "证照分类"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1097
-#: templates/admin/badges.php:531
+#: src/Options/SettingsFrameworkFilingTrait.php:268
+#: templates/admin/parts/badges-certificates.php:189
 msgid "证照编号"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1102
+#: src/Options/SettingsFrameworkFilingTrait.php:273
 msgid "有效期"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1107
+#: src/Options/SettingsFrameworkFilingTrait.php:278
 msgid "前台显示"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1116
+#: src/Options/SettingsFrameworkFilingTrait.php:287
 msgid "启用亮照输出水印"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1117
+#: src/Options/SettingsFrameworkFilingTrait.php:288
 msgid "对营业执照与行政许可证复印件自动叠加防盗水印，防止原图被盗用冒充。"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1123
+#: src/Options/SettingsFrameworkFilingTrait.php:294
 msgid "水印文字模板"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1125
+#: src/Options/SettingsFrameworkFilingTrait.php:296
 msgid "支持变量：{site_name} 站点名、{domain} 域名、{date} 当日日期。"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1136
+#: src/Options/SettingsFrameworkFilingTrait.php:307
 msgid "水印排布样式"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1138
-#: templates/admin/badges.php:591
+#: src/Options/SettingsFrameworkFilingTrait.php:309
+#: templates/admin/parts/badges-certificates.php:249
 msgid "斜向平铺"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1139
-#: templates/admin/badges.php:592
+#: src/Options/SettingsFrameworkFilingTrait.php:310
+#: templates/admin/parts/badges-certificates.php:250
 msgid "居中大字"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1140
-#: templates/admin/badges.php:593
+#: src/Options/SettingsFrameworkFilingTrait.php:311
+#: templates/admin/parts/badges-certificates.php:251
 msgid "右下压印"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1152
+#: src/Options/SettingsFrameworkFilingTrait.php:323
 msgid "水印浓度与色彩"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1154
+#: src/Options/SettingsFrameworkFilingTrait.php:325
 msgid "浅灰 16%"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1155
+#: src/Options/SettingsFrameworkFilingTrait.php:326
 msgid "标准 24%"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1156
+#: src/Options/SettingsFrameworkFilingTrait.php:327
 msgid "深灰 38%"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1157
+#: src/Options/SettingsFrameworkFilingTrait.php:328
 msgid "防盗红章"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1169
+#: src/Options/SettingsFrameworkFilingTrait.php:340
 msgid "水印合成方式"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1170
+#: src/Options/SettingsFrameworkFilingTrait.php:341
 msgid "服务端合成通过 GD 动态输出带水印副本并缓存，右键另存同样带水印。"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1172
+#: src/Options/SettingsFrameworkFilingTrait.php:343
 msgid "服务端真图合成（防扒原图）"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1173
+#: src/Options/SettingsFrameworkFilingTrait.php:344
 msgid "前端图层叠加（零负载）"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1184
+#: src/Options/SettingsFrameworkFilingTrait.php:355
 msgid "禁用证照右键另存与拖拽"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1185
+#: src/Options/SettingsFrameworkFilingTrait.php:356
 msgid "在亮照画廊与灯箱大图模式中禁用图片右键菜单与拖拽下载。"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1192
+#: src/Options/SettingsFrameworkFilingTrait.php:363
 msgid "证照缩略图点击方式"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1193
+#: src/Options/SettingsFrameworkFilingTrait.php:364
 msgid "选择点击证照后原地灯箱查看或跳转亮照详情页。"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1195
+#: src/Options/SettingsFrameworkFilingTrait.php:366
 msgid "灯箱放大查看"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1196
+#: src/Options/SettingsFrameworkFilingTrait.php:367
 msgid "跳转证照详情页"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1204
+#: src/Options/SettingsFrameworkFilingTrait.php:375
 msgid "电子证照公示合集页"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1205
+#: src/Options/SettingsFrameworkFilingTrait.php:376
 msgid "绑定含「文派证照公示合集」区块或短代码的公开页面，页脚「证照公示」入口将自动指向该页。"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1213
+#: src/Options/SettingsFrameworkFilingTrait.php:384
 msgid "自定义合作与认证徽章"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1214
+#: src/Options/SettingsFrameworkFilingTrait.php:385
 msgid "上传行业协会、云安全或合作伙伴认证图标及链接。"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1218
-#: templates/admin/badges.php:283
+#: src/Options/SettingsFrameworkFilingTrait.php:389
+#: templates/admin/parts/badges-custom.php:32
 msgid "徽章图标"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1223
-#: templates/admin/badges.php:284
-#: templates/admin/badges.php:306
+#: src/Options/SettingsFrameworkFilingTrait.php:394
+#: templates/admin/parts/badges-custom.php:33
+#: templates/admin/parts/badges-custom.php:55
 msgid "徽章名称"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1224
+#: src/Options/SettingsFrameworkFilingTrait.php:395
 msgid "安全认证标识"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1229
+#: src/Options/SettingsFrameworkFilingTrait.php:400
 msgid "跳转链接"
 msgstr ""
 
-#: src/Options/SettingsStore.php:1239
-msgid "自动注入站点页脚"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1240
-msgid "免改主题模板，自动在页脚输出合规公示栏。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1247
-msgid "页脚合规栏版式"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1248
-msgid "跟随宿主主题文字颜色，自动适配浅色与深色页脚。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1250
-#: templates/admin/overview.php:216
-msgid "极简单行"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1251
-#: templates/admin/overview.php:217
-msgid "标准双行"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1252
-#: templates/admin/overview.php:218
-msgid "含信任徽章"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1264
-msgid "合规栏对齐方式"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1266
-msgid "居中对齐"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1267
-msgid "靠左对齐"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1268
-msgid "两端分散"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1280
-msgid "条目分隔符"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1282
-msgid "竖线 |"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1283
-msgid "圆点 ·"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1284
-msgid "纯留白"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1292
-msgid "合规栏默认显示项"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1293
-msgid "仅实际填写了内容的项目会在前台输出。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1295
-msgid "主办单位名称"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1299
-msgid "生成式 AI 服务备案号"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1304
-msgid "举报邮箱与投诉电话"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1305
-msgid "站点合规政策声明链接"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1306
-msgid "电子证照公示合集页入口"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1314
-msgid "证照与徽章默认图幅"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1316
-msgid "缩略图"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1317
-msgid "原始尺寸"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1324
-msgid "附加 CSS 类名"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1326
-msgid "附加到前台短代码与区块外层容器的自定义类名。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1332
-msgid "允许子站点覆盖网络配置"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1333
-msgid "关闭后全网子站点强制继承网络管理端的备案配置。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1339
-msgid "卸载时清理插件配置"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1340
-msgid "仅在开启此项并删除插件时移除本插件保存的设置。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1346
-msgid "备案接入服务商"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1347
-msgid "标记当前域名 ICP 备案所在的中国内地云服务商。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1354
-msgid "启用首页备案定时自检"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1355
-msgid "每日检查首页可达性、底部 ICP 备案号、beian.miit.gov.cn 链接及标题一致性。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1361
-msgid "启用接入商子域名保活访问"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1362
-msgid "按天或按周低频请求解析至原接入商中国内地服务器 IP 的子域名，核对 DNS 并产生合规访问记录。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1368
-msgid "保活子域名地址"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1370
-msgid "将该子域名解析到原接入商中国内地服务器并放置含备案号的合规落地页。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1380
-msgid "预期接入商服务器 IP / CIDR"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1382
-msgid "定期校验 A / AAAA / CNAME 最终落地 IP，脱离该集合即标记接入不符风险。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1393
-msgid "定时访问与探测频率"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1394
-msgid "按天或按周低频访问即可维持接入活跃与日志，避免触发 WAF 防护。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1410
-msgid "响应体校验关键词"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1411
-msgid "留空自动使用 ICP 备案号"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1412
-msgid "状态码 200 且正文含该关键词、不含阻断/取消接入提示词才判通过。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1422
-msgid "异常告警接收邮箱"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1424
-msgid "连续 2 次检测异常时发送提醒，预留 5 个工作日整改缓冲期。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1430
-msgid "启用《广告法》极限词巡检"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1431
-msgid "本地毫秒级检测违禁词，内容不上传外部接口，向生态插件开放巡检钩子。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1437
-msgid "启用无言（WordYeah）远程词库"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1438
-msgid "从 api.wpcy.com 单向拉取无言（WordYeah）维护的最新极限词与安全复合词清单至本地缓存。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1449
-msgid "极限词复核方式"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1450
-msgid "默认仅用本地词库扫描；启用文派心思后可在离线命中时结合语境甄别客观陈述与误报。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1454
-msgid "纯离线词库"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1455
-msgid "本地毫秒级匹配无言词库，文章内容不上传外部接口。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1462
-msgid "文派心思语义复核"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1463
-msgid "离线命中后由文派心思判断语境剔除误报，不可用时自动退回离线结果。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1479
-msgid "文派心思通道"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1493
-msgid "远程词库更新频率"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1494
-msgid "离线或网络受限时自动回退至插件内置基础词库，不影响本地扫描。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1496
-#: templates/admin/audit.php:598
-msgid "每天同步"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1497
-#: templates/admin/audit.php:599
-msgid "每周同步"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1498
-msgid "仅手动同步"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1509
-msgid "无言词库启用分组"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1510
-msgid "按站点所属行业勾选需要巡检的规则分类，减少跨行业误报。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1512
-msgid "绝对化用语（最/第一/顶级）"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1513
-msgid "无法证实承诺（永久/100%/包治）"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1514
-msgid "违规权威背书（国家级/特供/驰名）"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1515
-msgid "医疗与金融行业敏感词"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1526
-msgid "编辑器实时巡检与发布前提示"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1527
-msgid "写作时标出极限词风险与替换建议，不强制阻断发布。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1537
-msgid "全站巡检内容类型"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1538
-msgid "选择全站批量巡检扫描的公开内容类型。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1549
-msgid "站点自定义豁免词白名单"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1550
-msgid "内置 30 条安全复合词，可在此补充品牌专有豁免短语。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1560
-#: templates/admin/overview.php:290
-#: templates/admin/settings.php:484
-#: templates/admin/settings.php:488
-msgid "证照与徽章"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1561
-msgid "开启后显示「证照」标签页，支持官方预设徽标、电子证照防盗水印亮照与前台合集页。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1567
-#: templates/admin/audit.php:32
-#: templates/admin/settings.php:503
-#: templates/admin/settings.php:507
-msgid "备案与接入保活"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1568
-msgid "开启后显示「巡检」入口，提供首页备案合规定时自检与接入商子域名低频保活探测。"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1574
-#: templates/admin/settings.php:517
-#: templates/admin/settings.php:521
-msgid "广告法极限词巡检"
-msgstr ""
-
-#: src/Options/SettingsStore.php:1575
-msgid "开启后显示「巡检」入口，提供编辑器发布前风险提示、全站扫描与无言远程词库同步。"
-msgstr ""
-
-#: src/Plugin.php:145
+#: src/Plugin.php:153
 msgid "格式待核"
 msgstr ""
 
-#: src/Plugin.php:145
+#: src/Plugin.php:153
 msgid "已公示"
 msgstr ""
 
-#: src/Plugin.php:148
-msgid "已启用文派备案，待填写 ICP 备案与主体资质"
+#. translators: %s: plugin brand name
+#: src/Plugin.php:158
+#, php-format
+msgid "已启用%s，待填写 ICP 备案与主体资质"
 msgstr ""
 
-#: src/Plugin.php:149
-#: templates/admin/overview.php:263
+#: src/Plugin.php:161
+#: templates/admin/parts/overview-stats.php:151
 msgid "待填写"
 msgstr ""
 
-#: src/Plugin.php:157
+#: src/Plugin.php:169
 msgid "配置"
 msgstr ""
 
+#: src/Plugin.php:215
+msgid "格式待核对"
+msgstr ""
+
+#: src/Plugin.php:217
+msgid "备案格式待核对"
+msgstr ""
+
+#: src/Plugin.php:219
+msgid "已配置（ICP + 公安备案）"
+msgstr ""
+
+#: src/Plugin.php:221
+msgid "ICP 与公安备案已配置"
+msgstr ""
+
+#: src/Plugin.php:223
+msgid "已配置 ICP 备案（公安备案未填写）"
+msgstr ""
+
+#: src/Plugin.php:225
+msgid "已配置 ICP 备案"
+msgstr ""
+
+#: src/Plugin.php:227
+msgid "已配置公安备案（ICP 备案未填写）"
+msgstr ""
+
+#: src/Plugin.php:229
+msgid "已配置公安备案"
+msgstr ""
+
+#: src/Plugin.php:233
+msgid "待填写备案号"
+msgstr ""
+
+#. translators: %s: footer style label
+#: src/Plugin.php:247
+#, php-format
+msgid "页脚自动注入（%s）"
+msgstr ""
+
+#: src/Plugin.php:253
+msgid "区块或短代码按需调用"
+msgstr ""
+
+#: src/Plugin.php:259
+msgid "证照徽章已开启"
+msgstr ""
+
+#: src/Plugin.php:259
+msgid "证照徽章未开启"
+msgstr ""
+
+#: src/Plugin.php:265
+msgid "广告法巡检未开启"
+msgstr ""
+
+#: src/Plugin.php:267
+msgid "已开启（无言远程词库同步）"
+msgstr ""
+
+#: src/Plugin.php:268
+msgid "广告法巡检已开启"
+msgstr ""
+
+#: src/Plugin.php:270
+msgid "已开启（本地内置词库）"
+msgstr ""
+
+#: src/Plugin.php:271
+msgid "广告法巡检已开启（本地）"
+msgstr ""
+
+#: src/Plugin.php:277
+msgid "未开启（纯离线）"
+msgstr ""
+
+#: src/Plugin.php:279
+#: src/Plugin.php:313
+msgid "已联动文派心思"
+msgstr ""
+
+#: src/Plugin.php:281
+msgid "已开启（文派心思未就绪，已回退离线）"
+msgstr ""
+
+#: src/Plugin.php:289
+msgid "备案资质状态"
+msgstr ""
+
+#: src/Plugin.php:294
+msgid "展示与徽章模式"
+msgstr ""
+
+#: src/Plugin.php:298
+msgid "广告法合规巡检"
+msgstr ""
+
+#: src/Plugin.php:302
+msgid "文派心思 AI 复核"
+msgstr ""
+
+#: src/Plugin.php:357
+msgid "环境与支持信息"
+msgstr ""
+
+#: src/Plugin.php:358
+msgid "提交排查时可一键复制以下摘要"
+msgstr ""
+
+#: src/Plugin.php:363
+msgid "仅包含版本、配置状态与运行模式摘要，不含密钥、令牌或联系信息。"
+msgstr ""
+
 #. translators: %s: plugin brand name
-#: src/Plugin.php:240
+#: src/Plugin.php:461
 #, php-format
 msgid "%s（WPICP）"
 msgstr ""
 
-#: src/Plugin.php:243
+#: src/Plugin.php:464
 msgid "广告法极限词巡检已开启文派心思语义复核，结合语境剔除明显误报。"
 msgstr ""
 
-#: src/Plugin.php:244
+#: src/Plugin.php:465
 msgid "广告法语义复核"
 msgstr ""
 
@@ -1831,6 +2111,10 @@ msgstr ""
 msgid "AI 未返回有效改写结果，请采用推荐替换词。"
 msgstr ""
 
+#: src/Updater.php:233
+msgid "中国站点一站式备案资质公示、电子证照信任徽章与离线《广告法》内容合规巡检中枢。"
+msgstr ""
+
 #: templates/admin/audit.php:35
 msgid "《广告法》极限词巡检"
 msgstr ""
@@ -1848,7 +2132,7 @@ msgid "开始全站巡检"
 msgstr ""
 
 #: templates/admin/audit.php:77
-#: templates/admin/overview.php:466
+#: templates/admin/parts/overview-cards.php:164
 msgid "合规巡检"
 msgstr ""
 
@@ -1885,352 +2169,6 @@ msgstr ""
 msgid "合规巡检模块"
 msgstr ""
 
-#: templates/admin/audit.php:168
-msgid "合规边界提示：本模块由无言（WordYeah）提供合规核查能力，用于自查首页备案规范、监测 DNS 漂移与按天/周低频维持原接入商服务器访问日志，不替代新增接入、变更或注销备案法定义务。"
-msgstr ""
-
-#: templates/admin/audit.php:177
-msgid "首页合规检测"
-msgstr ""
-
-#: templates/admin/audit.php:180
-#: templates/admin/audit.php:450
-#: templates/admin/overview.php:284
-msgid "未执行"
-msgstr ""
-
-#: templates/admin/audit.php:181
-#: templates/admin/audit.php:240
-#: templates/admin/audit.php:252
-#: templates/admin/audit.php:259
-#: templates/admin/overview.php:233
-msgid "通过"
-msgstr ""
-
-#: templates/admin/audit.php:181
-#: templates/admin/overview.php:233
-msgid "待修"
-msgstr ""
-
-#: templates/admin/audit.php:184
-msgid "保活子域名 DNS"
-msgstr ""
-
-#: templates/admin/audit.php:188
-#: templates/admin/overview.php:246
-msgid "待探测"
-msgstr ""
-
-#: templates/admin/audit.php:189
-msgid "命中"
-msgstr ""
-
-#: templates/admin/audit.php:189
-#: templates/admin/audit.php:252
-msgid "漂移"
-msgstr ""
-
-#: templates/admin/audit.php:190
-#: templates/admin/overview.php:243
-msgid "主站直连"
-msgstr ""
-
-#: templates/admin/audit.php:193
-msgid "近 10 次保活成功"
-msgstr ""
-
-#: templates/admin/audit.php:195
-msgid "次"
-msgstr ""
-
-#: templates/admin/audit.php:198
-msgid "保活周期"
-msgstr ""
-
-#. translators: %s: last check time
-#: templates/admin/audit.php:209
-#, php-format
-msgid "上次检测时间：%s · 可随时点击右上角「立即执行全部检测」触发实时核查。"
-msgstr ""
-
-#: templates/admin/audit.php:212
-msgid "尚未执行首页与接入商实时检测，点击右上角「立即执行全部检测」获取首次结果。"
-msgstr ""
-
-#: templates/admin/audit.php:216
-msgid "首页备案与接入商实时体检"
-msgstr ""
-
-#: templates/admin/audit.php:227
-msgid "尚未执行首页备案与接入体检"
-msgstr ""
-
-#: templates/admin/audit.php:228
-msgid "点击右上角「立即执行全部检测」，立即核查首页 ICP 备案号、工信部官方链接、网页标题及保活子域名 DNS 归属。"
-msgstr ""
-
-#: templates/admin/audit.php:231
-msgid "支持每日自动巡检"
-msgstr ""
-
-#: templates/admin/audit.php:240
-#: templates/admin/audit.php:259
-#: templates/admin/overview.php:252
-#: templates/admin/overview.php:344
-#: templates/admin/overview.php:362
-msgid "异常"
-msgstr ""
-
-#: templates/admin/audit.php:240
-#: templates/admin/overview.php:344
-msgid "待补"
-msgstr ""
-
-#: templates/admin/audit.php:254
-msgid "接入商 DNS 解析 IP 校验（A / AAAA / CNAME）"
-msgstr ""
-
-#: templates/admin/audit.php:256
-msgid "未命中预期接入商 IP 段"
-msgstr ""
-
-#: templates/admin/audit.php:261
-msgid "保活子域名定时访问与关键词校验"
-msgstr ""
-
-#: templates/admin/audit.php:263
-msgid "访问失败"
-msgstr ""
-
-#: templates/admin/audit.php:285
-msgid "接入商合规与子域名定时保活配置"
-msgstr ""
-
-#: templates/admin/audit.php:286
-msgid "主站直连原备案服务器时无需开启保活；采用多云或 CDN 时，可开启子域名保活并按天/周低频探测。"
-msgstr ""
-
-#: templates/admin/audit.php:291
-#: templates/admin/audit.php:318
-msgid "导出单文件保活页 (index.html)"
-msgstr ""
-
-#: templates/admin/audit.php:314
-msgid "单文件合规保活落地页模板"
-msgstr ""
-
-#: templates/admin/audit.php:315
-msgid "如需在原接入商服务器部署静态备案落地页，可直接下载单文件 index.html。"
-msgstr ""
-
-#: templates/admin/audit.php:333
-msgid "接入商归属、告警邮箱与保活页导出"
-msgstr ""
-
-#: templates/admin/audit.php:334
-msgid "指定备案所属云服务商、异常告警接收邮箱，或导出单文件保活落地页。"
-msgstr ""
-
-#: templates/admin/audit.php:348
-msgid "保活子域名对应页面须展示真实合规的主体与备案号，切勿放空白页或无关内容。"
-msgstr ""
-
-#: templates/admin/audit.php:351
-msgid "保存合规与保活配置"
-msgstr ""
-
-#: templates/admin/audit.php:366
-msgid "最近保活访问与 DNS 核查日志"
-msgstr ""
-
-#: templates/admin/audit.php:372
-msgid "已开启子域名保活，执行首次探测后将在此保留最近 10 次记录。"
-msgstr ""
-
-#: templates/admin/audit.php:378
-msgid "时间"
-msgstr ""
-
-#: templates/admin/audit.php:379
-msgid "目标地址"
-msgstr ""
-
-#: templates/admin/audit.php:380
-msgid "DNS 落地 IP"
-msgstr ""
-
-#: templates/admin/audit.php:381
-msgid "HTTP / 耗时"
-msgstr ""
-
-#: templates/admin/audit.php:382
-msgid "校验结果"
-msgstr ""
-
-#: templates/admin/audit.php:390
-msgid "匹配"
-msgstr ""
-
-#: templates/admin/audit.php:390
-msgid "不符"
-msgstr ""
-
-#: templates/admin/audit.php:398
-msgid "连接失败"
-msgstr ""
-
-#: templates/admin/audit.php:426
-msgid "内置版"
-msgstr ""
-
-#: templates/admin/audit.php:427
-msgid "已缓存"
-msgstr ""
-
-#: templates/admin/audit.php:427
-#: templates/admin/overview.php:297
-msgid "待同步"
-msgstr ""
-
-#: templates/admin/audit.php:434
-msgid "生效违禁词库"
-msgstr ""
-
-#: templates/admin/audit.php:436
-msgid "条（含远程）"
-msgstr ""
-
-#: templates/admin/audit.php:436
-msgid "条（内置）"
-msgstr ""
-
-#: templates/admin/audit.php:439
-msgid "安全复合词豁免"
-msgstr ""
-
-#: templates/admin/audit.php:441
-msgid "条"
-msgstr ""
-
-#: templates/admin/audit.php:444
-msgid "词库版本（无言）"
-msgstr ""
-
-#: templates/admin/audit.php:449
-msgid "上次巡检结果"
-msgstr ""
-
-#: templates/admin/audit.php:451
-msgid "处风险"
-msgstr ""
-
-#. translators: 1: scan timestamp, 2: post count
-#: templates/admin/audit.php:461
-#, php-format
-msgid "上次扫描时间：%1$s · 共扫描 %2$d 篇公开文章与页面"
-msgstr ""
-
-#: templates/admin/audit.php:465
-msgid "使用无言（WordYeah）本地缓存词库离线扫描，站点内容不上传外部服务器。"
-msgstr ""
-
-#: templates/admin/audit.php:469
-msgid "全站《广告法》极限词巡检结果"
-msgstr ""
-
-#: templates/admin/audit.php:480
-msgid "全站巡检进度"
-msgstr ""
-
-#: templates/admin/audit.php:491
-msgid "尚未执行全站极限词巡检"
-msgstr ""
-
-#: templates/admin/audit.php:492
-msgid "点击右上角「开始全站巡检」，将自动剥离脚本样式并检测文章、页面及站点副标题中的绝对化用语。"
-msgstr ""
-
-#: templates/admin/audit.php:495
-msgid "本地毫秒级离线扫描"
-msgstr ""
-
-#. translators: %d: scanned post count
-#: templates/admin/audit.php:504
-#, php-format
-msgid "已扫描 %d 篇公开内容，未发现《广告法》极限词风险表达。"
-msgstr ""
-
-#. translators: %d: hit count
-#: templates/admin/audit.php:517
-#, php-format
-msgid "上次扫描共发现 %d 处风险表达；点击右上角「重新扫描全站」即可展开逐条高亮摘录、直达编辑与一键加入白名单。"
-msgstr ""
-
-#. translators: 1: endpoint url, 2: sync status, 3: remote count, 4: builtin count
-#: templates/admin/audit.php:531
-#, php-format
-msgid "数据源：%1$s · %2$s（远程 %3$d 条 + 内置 %4$d 条）"
-msgstr ""
-
-#. translators: %s: timestamp
-#: templates/admin/audit.php:536
-#, php-format
-msgid "上次同步：%s"
-msgstr ""
-
-#: templates/admin/audit.php:539
-msgid "尚未同步远程词库，当前使用内置词库"
-msgstr ""
-
-#: templates/admin/audit.php:547
-#: templates/admin/help.php:67
-msgid "无言（WordYeah）合规词库服务"
-msgstr ""
-
-#: templates/admin/audit.php:548
-msgid "词库由合规品牌无言（WordYeah）持续维护，仅单向拉取规则 JSON 至本地缓存，不回传任何站点文章内容。"
-msgstr ""
-
-#. translators: %s: ruleset version
-#: templates/admin/audit.php:558
-#, php-format
-msgid "无言《广告法》极限词与安全复合词库（%s）"
-msgstr ""
-
-#: templates/admin/audit.php:564
-msgid "立即同步远程词库"
-msgstr ""
-
-#: templates/admin/audit.php:586
-msgid "巡检规则与豁免白名单"
-msgstr ""
-
-#: templates/admin/audit.php:600
-msgid "仅手动"
-msgstr ""
-
-#. translators: 1: rule group count, 2: sync interval label
-#: templates/admin/audit.php:605
-#, php-format
-msgid "%1$d 个分组 · %2$s"
-msgstr ""
-
-#: templates/admin/audit.php:620
-msgid "词库分组、同步周期与扫描范围"
-msgstr ""
-
-#: templates/admin/audit.php:621
-msgid "按行业勾选无言规则分组（含医疗/金融敏感词），调整同步频率与扫描文章类型。"
-msgstr ""
-
-#: templates/admin/audit.php:635
-msgid "远程词库拉取失败时自动回退至内置基础词库；默认豁免「第一时间」「唯一标识」等安全复合词。"
-msgstr ""
-
-#: templates/admin/audit.php:638
-msgid "保存巡检配置"
-msgstr ""
-
 #: templates/admin/badges.php:30
 msgid "官方预设徽章"
 msgstr ""
@@ -2244,7 +2182,7 @@ msgid "电子证照亮照"
 msgstr ""
 
 #: templates/admin/badges.php:71
-#: templates/admin/overview.php:458
+#: templates/admin/parts/overview-cards.php:156
 msgid "证照徽章"
 msgstr ""
 
@@ -2286,423 +2224,173 @@ msgstr ""
 msgid "证照与徽章分类"
 msgstr ""
 
-#: templates/admin/badges.php:185
-msgid "官方监管与权威信任徽章"
-msgstr ""
-
-#: templates/admin/badges.php:186
-msgid "直接点选需要展示的权威徽标卡片，外链均自动采用 HTTPS。"
-msgstr ""
-
-#. translators: 1: selected count, 2: total count
-#: templates/admin/badges.php:191
-#, php-format
-msgid "已选 %1$d / %2$d"
-msgstr ""
-
-#: templates/admin/badges.php:200
-msgid "按机构分类筛选"
-msgstr ""
-
-#: templates/admin/badges.php:220
-msgid "搜索徽标名称…"
-msgstr ""
-
-#: templates/admin/badges.php:220
-msgid "搜索徽标名称"
-msgstr ""
-
-#: templates/admin/badges.php:221
-msgid "全选"
-msgstr ""
-
-#: templates/admin/badges.php:222
-msgid "清空"
-msgstr ""
-
-#: templates/admin/badges.php:247
-msgid "勾选后即可在页脚「含信任徽章」版式或「信任徽章」区块中输出。"
-msgstr ""
-
-#: templates/admin/badges.php:250
-msgid "保存预设徽章"
-msgstr ""
-
-#: templates/admin/badges.php:265
-msgid "自定义合作与安全认证徽章"
-msgstr ""
-
-#: templates/admin/badges.php:266
-msgid "点击左侧图标区从媒体库上传或替换图片，外链自动强制升级为 HTTPS。"
-msgstr ""
-
-#: templates/admin/badges.php:270
-msgid "添加自定义徽章"
-msgstr ""
-
-#: templates/admin/badges.php:285
-msgid "核验跳转链接（自动 HTTPS）"
-msgstr ""
-
-#: templates/admin/badges.php:286
-#: templates/admin/settings.php:226
-msgid "操作"
-msgstr ""
-
-#: templates/admin/badges.php:299
-msgid "选择徽章图片"
-msgstr ""
-
-#: templates/admin/badges.php:303
-msgid "选择图片"
-msgstr ""
-
-#: templates/admin/badges.php:306
-msgid "如：ISO 27001 信息安全认证"
-msgstr ""
-
-#: templates/admin/badges.php:307
-msgid "核验跳转链接"
-msgstr ""
-
-#: templates/admin/badges.php:309
-msgid "更换"
-msgstr ""
-
-#: templates/admin/badges.php:310
-#: templates/admin/badges.php:490
-#: templates/admin/settings.php:239
-msgid "移除"
-msgstr ""
-
-#: templates/admin/badges.php:319
-msgid "暂未添加自定义合作徽章"
-msgstr ""
-
-#: templates/admin/badges.php:320
-msgid "可上传行业协会、云安全或合作伙伴认证图标，并配置对应的官方核验链接。"
-msgstr ""
-
-#: templates/admin/badges.php:326
-msgid "添加第一枚徽章"
-msgstr ""
-
-#: templates/admin/badges.php:340
-msgid "自定义徽章将紧随官方预设徽章在页脚与「信任徽章」区块中输出。"
-msgstr ""
-
-#: templates/admin/badges.php:343
-msgid "保存自定义徽章"
-msgstr ""
-
-#: templates/admin/badges.php:385
-msgid "预览前台合集页"
-msgstr ""
-
-#: templates/admin/badges.php:398
-msgid "一键生成公示合集页"
-msgstr ""
-
-#: templates/admin/badges.php:409
-msgid "批量上传证照"
-msgstr ""
-
-#: templates/admin/badges.php:420
-msgid "电子证照与营业执照复印件管理"
-msgstr ""
-
-#: templates/admin/badges.php:421
-msgid "支持批量上传营业执照、行业许可、软著商标与体系认证（最多 100 项），可自定义分类并实时预览输出水印。"
-msgstr ""
-
-#: templates/admin/badges.php:448
-msgid "搜索证照标题或编号…"
-msgstr ""
-
-#: templates/admin/badges.php:448
-msgid "搜索证照"
-msgstr ""
-
-#: templates/admin/badges.php:489
-msgid "编辑信息"
-msgstr ""
-
-#: templates/admin/badges.php:496
-msgid "上传证照复印件（可多选）"
-msgstr ""
-
-#: templates/admin/badges.php:502
-msgid "编辑证照台账信息"
-msgstr ""
-
-#: templates/admin/badges.php:510
-msgid "证照分类（可自定义输入）"
-msgstr ""
-
-#: templates/admin/badges.php:512
-msgid "点选常用分类或直接输入任意分类名"
-msgstr ""
-
-#: templates/admin/badges.php:516
-msgid "网络文化许可"
-msgstr ""
-
-#: templates/admin/badges.php:517
-msgid "食品经营许可"
-msgstr ""
-
-#: templates/admin/badges.php:518
-msgid "出版物经营许可"
-msgstr ""
-
-#: templates/admin/badges.php:519
-msgid "医药/医疗器械资质"
-msgstr ""
-
-#: templates/admin/badges.php:521
-msgid "软件著作权"
-msgstr ""
-
-#: templates/admin/badges.php:522
-msgid "商标注册证"
-msgstr ""
-
-#: templates/admin/badges.php:524
-msgid "高新技术/荣誉认证"
-msgstr ""
-
-#: templates/admin/badges.php:525
-msgid "行业授权书"
-msgstr ""
-
-#: templates/admin/badges.php:526
-msgid "其他资质"
-msgstr ""
-
-#: templates/admin/badges.php:532
-msgid "统一社会信用代码、许可证号或证书编号"
-msgstr ""
-
-#: templates/admin/badges.php:535
-msgid "有效期（到期前 30 天提醒）"
-msgstr ""
-
-#: templates/admin/badges.php:536
-msgid "留空为长期有效，或填 YYYY-MM-DD"
-msgstr ""
-
-#: templates/admin/badges.php:539
-msgid "前台画廊展示"
-msgstr ""
-
-#: templates/admin/badges.php:541
-msgid "在亮照画廊、公示合集页与区块中公开展示此证照"
-msgstr ""
-
-#: templates/admin/badges.php:546
-msgid "取消"
-msgstr ""
-
-#: templates/admin/badges.php:547
-msgid "更换扫描件"
-msgstr ""
-
-#: templates/admin/badges.php:548
-msgid "确定更新"
-msgstr ""
-
-#: templates/admin/badges.php:556
-msgid "编辑合集页区块"
-msgstr ""
-
-#. translators: 1: page title, 2: page url
-#: templates/admin/badges.php:568
-#, php-format
-msgid "前台合集页已绑定：%1$s（%2$s）"
-msgstr ""
-
-#: templates/admin/badges.php:572
-msgid "点击右上角「一键生成公示合集页」可自动建页并在页脚显示「证照公示」入口。"
-msgstr ""
-
-#: templates/admin/badges.php:581
-msgid "亮照输出水印与防盗保护"
-msgstr ""
-
-#: templates/admin/badges.php:582
-msgid "修改下方水印开关或文案，上方证照卡片会即时更新水印预览；高级样式与图幅按需展开。"
-msgstr ""
-
-#: templates/admin/badges.php:596
-msgid "前端叠层"
-msgstr ""
-
-#: templates/admin/badges.php:597
-msgid "服务端合成"
-msgstr ""
-
-#: templates/admin/badges.php:607
-msgid "跳转合集页"
-msgstr ""
-
-#: templates/admin/badges.php:608
-msgid "灯箱放大"
-msgstr ""
-
-#: templates/admin/badges.php:620
-msgid "水印排布、浓度与合成引擎"
-msgstr ""
-
-#: templates/admin/badges.php:621
-msgid "调整平铺/居中/右下样式、浓度配色及服务端 GD 真图合成或前端叠层模式。"
-msgstr ""
-
-#: templates/admin/badges.php:629
-msgid "画廊点击行为、合集页绑定与图幅"
-msgstr ""
-
-#: templates/admin/badges.php:630
-msgid "自定义缩略图点击方式、更换绑定的证照公示合集页及默认输出图幅。"
-msgstr ""
-
-#: templates/admin/badges.php:644
-msgid "服务端合成模式会按需输出带水印缓存副本并防止直接保存无水印原图，支持区块与 [wpicp_certificates] 展示。"
-msgstr ""
-
-#: templates/admin/badges.php:647
-msgid "保存证照与水印设置"
-msgstr ""
-
-#: templates/admin/badges.php:662
+#: templates/admin/badges.php:182
 msgid "有未保存的证照徽章更改"
 msgstr ""
 
-#: templates/admin/badges.php:663
+#: templates/admin/badges.php:183
+#: templates/admin/parts/settings-display.php:154
 #: templates/admin/settings.php:287
-#: templates/admin/settings.php:435
 msgid "保存设置"
 msgstr ""
 
-#: templates/admin/help.php:22
-msgid "使用帮助"
+#: templates/admin/help.php:29
+msgid "备案设置"
 msgstr ""
 
-#: templates/admin/help.php:23
-msgid "了解备案同步、接入商子域名保活、电子证照水印与无言（WordYeah）合规巡检。"
+#: templates/admin/help.php:30
+msgid "维护 ICP、公安网安备案号与页脚展示方式"
 msgstr ""
 
-#: templates/admin/help.php:33
-msgid "快速上手与全站双向同步"
+#: templates/admin/help.php:35
+msgid "维护工具"
 msgstr ""
 
-#: templates/admin/help.php:34
-msgid "一处维护，核心与生态自动同步"
+#: templates/admin/help.php:36
+msgid "导入导出配置、旧版迁移与恢复默认设置"
 msgstr ""
 
-#: templates/admin/help.php:41
-msgid "填写基础备案与网站登记名称"
-msgstr ""
-
-#: templates/admin/help.php:42
-msgid "在「备案资质」页填入工信部 ICP 备案号、工信部登记网站名称、公安联网备案号及主办单位法定全称。保存后自动双向同步至 WordPress「设置 → 常规」中的 ICP 备案号选项。"
-msgstr ""
-
-#: templates/admin/help.php:45
-msgid "在顶部工作台配置页脚合规栏"
-msgstr ""
-
-#: templates/admin/help.php:46
-msgid "在「前台展示」页顶部预览工作台实时对比浅/深色页脚效果，按需开启自动页脚注入并选择极简单行、标准双行或含信任徽章版式；区块主题可直接插入「备案合规栏」或「信任徽章」区块。"
-msgstr ""
-
-#: templates/admin/help.php:49
-msgid "管理电子证照复印件与输出水印"
-msgstr ""
-
-#: templates/admin/help.php:50
-msgid "在「证照徽章 → 电子证照亮照」集中管理营业执照与行政许可证扫描件，可登记分类、编号与有效期（到期前 30 天提醒），并开启服务端水印合成与防右键另存保护。"
-msgstr ""
-
-#: templates/admin/help.php:55
-msgid "接入商合规保活与无言（WordYeah）远程词库"
-msgstr ""
-
-#: templates/admin/help.php:56
-msgid "按天/周低频保活探测与 api.wpcy.com 单向词库同步"
-msgstr ""
-
-#: templates/admin/help.php:63
-msgid "首页备案自检与接入商子域名保活"
-msgstr ""
-
-#: templates/admin/help.php:64
-msgid "每日自动检查首页可达性、底部备案号、beian.miit.gov.cn 官方链接与标题一致性。采用多云或 CDN 时，可导出单文件合规保活页部署至原备案接入商内地服务器，由插件按天或按周低频探测 DNS 归属与 HTTP 200 状态。"
-msgstr ""
-
-#: templates/admin/help.php:68
-msgid "《广告法》极限词库与安全复合词由合规品牌无言（WordYeah）持续维护，插件通过 https://api.wpcy.com/wordyeah/v1/ad-law-rules.json 单向拉取规则 JSON 至本地缓存，不回传任何站点文章内容；网络受限时自动回退至内置基础词库。"
-msgstr ""
-
-#: templates/admin/help.php:73
-msgid "古腾堡原生区块与传统短代码对照"
-msgstr ""
-
-#: templates/admin/help.php:74
-msgid "推荐新站优先使用 4 个原生区块，同时 100% 兼容旧版 12 个短代码"
-msgstr ""
-
-#: templates/admin/help.php:81
-msgid "4 个原生古腾堡动态区块（推荐）"
-msgstr ""
-
-#: templates/admin/help.php:82
-msgid "在区块编辑器或全站编辑（FSE）中直接搜索「文派」即可插入："
-msgstr ""
-
-#: templates/admin/help.php:87
-msgid "旧短代码区块亦支持在编辑器中一键转换为对应原生区块。"
-msgstr ""
-
-#: templates/admin/help.php:90
-msgid "统一短代码与旧版 WPICP License 兼容"
-msgstr ""
-
-#: templates/admin/help.php:91
-msgid "输出完整合规栏；"
-msgstr ""
-
-#: templates/admin/help.php:91
-msgid "输出带分类筛选的证照公示合集；完整保留全部 12 个历史短代码："
-msgstr ""
-
-#: templates/admin/help.php:96
-msgid "多站点继承、导入导出与重置说明"
-msgstr ""
-
-#: templates/admin/help.php:97
-msgid "安全备份与恢复边界"
-msgstr ""
-
-#: templates/admin/help.php:104
-msgid "WordPress 多站点网络管理"
-msgstr ""
-
-#: templates/admin/help.php:105
-msgid "网络管理中心「设置 → 备案」可配置全网默认备案与徽章；开启「允许子站点覆盖网络配置」后，各子站可单独填写自身主体与备案号。"
-msgstr ""
-
-#: templates/admin/help.php:108
-msgid "重置与文档查阅"
+#: templates/admin/help.php:44
+msgid "查阅备案公示规范、原生区块与排障手册"
 msgstr ""
 
 #. translators: %s: documentation domain
-#: templates/admin/help.php:111
+#: templates/admin/help.php:54
 #, php-format
 msgid "「工具」页中的重置操作仅将插件选项恢复为初始默认值，不会删除已上传的媒体库图片或文章内容。更多集成说明请查阅 %s 在线文档。"
 msgstr ""
 
-#: templates/admin/help.php:120
-msgid "在线文档中心"
+#: templates/admin/help.php:57
+msgid "「工具」页中的重置操作仅将插件选项恢复为初始默认值，不会删除已上传的媒体库图片或文章内容。"
+msgstr ""
+
+#: templates/admin/help.php:61
+msgid "快速上手与全站双向同步"
+msgstr ""
+
+#: templates/admin/help.php:62
+msgid "一处维护，核心与生态自动同步"
+msgstr ""
+
+#: templates/admin/help.php:67
+msgid "填写基础备案与网站登记名称"
+msgstr ""
+
+#: templates/admin/help.php:68
+msgid "在「备案资质」页填入工信部 ICP 备案号、工信部登记网站名称、公安联网备案号及主办单位法定全称。保存后自动双向同步至 WordPress「设置 → 常规」中的 ICP 备案号选项。"
+msgstr ""
+
+#: templates/admin/help.php:71
+msgid "在顶部工作台配置页脚合规栏"
+msgstr ""
+
+#: templates/admin/help.php:72
+msgid "在「前台展示」页顶部预览工作台实时对比浅/深色页脚效果，按需开启自动页脚注入并选择极简单行、标准双行或含信任徽章版式；区块主题可直接插入「备案合规栏」或「信任徽章」区块。"
+msgstr ""
+
+#: templates/admin/help.php:75
+msgid "管理电子证照复印件与输出水印"
+msgstr ""
+
+#: templates/admin/help.php:76
+msgid "在「证照徽章 → 电子证照亮照」集中管理营业执照与行政许可证扫描件，可登记分类、编号与有效期（到期前 30 天提醒），并开启服务端水印合成与防右键另存保护。"
+msgstr ""
+
+#: templates/admin/help.php:81
+msgid "接入商合规保活与无言（WordYeah）远程词库"
+msgstr ""
+
+#: templates/admin/help.php:82
+msgid "按天/周低频保活探测与 api.wpcy.com 单向词库同步"
+msgstr ""
+
+#: templates/admin/help.php:87
+msgid "首页备案自检与接入商子域名保活"
+msgstr ""
+
+#: templates/admin/help.php:88
+msgid "每日自动检查首页可达性、底部备案号、beian.miit.gov.cn 官方链接与标题一致性。采用多云或 CDN 时，可导出单文件合规保活页部署至原备案接入商内地服务器，由插件按天或按周低频探测 DNS 归属与 HTTP 200 状态。"
+msgstr ""
+
+#: templates/admin/help.php:91
+#: templates/admin/parts/audit-adlaw.php:141
+msgid "无言（WordYeah）合规词库服务"
+msgstr ""
+
+#: templates/admin/help.php:92
+msgid "《广告法》极限词库与安全复合词由合规品牌无言（WordYeah）持续维护，插件通过 https://api.wpcy.com/wordyeah/v1/ad-law-rules.json 单向拉取规则 JSON 至本地缓存，不回传任何站点文章内容；网络受限时自动回退至内置基础词库。"
+msgstr ""
+
+#: templates/admin/help.php:97
+msgid "古腾堡原生区块与传统短代码对照"
+msgstr ""
+
+#: templates/admin/help.php:98
+msgid "推荐新站优先使用 4 个原生区块，同时 100% 兼容旧版 12 个短代码"
+msgstr ""
+
+#: templates/admin/help.php:103
+msgid "4 个原生古腾堡动态区块（推荐）"
+msgstr ""
+
+#: templates/admin/help.php:104
+msgid "在区块编辑器或全站编辑（FSE）中直接搜索「文派」即可插入："
+msgstr ""
+
+#: templates/admin/help.php:109
+msgid "旧短代码区块亦支持在编辑器中一键转换为对应原生区块。"
+msgstr ""
+
+#: templates/admin/help.php:112
+msgid "统一短代码与旧版 WPICP License 兼容"
+msgstr ""
+
+#: templates/admin/help.php:113
+msgid "输出完整合规栏；"
+msgstr ""
+
+#: templates/admin/help.php:113
+msgid "输出带分类筛选的证照公示合集；完整保留全部 12 个历史短代码："
+msgstr ""
+
+#: templates/admin/help.php:118
+msgid "多站点继承、导入导出与重置说明"
+msgstr ""
+
+#: templates/admin/help.php:119
+msgid "安全备份与恢复边界"
+msgstr ""
+
+#: templates/admin/help.php:124
+msgid "WordPress 多站点网络管理"
+msgstr ""
+
+#: templates/admin/help.php:125
+msgid "网络管理中心「设置 → 备案」可配置全网默认备案与徽章；开启「允许子站点覆盖网络配置」后，各子站可单独填写自身主体与备案号。"
+msgstr ""
+
+#: templates/admin/help.php:128
+msgid "重置与文档查阅"
+msgstr ""
+
+#: templates/admin/help.php:139
+msgid "使用帮助"
+msgstr ""
+
+#: templates/admin/help.php:140
+msgid "了解备案同步、接入商子域名保活、电子证照水印与无言（WordYeah）合规巡检。"
+msgstr ""
+
+#: templates/admin/help.php:161
+msgid "提供菜单收纳与品牌白标继承，并在服务页与诊断页汇总站点备案状态。"
+msgstr ""
+
+#: templates/admin/help.php:162
+msgid "为《广告法》极限词巡检提供站内 AI 语境复核，自动剔除客观事实类误报。"
+msgstr ""
+
+#: templates/admin/help.php:163
+msgid "页脚直接读取文派备案登记的 ICP 与公安网安备案号，无需重复维护。"
 msgstr ""
 
 #: templates/admin/overview.php:61
@@ -2751,288 +2439,1022 @@ msgstr ""
 msgid "收起协同"
 msgstr ""
 
-#: templates/admin/overview.php:131
-msgid "已自动从旧版 WPICP License 无损迁移全部备案与证照配置并停用旧插件。"
+#: templates/admin/parts/audit-access.php:31
+msgid "合规边界提示：本模块由无言（WordYeah）提供合规核查能力，用于自查首页备案规范、监测 DNS 漂移与按天/周低频维持原接入商服务器访问日志，不替代新增接入、变更或注销备案法定义务。"
 msgstr ""
 
-#: templates/admin/overview.php:140
-msgid "尚未登记站点备案与主体资质"
+#: templates/admin/parts/audit-access.php:40
+msgid "首页合规检测"
 msgstr ""
 
-#: templates/admin/overview.php:141
-msgid "一处填写 ICP 备案号、公安联网备案号与主体全称，自动同步全站页脚与文派生态；证照、保活与巡检功能可在「设置 → 功能」按需开启。"
+#: templates/admin/parts/audit-access.php:43
+#: templates/admin/parts/audit-adlaw.php:44
+#: templates/admin/parts/overview-stats.php:172
+msgid "未执行"
 msgstr ""
 
-#: templates/admin/overview.php:144
-msgid "填写备案信息"
+#: templates/admin/parts/audit-access.php:44
+#: templates/admin/parts/audit-access.php:103
+#: templates/admin/parts/audit-access.php:115
+#: templates/admin/parts/audit-access.php:122
+#: templates/admin/parts/overview-stats.php:121
+msgid "通过"
 msgstr ""
 
-#: templates/admin/overview.php:149
-msgid "按需开启扩展功能"
+#: templates/admin/parts/audit-access.php:44
+#: templates/admin/parts/overview-stats.php:121
+msgid "待修"
 msgstr ""
 
-#: templates/admin/overview.php:161
-msgid "接入商保活子域名检测异常，存在取消接入风险"
+#: templates/admin/parts/audit-access.php:47
+msgid "保活子域名 DNS"
 msgstr ""
 
-#: templates/admin/overview.php:162
-msgid "请核查保活子域名 DNS 解析与页面可达性。"
+#: templates/admin/parts/audit-access.php:51
+#: templates/admin/parts/overview-stats.php:134
+msgid "待探测"
 msgstr ""
 
-#: templates/admin/overview.php:165
-msgid "查看接入核查详情"
+#: templates/admin/parts/audit-access.php:52
+msgid "命中"
 msgstr ""
 
-#: templates/admin/overview.php:177
-msgid "备案编号格式存在异常"
+#: templates/admin/parts/audit-access.php:52
+#: templates/admin/parts/audit-access.php:115
+msgid "漂移"
 msgstr ""
 
-#: templates/admin/overview.php:181
-msgid "立即核对修正"
+#: templates/admin/parts/audit-access.php:53
+#: templates/admin/parts/overview-stats.php:131
+msgid "主站直连"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:56
+msgid "近 10 次保活成功"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:58
+msgid "次"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:61
+msgid "保活周期"
+msgstr ""
+
+#. translators: %s: last check time
+#: templates/admin/parts/audit-access.php:72
+#, php-format
+msgid "上次检测时间：%s · 可随时点击右上角「立即执行全部检测」触发实时核查。"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:75
+msgid "尚未执行首页与接入商实时检测，点击右上角「立即执行全部检测」获取首次结果。"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:79
+msgid "首页备案与接入商实时体检"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:90
+msgid "尚未执行首页备案与接入体检"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:91
+msgid "点击右上角「立即执行全部检测」，立即核查首页 ICP 备案号、工信部官方链接、网页标题及保活子域名 DNS 归属。"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:94
+msgid "支持每日自动巡检"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:103
+#: templates/admin/parts/audit-access.php:122
+#: templates/admin/parts/overview-cards.php:42
+#: templates/admin/parts/overview-cards.php:60
+#: templates/admin/parts/overview-stats.php:140
+msgid "异常"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:103
+#: templates/admin/parts/overview-cards.php:42
+msgid "待补"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:117
+msgid "接入商 DNS 解析 IP 校验（A / AAAA / CNAME）"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:119
+msgid "未命中预期接入商 IP 段"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:124
+msgid "保活子域名定时访问与关键词校验"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:126
+msgid "访问失败"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:148
+msgid "接入商合规与子域名定时保活配置"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:149
+msgid "主站直连原备案服务器时无需开启保活；采用多云或 CDN 时，可开启子域名保活并按天/周低频探测。"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:154
+#: templates/admin/parts/audit-access.php:181
+msgid "导出单文件保活页 (index.html)"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:177
+msgid "单文件合规保活落地页模板"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:178
+msgid "如需在原接入商服务器部署静态备案落地页，可直接下载单文件 index.html。"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:196
+msgid "接入商归属、告警邮箱与保活页导出"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:197
+msgid "指定备案所属云服务商、异常告警接收邮箱，或导出单文件保活落地页。"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:211
+msgid "保活子域名对应页面须展示真实合规的主体与备案号，切勿放空白页或无关内容。"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:214
+msgid "保存合规与保活配置"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:229
+msgid "最近保活访问与 DNS 核查日志"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:235
+msgid "已开启子域名保活，执行首次探测后将在此保留最近 10 次记录。"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:241
+msgid "时间"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:242
+msgid "目标地址"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:243
+msgid "DNS 解析 IP"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:244
+msgid "HTTP / 耗时"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:245
+msgid "校验结果"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:253
+msgid "匹配"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:253
+msgid "不符"
+msgstr ""
+
+#: templates/admin/parts/audit-access.php:261
+msgid "连接失败"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:20
+msgid "内置版"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:21
+msgid "已缓存"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:21
+#: templates/admin/parts/overview-stats.php:185
+msgid "待同步"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:28
+msgid "生效违禁词库"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:30
+msgid "条（含远程）"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:30
+msgid "条（内置）"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:33
+msgid "安全复合词豁免"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:35
+msgid "条"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:38
+msgid "词库版本（无言）"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:43
+msgid "上次巡检结果"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:45
+msgid "处风险"
+msgstr ""
+
+#. translators: 1: scan timestamp, 2: post count
+#: templates/admin/parts/audit-adlaw.php:55
+#, php-format
+msgid "上次扫描时间：%1$s · 共扫描 %2$d 篇公开文章与页面"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:59
+msgid "使用无言（WordYeah）本地缓存词库离线扫描，站点内容不上传外部服务器。"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:63
+msgid "全站《广告法》极限词巡检结果"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:74
+msgid "全站巡检进度"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:85
+msgid "尚未执行全站极限词巡检"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:86
+msgid "点击右上角「开始全站巡检」，将自动剥离脚本样式并检测文章、页面及站点副标题中的绝对化用语。"
+msgstr ""
+
+#: templates/admin/parts/audit-adlaw.php:89
+msgid "本地毫秒级离线扫描"
+msgstr ""
+
+#. translators: %d: scanned post count
+#: templates/admin/parts/audit-adlaw.php:98
+#, php-format
+msgid "已扫描 %d 篇公开内容，未发现《广告法》极限词风险表达。"
 msgstr ""
 
 #. translators: %d: hit count
-#: templates/admin/overview.php:195
+#: templates/admin/parts/audit-adlaw.php:111
 #, php-format
-msgid "全站巡检发现 %d 处《广告法》风险表达"
+msgid "上次扫描共发现 %d 处风险表达；点击右上角「重新扫描全站」即可展开逐条高亮摘录、直达编辑与一键加入白名单。"
 msgstr ""
 
-#: templates/admin/overview.php:198
-msgid "建议前往合规巡检页复核修订，或将专有名词加入豁免白名单。"
+#. translators: 1: endpoint url, 2: sync status, 3: remote count, 4: builtin count
+#: templates/admin/parts/audit-adlaw.php:125
+#, php-format
+msgid "数据源：%1$s · %2$s（远程 %3$d 条 + 内置 %4$d 条）"
 msgstr ""
 
-#: templates/admin/overview.php:201
-msgid "查看巡检详情"
+#. translators: %s: timestamp
+#: templates/admin/parts/audit-adlaw.php:130
+#, php-format
+msgid "上次同步：%s"
 msgstr ""
 
-#: templates/admin/overview.php:223
-msgid "已登记资质"
+#: templates/admin/parts/audit-adlaw.php:133
+msgid "尚未同步远程词库，当前使用内置词库"
 msgstr ""
 
-#: templates/admin/overview.php:225
-#: templates/admin/overview.php:292
-msgid "项"
+#: templates/admin/parts/audit-adlaw.php:142
+msgid "词库由合规品牌无言（WordYeah）持续维护，仅单向拉取规则 JSON 至本地缓存，不回传任何站点文章内容。"
 msgstr ""
 
-#: templates/admin/overview.php:230
-msgid "未检"
+#. translators: %s: ruleset version
+#: templates/admin/parts/audit-adlaw.php:152
+#, php-format
+msgid "无言《广告法》极限词与安全复合词库（%s）"
 msgstr ""
 
-#: templates/admin/overview.php:237
-msgid "首页备案自检"
+#: templates/admin/parts/audit-adlaw.php:158
+msgid "立即同步远程词库"
 msgstr ""
 
-#: templates/admin/overview.php:249
-#: templates/admin/overview.php:264
-#: templates/admin/overview.php:343
-#: templates/admin/overview.php:362
-msgid "正常"
+#: templates/admin/parts/audit-adlaw.php:180
+msgid "巡检规则与豁免白名单"
 msgstr ""
 
-#: templates/admin/overview.php:257
-msgid "接入商保活"
+#: templates/admin/parts/audit-adlaw.php:194
+msgid "仅手动"
 msgstr ""
 
-#: templates/admin/overview.php:264
-msgid "有异常"
+#. translators: 1: rule group count, 2: sync interval label
+#: templates/admin/parts/audit-adlaw.php:199
+#, php-format
+msgid "%1$d 个分组 · %2$s"
 msgstr ""
 
-#: templates/admin/overview.php:266
-msgid "未登记"
+#: templates/admin/parts/audit-adlaw.php:214
+msgid "词库分组、同步周期与扫描范围"
 msgstr ""
 
-#: templates/admin/overview.php:267
-msgid "ICP + 公安"
+#: templates/admin/parts/audit-adlaw.php:215
+msgid "按行业勾选无言规则分组（含医疗/金融敏感词），调整同步频率与扫描文章类型。"
 msgstr ""
 
-#: templates/admin/overview.php:267
-msgid "已登记 ICP"
+#: templates/admin/parts/audit-adlaw.php:229
+msgid "远程词库拉取失败时自动回退至内置基础词库；默认豁免「第一时间」「唯一标识」等安全复合词。"
 msgstr ""
 
-#: templates/admin/overview.php:270
-msgid "备案格式校验"
+#: templates/admin/parts/audit-adlaw.php:232
+msgid "保存巡检配置"
 msgstr ""
 
-#: templates/admin/overview.php:275
-msgid "前台输出通道"
+#: templates/admin/parts/badges-certificates.php:43
+msgid "预览前台合集页"
 msgstr ""
 
-#: templates/admin/overview.php:276
-msgid "自动注入"
+#: templates/admin/parts/badges-certificates.php:56
+msgid "一键生成公示合集页"
 msgstr ""
 
-#: templates/admin/overview.php:276
-msgid "手动调用"
+#: templates/admin/parts/badges-certificates.php:67
+msgid "批量上传证照"
 msgstr ""
 
-#: templates/admin/overview.php:283
-msgid "广告法风险"
+#: templates/admin/parts/badges-certificates.php:78
+msgid "电子证照与营业执照复印件管理"
 msgstr ""
 
-#: templates/admin/overview.php:285
-msgid "处"
+#: templates/admin/parts/badges-certificates.php:79
+msgid "支持批量上传营业执照、行业许可、软著商标与体系认证（最多 100 项），可自定义分类并实时预览输出水印。"
 msgstr ""
 
-#: templates/admin/overview.php:296
-msgid "核心双向同步"
+#: templates/admin/parts/badges-certificates.php:106
+msgid "搜索证照标题或编号…"
 msgstr ""
 
-#: templates/admin/overview.php:297
-msgid "已同步"
+#: templates/admin/parts/badges-certificates.php:106
+msgid "搜索证照"
 msgstr ""
 
-#: templates/admin/overview.php:308
-msgid "WordPress 核心常规备案项尚未与本站配置同步"
+#: templates/admin/parts/badges-certificates.php:147
+msgid "编辑信息"
 msgstr ""
 
-#: templates/admin/overview.php:309
-msgid "展开查看"
+#: templates/admin/parts/badges-certificates.php:148
+#: templates/admin/parts/badges-custom.php:59
+#: templates/admin/settings.php:239
+msgid "移除"
 msgstr ""
 
-#: templates/admin/overview.php:321
+#: templates/admin/parts/badges-certificates.php:154
+msgid "上传证照复印件（可多选）"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:160
+msgid "编辑证照台账信息"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:168
+msgid "证照分类（可自定义输入）"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:170
+msgid "点选常用分类或直接输入任意分类名"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:174
+msgid "网络文化许可"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:175
+msgid "食品经营许可"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:176
+msgid "出版物经营许可"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:177
+msgid "医药/医疗器械资质"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:179
+msgid "软件著作权"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:180
+msgid "商标注册证"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:182
+msgid "高新技术/荣誉认证"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:183
+msgid "行业授权书"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:184
+msgid "其他资质"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:190
+msgid "统一社会信用代码、许可证号或证书编号"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:193
+msgid "有效期（到期前 30 天提醒）"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:194
+msgid "留空为长期有效，或填 YYYY-MM-DD"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:197
+msgid "前台画廊展示"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:199
+msgid "在亮照画廊、公示合集页与区块中公开展示此证照"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:204
+msgid "取消"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:205
+msgid "更换扫描件"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:206
+msgid "确定更新"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:214
+msgid "编辑合集页区块"
+msgstr ""
+
+#. translators: 1: page title, 2: page url
+#: templates/admin/parts/badges-certificates.php:226
+#, php-format
+msgid "前台合集页已绑定：%1$s（%2$s）"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:230
+msgid "点击右上角「一键生成公示合集页」可自动建页并在页脚显示「证照公示」入口。"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:239
+msgid "亮照输出水印与防盗保护"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:240
+msgid "修改下方水印开关或文案，上方证照卡片会即时更新水印预览；高级样式与图幅按需展开。"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:254
+msgid "前端叠层"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:255
+msgid "服务端合成"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:265
+msgid "跳转合集页"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:266
+msgid "灯箱放大"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:278
+msgid "水印排布、浓度与合成引擎"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:279
+msgid "调整平铺/居中/右下样式、浓度配色及服务端 GD 真图合成或前端叠层模式。"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:287
+msgid "画廊点击行为、合集页绑定与图幅"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:288
+msgid "自定义缩略图点击方式、更换绑定的证照公示合集页及默认输出图幅。"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:302
+msgid "服务端合成模式会按需输出带水印缓存副本并防止直接保存无水印原图，支持区块与 [wpicp_certificates] 展示。"
+msgstr ""
+
+#: templates/admin/parts/badges-certificates.php:305
+msgid "保存证照与水印设置"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:14
+msgid "自定义合作与安全认证徽章"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:15
+msgid "点击左侧图标区从媒体库上传或替换图片，外链自动强制升级为 HTTPS。"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:19
+msgid "添加自定义徽章"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:34
+msgid "核验跳转链接（自动 HTTPS）"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:35
+#: templates/admin/settings.php:226
+msgid "操作"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:48
+msgid "选择徽章图片"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:52
+msgid "选择图片"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:55
+msgid "如：ISO 27001 信息安全认证"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:56
+msgid "核验跳转链接"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:58
+msgid "更换"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:68
+msgid "暂未添加自定义合作徽章"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:69
+msgid "可上传行业协会、云安全或合作伙伴认证图标，并配置对应的官方核验链接。"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:75
+msgid "添加第一枚徽章"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:89
+msgid "自定义徽章将紧随官方预设徽章在页脚与「信任徽章」区块中输出。"
+msgstr ""
+
+#: templates/admin/parts/badges-custom.php:92
+msgid "保存自定义徽章"
+msgstr ""
+
+#: templates/admin/parts/badges-presets.php:25
+msgid "官方监管与权威信任徽章"
+msgstr ""
+
+#: templates/admin/parts/badges-presets.php:26
+msgid "直接点选需要展示的权威徽标卡片，外链均自动采用 HTTPS。"
+msgstr ""
+
+#. translators: 1: selected count, 2: total count
+#: templates/admin/parts/badges-presets.php:31
+#, php-format
+msgid "已选 %1$d / %2$d"
+msgstr ""
+
+#: templates/admin/parts/badges-presets.php:40
+msgid "按机构分类筛选"
+msgstr ""
+
+#: templates/admin/parts/badges-presets.php:60
+msgid "搜索徽标名称…"
+msgstr ""
+
+#: templates/admin/parts/badges-presets.php:60
+msgid "搜索徽标名称"
+msgstr ""
+
+#: templates/admin/parts/badges-presets.php:61
+msgid "全选"
+msgstr ""
+
+#: templates/admin/parts/badges-presets.php:62
+msgid "清空"
+msgstr ""
+
+#: templates/admin/parts/badges-presets.php:87
+msgid "勾选后即可在页脚「含信任徽章」版式或「信任徽章」区块中输出。"
+msgstr ""
+
+#: templates/admin/parts/badges-presets.php:90
+msgid "保存预设徽章"
+msgstr ""
+
+#: templates/admin/parts/overview-cards.php:19
 msgid "站点备案与合规体检"
 msgstr ""
 
-#: templates/admin/overview.php:352
+#: templates/admin/parts/overview-cards.php:41
+#: templates/admin/parts/overview-cards.php:60
+#: templates/admin/parts/overview-stats.php:137
+#: templates/admin/parts/overview-stats.php:152
+msgid "正常"
+msgstr ""
+
+#: templates/admin/parts/overview-cards.php:50
 msgid "修正"
 msgstr ""
 
-#: templates/admin/overview.php:352
+#: templates/admin/parts/overview-cards.php:50
 msgid "完善"
 msgstr ""
 
 #. translators: %s: cloud provider label
-#: templates/admin/overview.php:366
+#: templates/admin/parts/overview-cards.php:64
 #, php-format
 msgid "接入商保活（%s）"
 msgstr ""
 
-#: templates/admin/overview.php:371
+#: templates/admin/parts/overview-cards.php:69
 msgid "处理"
 msgstr ""
 
-#: templates/admin/overview.php:376
+#: templates/admin/parts/overview-cards.php:74
 msgid "待检"
 msgstr ""
 
-#: templates/admin/overview.php:378
+#: templates/admin/parts/overview-cards.php:76
 msgid "接入商子域名保活探测"
 msgstr ""
 
-#: templates/admin/overview.php:379
+#: templates/admin/parts/overview-cards.php:77
 msgid "已配置保活地址，尚未执行首次探测。"
 msgstr ""
 
-#: templates/admin/overview.php:380
+#: templates/admin/parts/overview-cards.php:78
 msgid "检测"
 msgstr ""
 
 #. translators: %s: timestamp
-#: templates/admin/overview.php:395
+#: templates/admin/parts/overview-cards.php:93
 #, php-format
 msgid "上次首页/接入检测：%s"
 msgstr ""
 
-#: templates/admin/overview.php:401
+#: templates/admin/parts/overview-cards.php:99
 msgid "进入接入保活"
 msgstr ""
 
-#: templates/admin/overview.php:401
+#: templates/admin/parts/overview-cards.php:99
 msgid "管理扩展功能"
 msgstr ""
 
-#: templates/admin/overview.php:415
+#: templates/admin/parts/overview-cards.php:113
 msgid "切换快捷入口与短代码"
 msgstr ""
 
-#: templates/admin/overview.php:419
-#: templates/admin/overview.php:421
-#: templates/admin/overview.php:434
+#: templates/admin/parts/overview-cards.php:117
+#: templates/admin/parts/overview-cards.php:119
+#: templates/admin/parts/overview-cards.php:132
 msgid "快捷入口"
 msgstr ""
 
-#: templates/admin/overview.php:425
+#: templates/admin/parts/overview-cards.php:123
 msgid "调用代码"
 msgstr ""
 
-#: templates/admin/overview.php:426
+#: templates/admin/parts/overview-cards.php:124
 msgid "短代码调用"
 msgstr ""
 
-#: templates/admin/overview.php:445
+#: templates/admin/parts/overview-cards.php:143
 msgid "备案资质"
 msgstr ""
 
-#: templates/admin/overview.php:451
+#: templates/admin/parts/overview-cards.php:149
 msgid "前台展示"
 msgstr ""
 
-#: templates/admin/overview.php:474
+#: templates/admin/parts/overview-cards.php:172
 msgid "功能开关"
 msgstr ""
 
-#: templates/admin/overview.php:481
+#: templates/admin/parts/overview-cards.php:179
 msgid "工具维护"
 msgstr ""
 
-#: templates/admin/overview.php:493
+#: templates/admin/parts/overview-cards.php:191
 msgid "信任徽章与电子证照画廊"
 msgstr ""
 
-#: templates/admin/overview.php:493
+#: templates/admin/parts/overview-cards.php:191
 msgid "仅输出公安联网备案号"
 msgstr ""
 
-#: templates/admin/overview.php:496
+#: templates/admin/parts/overview-cards.php:194
 msgid "完整页脚合规栏"
 msgstr ""
 
-#: templates/admin/overview.php:501
-#: templates/admin/overview.php:510
-#: templates/admin/overview.php:519
+#: templates/admin/parts/overview-cards.php:199
+#: templates/admin/parts/overview-cards.php:208
+#: templates/admin/parts/overview-cards.php:217
 msgid "复制"
 msgstr ""
 
-#: templates/admin/overview.php:505
+#: templates/admin/parts/overview-cards.php:203
 msgid "仅输出 ICP 备案号"
 msgstr ""
 
-#: templates/admin/overview.php:546
+#: templates/admin/parts/overview-cards.php:244
 msgid "支持区块编辑器与经典短代码调用"
 msgstr ""
 
-#: templates/admin/overview.php:549
+#: templates/admin/parts/overview-cards.php:247
 msgid "帮助文档"
 msgstr ""
 
-#: templates/admin/overview.php:566
+#: templates/admin/parts/overview-preview.php:18
 msgid "切换页脚合规栏预览版式"
 msgstr ""
 
-#: templates/admin/overview.php:589
+#: templates/admin/parts/overview-preview.php:41
 msgid "前台合规栏实时预览"
 msgstr ""
 
-#: templates/admin/overview.php:608
+#: templates/admin/parts/overview-preview.php:60
 msgid "当前展示示例效果，填写备案信息后将自动替换为本站真实数据。"
 msgstr ""
 
 #. translators: 1: style label, 2: auto output status
-#: templates/admin/overview.php:626
+#: templates/admin/parts/overview-preview.php:78
 #, php-format
 msgid "默认版式：%1$s · %2$s"
 msgstr ""
 
-#: templates/admin/overview.php:628
+#: templates/admin/parts/overview-preview.php:80
 msgid "页脚自动输出已开启"
 msgstr ""
 
-#: templates/admin/overview.php:628
+#: templates/admin/parts/overview-preview.php:80
 msgid "手动区块或短代码输出"
 msgstr ""
 
-#: templates/admin/overview.php:637
+#: templates/admin/parts/overview-preview.php:89
 msgid "调整展示版式"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:19
+msgid "已自动从旧版 WPICP License 无损迁移全部备案与证照配置并停用旧插件。"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:28
+msgid "尚未登记站点备案与主体资质"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:29
+msgid "一处填写 ICP 备案号、公安联网备案号与主体全称，自动同步全站页脚与文派生态；证照、保活与巡检功能可在「设置 → 功能」按需开启。"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:32
+msgid "填写备案信息"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:37
+msgid "按需开启扩展功能"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:49
+msgid "接入商保活子域名检测异常，存在取消接入风险"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:50
+msgid "请核查保活子域名 DNS 解析与页面可达性。"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:53
+msgid "查看接入核查详情"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:65
+msgid "备案编号格式存在异常"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:69
+msgid "立即核对修正"
+msgstr ""
+
+#. translators: %d: hit count
+#: templates/admin/parts/overview-stats.php:83
+#, php-format
+msgid "全站巡检发现 %d 处《广告法》风险表达"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:86
+msgid "建议前往合规巡检页复核修订，或将专有名词加入豁免白名单。"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:89
+msgid "查看巡检详情"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:111
+msgid "已登记资质"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:113
+#: templates/admin/parts/overview-stats.php:180
+msgid "项"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:118
+msgid "未检"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:125
+msgid "首页备案自检"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:145
+msgid "接入商保活"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:152
+msgid "有异常"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:154
+msgid "未登记"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:155
+msgid "ICP + 公安"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:155
+msgid "已登记 ICP"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:158
+msgid "备案格式校验"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:163
+msgid "前台输出通道"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:164
+msgid "自动注入"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:164
+msgid "手动调用"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:171
+msgid "广告法风险"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:173
+msgid "处"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:184
+msgid "核心双向同步"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:185
+msgid "已同步"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:196
+msgid "WordPress 核心常规备案项尚未与本站配置同步"
+msgstr ""
+
+#: templates/admin/parts/overview-stats.php:197
+msgid "展开查看"
+msgstr ""
+
+#: templates/admin/parts/settings-display.php:31
+msgid "浅色页脚"
+msgstr ""
+
+#: templates/admin/parts/settings-display.php:43
+msgid "深色页脚"
+msgstr ""
+
+#: templates/admin/parts/settings-display.php:57
+msgid "页脚合规栏实时预览"
+msgstr ""
+
+#: templates/admin/parts/settings-display.php:58
+msgid "修改下方版式、对齐或分隔符将实时反馈到预览区；可切换深浅底检验主题对比度。"
+msgstr ""
+
+#: templates/admin/parts/settings-display.php:90
+msgid "页脚输出与排版设置"
+msgstr ""
+
+#: templates/admin/parts/settings-display.php:104
+msgid "如需精细勾选页脚条目或设置自定义类名，请切换右上角「高级」视图。"
+msgstr ""
+
+#: templates/admin/parts/settings-display.php:107
+msgid "保存展示版式"
+msgstr ""
+
+#: templates/admin/parts/settings-display.php:124
+msgid "合规栏显示条目与附加类名"
+msgstr ""
+
+#: templates/admin/parts/settings-display.php:136
+msgid "仅已填写具体编号或内容的条目会在前台合规栏中渲染。"
+msgstr ""
+
+#: templates/admin/parts/settings-display.php:139
+msgid "保存展示设置"
+msgstr ""
+
+#: templates/admin/parts/settings-display.php:153
+msgid "有未保存的前台展示更改"
+msgstr ""
+
+#: templates/admin/parts/settings-modules.php:49
+msgid "按需开启扩展功能：关闭时隐藏对应顶栏入口，并停用后台定时探测与编辑器脚本；已填写的证照与规则数据不会丢失。"
+msgstr ""
+
+#: templates/admin/parts/settings-modules.php:59
+msgid "官方预设信任徽标、自定义徽章、电子证照水印亮照与前台合集页。"
+msgstr ""
+
+#. translators: 1: badge count, 2: certificate count
+#: templates/admin/parts/settings-modules.php:66
+#, php-format
+msgid "已开启 · %1$d 枚徽章 / %2$d 份证照"
+msgstr ""
+
+#: templates/admin/parts/settings-modules.php:70
+msgid "未开启 · 顶栏隐藏「证照」"
+msgstr ""
+
+#: templates/admin/parts/settings-modules.php:72
+#: templates/admin/parts/settings-modules.php:86
+#: templates/admin/parts/settings-modules.php:106
+msgid "进入配置"
+msgstr ""
+
+#: templates/admin/parts/settings-modules.php:78
+msgid "首页备案定时自检、接入商 DNS/IP 核查与子域名低频保活访问。"
+msgstr ""
+
+#: templates/admin/parts/settings-modules.php:83
+msgid "已开启 · 保活异常"
+msgstr ""
+
+#: templates/admin/parts/settings-modules.php:83
+msgid "已开启 · 首页自检与保活"
+msgstr ""
+
+#: templates/admin/parts/settings-modules.php:83
+msgid "已开启 · 首页定时自检"
+msgstr ""
+
+#: templates/admin/parts/settings-modules.php:84
+msgid "未开启 · 零后台定时探测"
+msgstr ""
+
+#: templates/admin/parts/settings-modules.php:92
+msgid "离线极限词检查、编辑器发布前提示、全站扫描与无言远程词库同步。"
+msgstr ""
+
+#. translators: %d: hit count
+#: templates/admin/parts/settings-modules.php:100
+#, php-format
+msgid "已开启 · 发现 %d 处待复核"
+msgstr ""
+
+#: templates/admin/parts/settings-modules.php:103
+msgid "已开启 · 编辑器与全站巡检"
+msgstr ""
+
+#: templates/admin/parts/settings-modules.php:104
+msgid "未开启 · 零编辑器负载"
 msgstr ""
 
 #: templates/admin/settings.php:31
@@ -3124,112 +3546,6 @@ msgstr ""
 msgid "有未保存的备案资质更改"
 msgstr ""
 
-#: templates/admin/settings.php:312
-msgid "浅色页脚"
-msgstr ""
-
-#: templates/admin/settings.php:324
-msgid "深色页脚"
-msgstr ""
-
-#: templates/admin/settings.php:338
-msgid "页脚合规栏实时预览"
-msgstr ""
-
-#: templates/admin/settings.php:339
-msgid "修改下方版式、对齐或分隔符将实时反馈到预览区；可切换深浅底检验主题对比度。"
-msgstr ""
-
-#: templates/admin/settings.php:371
-msgid "页脚输出与排版设置"
-msgstr ""
-
-#: templates/admin/settings.php:385
-msgid "如需精细勾选页脚条目或设置自定义类名，请切换右上角「高级」视图。"
-msgstr ""
-
-#: templates/admin/settings.php:388
-msgid "保存展示版式"
-msgstr ""
-
-#: templates/admin/settings.php:405
-msgid "合规栏显示条目与附加类名"
-msgstr ""
-
-#: templates/admin/settings.php:417
-msgid "仅已填写具体编号或内容的条目会在前台合规栏中渲染。"
-msgstr ""
-
-#: templates/admin/settings.php:420
-msgid "保存展示设置"
-msgstr ""
-
-#: templates/admin/settings.php:434
-msgid "有未保存的前台展示更改"
-msgstr ""
-
-#: templates/admin/settings.php:475
-msgid "按需开启扩展功能：关闭时隐藏对应顶栏入口，并停用后台定时探测与编辑器脚本；已填写的证照与规则数据不会丢失。"
-msgstr ""
-
-#: templates/admin/settings.php:485
-msgid "官方预设信任徽标、自定义徽章、电子证照水印亮照与前台合集页。"
-msgstr ""
-
-#. translators: 1: badge count, 2: certificate count
-#: templates/admin/settings.php:492
-#, php-format
-msgid "已开启 · %1$d 枚徽章 / %2$d 份证照"
-msgstr ""
-
-#: templates/admin/settings.php:496
-msgid "未开启 · 顶栏隐藏「证照」"
-msgstr ""
-
-#: templates/admin/settings.php:498
-#: templates/admin/settings.php:512
-#: templates/admin/settings.php:532
-msgid "进入配置"
-msgstr ""
-
-#: templates/admin/settings.php:504
-msgid "首页备案定时自检、接入商 DNS/IP 核查与子域名低频保活访问。"
-msgstr ""
-
-#: templates/admin/settings.php:509
-msgid "已开启 · 保活异常"
-msgstr ""
-
-#: templates/admin/settings.php:509
-msgid "已开启 · 首页自检与保活"
-msgstr ""
-
-#: templates/admin/settings.php:509
-msgid "已开启 · 首页定时自检"
-msgstr ""
-
-#: templates/admin/settings.php:510
-msgid "未开启 · 零后台定时探测"
-msgstr ""
-
-#: templates/admin/settings.php:518
-msgid "离线极限词检查、编辑器发布前提示、全站扫描与无言远程词库同步。"
-msgstr ""
-
-#. translators: %d: hit count
-#: templates/admin/settings.php:526
-#, php-format
-msgid "已开启 · 发现 %d 处待复核"
-msgstr ""
-
-#: templates/admin/settings.php:529
-msgid "已开启 · 编辑器与全站巡检"
-msgstr ""
-
-#: templates/admin/settings.php:530
-msgid "未开启 · 零编辑器负载"
-msgstr ""
-
 #: templates/admin/tools.php:25
 msgid "管理配置备份导入导出、旧版数据同步与恢复默认设置。"
 msgstr ""
@@ -3267,7 +3583,7 @@ msgid "清理 2025 早期版本遗留数据表"
 msgstr ""
 
 #: templates/admin/tools.php:103
-msgid "检测到早期测试版遗留的自建表（WPICP 4.0 采用零自定义表设计）："
+msgid "检测到早期测试版遗留的自建表（文派备案采用零自定义表设计）："
 msgstr ""
 
 #: templates/admin/tools.php:117

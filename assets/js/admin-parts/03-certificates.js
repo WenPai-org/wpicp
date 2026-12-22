@@ -1,5 +1,5 @@
 /**
- * WPICP 4.0 Admin Part 03: Electronic certificate gallery, live watermark preview, and metadata dialog.
+ * WPICP Admin Part 03: Electronic certificate gallery, live watermark preview, and metadata dialog.
  */
 ( function () {
 	'use strict';

@@ -1,5 +1,5 @@
 /**
- * WPICP 4.0 Admin Part 04: Ad-Law scanner, access check, WordYeah sync, and module toggles.
+ * WPICP Admin Part 04: Ad-Law scanner, access check, WordYeah sync, and module toggles.
  */
 ( function () {
 	'use strict';

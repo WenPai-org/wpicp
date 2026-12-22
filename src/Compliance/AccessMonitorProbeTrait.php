@@ -175,7 +175,7 @@ trait AccessMonitorProbeTrait {
 				'timeout'     => 10,
 				'redirection' => 2,
 				'sslverify'   => true,
-				'user-agent'  => 'WPICP-ComplianceCheck/' . ( defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '4.0.0' ),
+				'user-agent'  => 'WPICP-ComplianceCheck/' . ( defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.0.0' ),
 			)
 		);
 		$elapsed  = (int) round( ( microtime( true ) - $start ) * 1000 );
@@ -218,7 +218,7 @@ trait AccessMonitorProbeTrait {
 					'timeout'     => 10,
 					'redirection' => 2,
 					'sslverify'   => true,
-					'user-agent'  => 'WordYeah-ComplianceProbe/' . ( defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '4.0.0' ),
+					'user-agent'  => 'WordYeah-ComplianceProbe/' . ( defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.0.0' ),
 				)
 			);
 			$latency_ms = (int) round( ( microtime( true ) - $start ) * 1000 );

@@ -257,10 +257,10 @@ class LegacyMigrator {
 	}
 
 	/**
-	 * Merge freshly imported legacy values into an existing 4.0 array without wiping
+	 * Merge freshly imported legacy values into an existing settings array without wiping
 	 * modern-only fields (`aigc_number`, `algorithm_number`, `custom_licenses`, etc.).
 	 *
-	 * @param array<string, mixed> $existing Existing 4.0 settings.
+	 * @param array<string, mixed> $existing Existing structured settings.
 	 * @param array<string, mixed> $imported Imported legacy settings.
 	 * @return array<string, mixed>
 	 */

@@ -100,7 +100,7 @@ if ( class_exists( 'Wenpai_Admin_Action', false ) ) {
 		Wenpai_Admin_UI::card_open(
 			array(
 				'title' => __( '清理 2025 早期版本遗留数据表', 'wpicp' ),
-				'sub'   => __( '检测到早期测试版遗留的自建表（WPICP 4.0 采用零自定义表设计）：', 'wpicp' ) . implode( '、', $wpicp_tbl_names ),
+				'sub'   => __( '检测到早期测试版遗留的自建表（文派备案采用零自定义表设计）：', 'wpicp' ) . implode( '、', $wpicp_tbl_names ),
 				'icon'  => 'tools',
 				'state' => 'warn',
 			)

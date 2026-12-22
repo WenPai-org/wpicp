@@ -79,7 +79,7 @@ trait SettingsFrameworkFilingTrait {
 				'version' => self::SCHEMA_VERSION,
 				'tools'   => array(
 					'plugin'         => 'wpicp',
-					'plugin_version' => defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '4.0.0',
+					'plugin_version' => defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.0.0',
 					'capability'     => $is_network_opt ? 'manage_network_options' : 'manage_options',
 				),
 			)

@@ -1,5 +1,5 @@
 /**
- * WPICP 4.0 Frontend Certificate Lightbox, Directory Filter & Anti-Save Protection.
+ * WPICP Frontend Certificate Lightbox, Directory Filter & Anti-Save Protection.
  */
 ( function () {
 	'use strict';

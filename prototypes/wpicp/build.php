@@ -1,6 +1,6 @@
 <?php
 /**
- * Offline prototype generator for WPICP 4.0.
+ * Offline prototype generator for WPICP.
  *
  * Renders real plugin templates via vendored kit helpers across normal, empty,
  * and error states: zero hand-written HTML, zero inline `style` attributes.
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', $plugin_root . '/' );
 }
 if ( ! defined( 'WPICP_VERSION' ) ) {
-	define( 'WPICP_VERSION', '4.0.0' );
+	define( 'WPICP_VERSION', '1.0.0' );
 	define( 'WPICP_PLUGIN_FILE', $plugin_root . '/wpicp.php' );
 	define( 'WPICP_PLUGIN_DIR', $plugin_root . '/' );
 	define( 'WPICP_PLUGIN_URL', '../../' );

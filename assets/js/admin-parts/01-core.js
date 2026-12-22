@@ -1,5 +1,5 @@
 /**
- * WPICP 4.0 Admin Part 01: Core shared helpers, media frame picker, and list reindexer.
+ * WPICP Admin Part 01: Core shared helpers, media frame picker, and list reindexer.
  */
 ( function () {
 	'use strict';

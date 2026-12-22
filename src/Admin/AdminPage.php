@@ -1,6 +1,6 @@
 <?php
 /**
- * Tier-A WenPai 4.0 Admin Page controller (`overview` / `settings` / `audit` + `help`).
+ * Tier-A WenPai Admin Page controller (`overview` / `settings` / `audit` + `help`).
  *
  * @package WenPai\ICP
  */
@@ -18,7 +18,7 @@ require_once __DIR__ . '/AdminPageActionsTrait.php';
 require_once __DIR__ . '/AdminPageShellTrait.php';
 
 /**
- * Registers WPICP admin menus, actions, assets, and renders 4.0 shell templates.
+ * Registers WPICP admin menus, actions, assets, and renders shell templates.
  */
 class AdminPage {
 

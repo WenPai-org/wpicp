@@ -353,7 +353,7 @@ trait AdminPageShellTrait {
 			return class_exists( 'Wenpai_Admin_Icons', false ) ? Wenpai_Admin_Icons::svg( $name ) : '';
 		};
 		$mark_svg = self::brand_mark_svg();
-		$ver      = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '4.0.0';
+		$ver      = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.0.0';
 
 		$show_badges = SettingsStore::module_enabled( 'module_badges', $cfg ) || 'badges' === $current;
 		$show_audit  = SettingsStore::module_enabled( 'module_access', $cfg )

@@ -3,7 +3,7 @@
  * Plugin Name:       文派备案
  * Plugin URI:        https://wpcy.com/icp
  * Description:       文派备案（WPICP）：中国站点一站式 ICP 与公安网安备案公示、电子证照信任徽章与离线《广告法》内容合规巡检中枢。
- * Version:           4.0.0
+ * Version:           1.0.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            文派开源
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'WPICP_VERSION' ) ) {
-	define( 'WPICP_VERSION', '4.0.0' );
+	define( 'WPICP_VERSION', '1.0.0' );
 }
 if ( ! defined( 'WPICP_PLUGIN_FILE' ) ) {
 	define( 'WPICP_PLUGIN_FILE', __FILE__ );
@@ -86,9 +86,45 @@ register_activation_hook(
 
 register_deactivation_hook(
 	__FILE__,
-	static function () {
-		wp_clear_scheduled_hook( 'wpicp_daily_status_check' );
-		wp_clear_scheduled_hook( 'wpicp_weekly_compliance_check' );
+	static function ( $network_wide = false ) {
+		$hooks = array(
+			'wpicp_daily_home_check',
+			'wpicp_keepalive_probe',
+			'wpicp_wordyeah_sync',
+			'wpicp_daily_status_check',
+			'wpicp_weekly_compliance_check',
+		);
+		$clear_hooks = static function () use ( $hooks ) {
+			if ( ! function_exists( 'wp_clear_scheduled_hook' ) ) {
+				return;
+			}
+			foreach ( $hooks as $hook ) {
+				wp_clear_scheduled_hook( $hook );
+			}
+		};
+
+		if (
+			$network_wide
+			&& function_exists( 'is_multisite' )
+			&& is_multisite()
+			&& function_exists( 'get_sites' )
+			&& function_exists( 'switch_to_blog' )
+			&& function_exists( 'restore_current_blog' )
+		) {
+			$site_ids = get_sites(
+				array(
+					'fields' => 'ids',
+					'number' => 0,
+				)
+			);
+			foreach ( (array) $site_ids as $site_id ) {
+				switch_to_blog( (int) $site_id );
+				$clear_hooks();
+				restore_current_blog();
+			}
+		} else {
+			$clear_hooks();
+		}
 	}
 );
 

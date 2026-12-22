@@ -1,5 +1,5 @@
 /**
- * WPICP 4.0 Native Gutenberg Dynamic Blocks:
+ * WPICP Native Gutenberg Dynamic Blocks:
  * - `wpicp/compliance-bar`          (replaces `[wpicp]`)
  * - `wpicp/trust-badges`            (replaces `[wpicp_badges]`)
  * - `wpicp/certificates-directory`  (replaces `[wpicp_certificates layout="directory"]`)

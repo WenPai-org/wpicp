@@ -1,6 +1,6 @@
 <?php
 /**
- * Offline unit test suite for WPICP 4.0 `wpicp/*` Core Abilities & WPBee external tools (G-WPMU-06).
+ * Offline unit test suite for WPICP `wpicp/*` Core Abilities & WPBee external tools (G-WPMU-06).
  *
  * Run: php -d error_reporting=E_ALL tests/unit-wpicp-abilities.php
  *

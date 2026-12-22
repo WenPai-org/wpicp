@@ -1,6 +1,6 @@
 <?php
 /**
- * Automated unit & integration test suite for WPICP 4.0.
+ * Automated unit & integration test suite for WPICP.
  *
  * Covers:
  *  1. Ad-Law offline scanner (45 triggers, 30 safe compounds, allowlist, script/style stripping, attributes).
@@ -54,6 +54,7 @@ function wpicp_assert( $cond, $label ) {
 require __DIR__ . '/suites/01-scanner-migration-shortcodes.php';
 require __DIR__ . '/suites/02-modules-wpmind.php';
 require __DIR__ . '/suites/03-l0-diagnostics-v015.php';
+require __DIR__ . '/suites/04-version-cron-uninstall.php';
 
 if ( $failed > 0 ) {
 	fwrite( STDERR, "FAILED: {$failed} failed, {$passed} passed\n" );

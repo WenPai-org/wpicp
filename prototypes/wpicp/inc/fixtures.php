@@ -1,6 +1,6 @@
 <?php
 /**
- * Fixture data and page matrix for offline WPICP 4.0 prototype builds.
+ * Fixture data and page matrix for offline WPICP prototype builds.
  *
  * @package WenPai\ICP
  */

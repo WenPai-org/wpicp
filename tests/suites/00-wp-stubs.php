@@ -176,9 +176,104 @@ function deactivate_plugins( $plugins, $silent = false, $network_wide = null ) {
 	}
 }
 
-function register_activation_hook() {}
-function register_deactivation_hook() {}
-function wp_clear_scheduled_hook() {}
+$GLOBALS['_test_activation_hooks']       = array();
+$GLOBALS['_test_deactivation_hooks']     = array();
+$GLOBALS['_test_cleared_crons']          = array();
+$GLOBALS['_test_cleared_crons_by_blog']  = array();
+$GLOBALS['_test_transients']             = array();
+$GLOBALS['_test_site_transients']        = array();
+$GLOBALS['_test_blog_id']                = 1;
+$GLOBALS['_test_blog_stack']             = array();
+$GLOBALS['_test_blogs']                  = array();
+$GLOBALS['_test_sites']                  = array( 1 );
+
+function register_activation_hook( $file, $cb ) {
+	$GLOBALS['_test_activation_hooks'][ (string) $file ] = $cb;
+}
+
+function register_deactivation_hook( $file, $cb ) {
+	$GLOBALS['_test_deactivation_hooks'][ (string) $file ] = $cb;
+}
+
+function wp_clear_scheduled_hook( $hook ) {
+	$hook_name                                                = (string) $hook;
+	$blog_id                                                  = (int) ( $GLOBALS['_test_blog_id'] ?? 1 );
+	$GLOBALS['_test_cleared_crons'][]                         = $hook_name;
+	$GLOBALS['_test_cleared_crons_by_blog'][ $blog_id ][]     = $hook_name;
+	return 0;
+}
+
+function get_transient( $key ) {
+	return array_key_exists( $key, $GLOBALS['_test_transients'] ) ? $GLOBALS['_test_transients'][ $key ] : false;
+}
+
+function set_transient( $key, $value, $expiration = 0 ) {
+	unset( $expiration );
+	$GLOBALS['_test_transients'][ $key ] = $value;
+	return true;
+}
+
+function delete_transient( $key ) {
+	unset( $GLOBALS['_test_transients'][ $key ] );
+	return true;
+}
+
+function get_site_transient( $key ) {
+	return array_key_exists( $key, $GLOBALS['_test_site_transients'] ) ? $GLOBALS['_test_site_transients'][ $key ] : false;
+}
+
+function set_site_transient( $key, $value, $expiration = 0 ) {
+	unset( $expiration );
+	$GLOBALS['_test_site_transients'][ $key ] = $value;
+	return true;
+}
+
+function delete_site_transient( $key ) {
+	unset( $GLOBALS['_test_site_transients'][ $key ] );
+	return true;
+}
+
+function get_sites( $args = array() ) {
+	unset( $args );
+	return array_values( array_map( 'intval', (array) ( $GLOBALS['_test_sites'] ?? array( 1 ) ) ) );
+}
+
+function switch_to_blog( $new_blog_id ) {
+	$cur                           = (int) ( $GLOBALS['_test_blog_id'] ?? 1 );
+	$target                        = (int) $new_blog_id;
+	$GLOBALS['_test_blogs'][ $cur ] = array(
+		'options'    => $GLOBALS['_test_options'],
+		'transients' => $GLOBALS['_test_transients'],
+	);
+	$GLOBALS['_test_blog_stack'][] = $cur;
+	$GLOBALS['_test_blog_id']      = $target;
+	if ( ! isset( $GLOBALS['_test_blogs'][ $target ] ) ) {
+		$GLOBALS['_test_blogs'][ $target ] = array(
+			'options'    => array(),
+			'transients' => array(),
+		);
+	}
+	$GLOBALS['_test_options']    = $GLOBALS['_test_blogs'][ $target ]['options'];
+	$GLOBALS['_test_transients'] = $GLOBALS['_test_blogs'][ $target ]['transients'];
+	return true;
+}
+
+function restore_current_blog() {
+	$cur                           = (int) ( $GLOBALS['_test_blog_id'] ?? 1 );
+	$GLOBALS['_test_blogs'][ $cur ] = array(
+		'options'    => $GLOBALS['_test_options'],
+		'transients' => $GLOBALS['_test_transients'],
+	);
+	if ( empty( $GLOBALS['_test_blog_stack'] ) ) {
+		return false;
+	}
+	$prev                        = (int) array_pop( $GLOBALS['_test_blog_stack'] );
+	$GLOBALS['_test_blog_id']    = $prev;
+	$GLOBALS['_test_options']    = $GLOBALS['_test_blogs'][ $prev ]['options'] ?? array();
+	$GLOBALS['_test_transients'] = $GLOBALS['_test_blogs'][ $prev ]['transients'] ?? array();
+	return true;
+}
+
 function register_setting() {}
 function load_plugin_textdomain() {}
 

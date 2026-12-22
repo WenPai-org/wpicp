@@ -230,7 +230,7 @@ trait AdminPageActionsTrait {
 		if ( ! defined( 'WPICP_PLUGIN_URL' ) ) {
 			return;
 		}
-		$ver = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '4.0.0';
+		$ver = defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.0.0';
 
 		wp_enqueue_style(
 			'wpicp-frontend',

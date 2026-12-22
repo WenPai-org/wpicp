@@ -1,7 +1,7 @@
 <?php
 /**
  * Server-side GD certificate watermark synthesis, protected cache management,
- * and template variable interpolation for WPICP 4.0 electronic certificates.
+ * and template variable interpolation for WPICP electronic certificates.
  *
  * @package WenPai\ICP
  */

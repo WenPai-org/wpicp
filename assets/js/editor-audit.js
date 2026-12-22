@@ -1,5 +1,5 @@
 /**
- * WPICP 4.0 Block Editor Real-Time Ad-Law Compliance Sidebar & Pre-Publish Panel.
+ * WPICP Block Editor Real-Time Ad-Law Compliance Sidebar & Pre-Publish Panel.
  *
  * Non-blocking advisory inspection of title, excerpt, and content with one-click
  * compliant replacement, allowlist addition, and optional WPMind AI sentence rewrite.

@@ -1,5 +1,5 @@
 /**
- * WPICP 4.0 Frontend Stylesheet.
+ * WPICP Frontend Stylesheet.
  *
  * Pure semantic CSS consuming host `currentColor` and `--wenpai-*` / `--bs-*` tokens.
  * Zero raw hex colors, zero raw px spacing, adapts automatically to light & dark footers.

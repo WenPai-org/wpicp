@@ -25,7 +25,7 @@ class WordYeahClient {
 	const CACHE_OPTION = 'wpicp_wordyeah_rules';
 	const CRON_HOOK    = 'wpicp_wordyeah_sync';
 	const ENDPOINT_URL = 'https://api.wpcy.com/wordyeah/v1/ad-law-rules.json';
-	const BUILTIN_VER  = 'builtin-4.0';
+	const BUILTIN_VER  = 'builtin-1.0';
 
 	/**
 	 * Register WP-Cron hook for periodic remote ruleset sync.
@@ -179,7 +179,7 @@ class WordYeahClient {
 				'redirection' => 2,
 				'sslverify'   => true,
 				'headers'     => $headers,
-				'user-agent'  => 'WPICP/' . ( defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '4.0.0' ) . '; WordYeah-Client',
+				'user-agent'  => 'WPICP/' . ( defined( 'WPICP_VERSION' ) ? WPICP_VERSION : '1.0.0' ) . '; WordYeah-Client',
 			)
 		);
 

@@ -1,4 +1,4 @@
-# 文派备案（WPICP 4.0）后台原型
+# 文派备案（WPICP）后台原型
 
 产品：`wpicp`（文派备案）
 档位：A（`tiers.yml` → `wpicp: A`）

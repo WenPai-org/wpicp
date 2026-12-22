@@ -1,6 +1,6 @@
 <?php
 /**
- * Minimal WordPress function stubs for offline WPICP 4.0 prototype rendering.
+ * Minimal WordPress function stubs for offline WPICP prototype rendering.
  *
  * @package WenPai\ICP
  */
