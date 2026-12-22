@@ -215,7 +215,7 @@ trait AdminPageActionsTrait {
 	 * Enqueue kit CSS/JS, media modal, and WPICP admin script on WPICP admin pages only.
 	 *
 	 * Works both standalone (`options-general.php?page=wpicp`), grouped under the WPCY parent menu
-	 * (`admin.php?page=wpicp`), and in Network Admin (`settings.php?page=wpicp`), without leaking
+	 * (`Wenpai_Admin_Menu::url( 'wpicp' )`), and in Network Admin (`settings.php?page=wpicp`), without leaking
 	 * WPICP assets onto sibling WenPai plugin screens.
 	 *
 	 * @param string $hook_suffix Optional WordPress admin hook suffix.

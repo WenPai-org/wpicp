@@ -417,6 +417,23 @@ body.wenpai-ui-page .wenpai-app .wpicp-certificates__card input {
 	background: var(--wenpai-accent-soft);
 }
 
+.wenpai-app .wpicp-certificates__dialog-head {
+	margin-bottom: var(--wenpai-space-4);
+}
+
+.wenpai-app .wpicp-certificates__dialog-body {
+	gap: var(--wenpai-space-3-5);
+}
+
+.wenpai-app .wpicp-certificates__dialog-body .wenpai-field + .wenpai-field {
+	margin-top: 0;
+}
+
+body.wenpai-ui-page .wenpai-app .wpicp-certificates__dialog-body input[type="text"] {
+	width: 100%;
+	max-width: 100%;
+}
+
 /* 5. Compliance audit progress & findings table */
 .wenpai-app .wpicp-audit__progress {
 	margin-bottom: var(--wenpai-space-4);

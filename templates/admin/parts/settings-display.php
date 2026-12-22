@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) || exit;
 	<?php endif; ?>
 
 	<?php
-	$wpicp_stage_controls = '<div class="wenpai-head-actions">'
+	$wpicp_stage_controls = '<div class="wenpai-actions">'
 		. Wenpai_Admin_UI::button_html(
 			array(
 				'label'   => __( '浅色页脚', 'wpicp' ),

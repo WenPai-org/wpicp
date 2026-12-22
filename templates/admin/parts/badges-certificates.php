@@ -35,7 +35,7 @@ defined( 'ABSPATH' ) || exit;
 			}
 		}
 
-		$wpicp_cert_head_actions = '<div class="wenpai-head-actions">';
+		$wpicp_cert_head_actions = '<div class="wenpai-actions">';
 		if ( ! $wpicp_is_network ) {
 			if ( $wpicp_cert_page_ready && '' !== $wpicp_cert_page_url ) {
 				$wpicp_cert_head_actions .= Wenpai_Admin_UI::button_html(
@@ -156,17 +156,17 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 
 		<dialog class="wenpai-native wenpai-dialog" id="wpicp-cert-dialog" aria-labelledby="wpicp-cert-dialog-title">
-			<div class="wenpai-dialog__head">
+			<div class="wpicp-certificates__dialog-head">
 				<h3 class="card-title" id="wpicp-cert-dialog-title"><?php esc_html_e( '编辑证照台账信息', 'wpicp' ); ?></h3>
 			</div>
-			<div class="wenpai-dialog__body wenpai-stack">
+			<div class="wpicp-certificates__dialog-body wenpai-stack">
 				<div class="wenpai-field">
 					<label class="wenpai-field__label" for="wpicp-dlg-title"><?php esc_html_e( '证照标题', 'wpicp' ); ?></label>
-					<div class="wenpai-field__control"><input id="wpicp-dlg-title" type="text" value=""></div>
+					<div class="field-ctl"><input id="wpicp-dlg-title" type="text" value=""></div>
 				</div>
 				<div class="wenpai-field">
 					<label class="wenpai-field__label" for="wpicp-dlg-type"><?php esc_html_e( '证照分类（可自定义输入）', 'wpicp' ); ?></label>
-					<div class="wenpai-field__control">
+					<div class="field-ctl">
 						<input id="wpicp-dlg-type" type="text" list="wpicp-cert-type-presets" placeholder="<?php esc_attr_e( '点选常用分类或直接输入任意分类名', 'wpicp' ); ?>">
 						<datalist id="wpicp-cert-type-presets">
 							<option value="<?php esc_attr_e( '营业执照', 'wpicp' ); ?>">
@@ -187,20 +187,20 @@ defined( 'ABSPATH' ) || exit;
 				</div>
 				<div class="wenpai-field">
 					<label class="wenpai-field__label" for="wpicp-dlg-number"><?php esc_html_e( '证照编号', 'wpicp' ); ?></label>
-					<div class="wenpai-field__control"><input id="wpicp-dlg-number" type="text" placeholder="<?php esc_attr_e( '统一社会信用代码、许可证号或证书编号', 'wpicp' ); ?>"></div>
+					<div class="field-ctl"><input id="wpicp-dlg-number" type="text" placeholder="<?php esc_attr_e( '统一社会信用代码、许可证号或证书编号', 'wpicp' ); ?>"></div>
 				</div>
 				<div class="wenpai-field">
 					<label class="wenpai-field__label" for="wpicp-dlg-exp"><?php esc_html_e( '有效期（到期前 30 天提醒）', 'wpicp' ); ?></label>
-					<div class="wenpai-field__control"><input id="wpicp-dlg-exp" type="text" placeholder="<?php esc_attr_e( '留空为长期有效，或填 YYYY-MM-DD', 'wpicp' ); ?>"></div>
+					<div class="field-ctl"><input id="wpicp-dlg-exp" type="text" placeholder="<?php esc_attr_e( '留空为长期有效，或填 YYYY-MM-DD', 'wpicp' ); ?>"></div>
 				</div>
 				<div class="wenpai-field">
 					<label class="wenpai-field__label" for="wpicp-dlg-visible"><?php esc_html_e( '前台画廊展示', 'wpicp' ); ?></label>
-					<div class="wenpai-field__control">
+					<div class="field-ctl chk">
 						<label><input id="wpicp-dlg-visible" type="checkbox" checked> <?php esc_html_e( '在亮照画廊、公示合集页与区块中公开展示此证照', 'wpicp' ); ?></label>
 					</div>
 				</div>
 			</div>
-			<div class="wenpai-dialog__foot">
+			<div class="card-foot">
 				<button type="button" class="btn btn-ghost" data-wpicp-dlg-close><?php esc_html_e( '取消', 'wpicp' ); ?></button>
 				<button type="button" class="btn btn-secondary" data-wpicp-dlg-pick><?php esc_html_e( '更换扫描件', 'wpicp' ); ?></button>
 				<button type="button" class="btn btn-primary" data-wpicp-dlg-save><?php esc_html_e( '确定更新', 'wpicp' ); ?></button>
