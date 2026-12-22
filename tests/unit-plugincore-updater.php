@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 define( 'ABSPATH', dirname( __DIR__ ) . '/' );
 define( 'WENPAI_CORE_UNIT_TEST', true );
-define( 'WPICP_VERSION', '1.0.0' );
+define( 'WPICP_VERSION', '1.1.0' );
 define( 'WPICP_PLUGIN_DIR', dirname( __DIR__ ) . '/' );
 define( 'WP_PLUGIN_DIR', sys_get_temp_dir() . '/wpicp-plugincore-nonexistent' );
 
@@ -135,7 +135,7 @@ $GLOBALS['wpicp_pc_actions'] = array();
 $captured_url                = '';
 $updater                     = new \WenPai\ICP\Updater(
 	'wpicp/wpicp.php',
-	'1.0.0',
+	'1.1.0',
 	array(
 		'transport' => static function ( string $url, array $args ) use ( &$captured_url ): array {
 			unset( $args );
@@ -148,9 +148,9 @@ $updater                     = new \WenPai\ICP\Updater(
 							'plugins' => array(
 								'wpicp/wpicp.php' => array(
 									'slug'    => 'wpicp',
-									'version' => '1.0.1',
+									'version' => '1.1.1',
 									'url'     => 'https://wpcy.com/icp',
-									'package' => 'https://updates.wenpai.net/releases/wpicp-1.0.1.zip',
+									'package' => 'https://updates.wenpai.net/releases/wpicp-1.1.1.zip',
 									'icons'   => array(
 										'svg' => 'https://updates.wenpai.net/bad.svg',
 										'2x'  => 'https://updates.wenpai.net/ok.png',
@@ -163,7 +163,7 @@ $updater                     = new \WenPai\ICP\Updater(
 			}
 			return array(
 				'response' => array( 'code' => 200 ),
-				'body'     => json_encode( array( 'name' => '文派备案', 'slug' => 'wpicp', 'version' => '1.0.1' ) ),
+				'body'     => json_encode( array( 'name' => '文派备案', 'slug' => 'wpicp', 'version' => '1.1.1' ) ),
 			);
 		},
 	)
@@ -176,9 +176,9 @@ $assert( ! empty( $GLOBALS['wpicp_pc_filters']['plugins_api'] ), 'registers plug
 $assert( ! empty( $GLOBALS['wpicp_pc_filters']['upgrader_pre_download'] ), 'registers upgrader_pre_download integrity guard' );
 $assert( ! empty( $GLOBALS['wpicp_pc_actions']['upgrader_process_complete'] ), 'registers upgrader_process_complete cache flush' );
 
-$upd = $updater->check_update( false, array( 'Version' => '1.0.0' ), 'wpicp/wpicp.php', array() );
+$upd = $updater->check_update( false, array( 'Version' => '1.1.0' ), 'wpicp/wpicp.php', array() );
 $assert( 'https://updates.wenpai.net/api/v1/update-check' === $captured_url, 'update-check hits updates.wenpai.net/api/v1/update-check' );
-$assert( is_object( $upd ) && '1.0.1' === ( $upd->new_version ?? '' ), 'check_update returns newer version payload' );
+$assert( is_object( $upd ) && '1.1.1' === ( $upd->new_version ?? '' ), 'check_update returns newer version payload' );
 $assert( is_object( $upd ) && ! isset( $upd->icons['svg'] ) && isset( $upd->icons['2x'] ), 'check_update strips svg icon' );
 
 // 2. Whitelabel brand_callback.
@@ -190,12 +190,12 @@ $GLOBALS['wpicp_pc_brand'] = '';
 // 3. Cooperative override filters.
 $GLOBALS['wpicp_pc_filters']   = array();
 $GLOBALS['wpicp_pc_overrides'] = array( 'wpicp_updater_override' => true );
-$y1                            = new \WenPai\ICP\Updater( 'wpicp/wpicp.php', '1.0.0' );
+$y1                            = new \WenPai\ICP\Updater( 'wpicp/wpicp.php', '1.1.0' );
 $assert( ! $y1->is_registered() && empty( $GLOBALS['wpicp_pc_filters']['update_plugins_updates.wenpai.net'] ), 'yields on wpicp_updater_override' );
 
 $GLOBALS['wpicp_pc_filters']   = array();
 $GLOBALS['wpicp_pc_overrides'] = array( 'wenpai_updater_override' => true );
-$y2                            = new \WenPai\ICP\Updater( 'wpicp/wpicp.php', '1.0.0' );
+$y2                            = new \WenPai\ICP\Updater( 'wpicp/wpicp.php', '1.1.0' );
 $assert( ! $y2->is_registered() && empty( $GLOBALS['wpicp_pc_filters']['update_plugins_updates.wenpai.net'] ), 'yields on wenpai_updater_override' );
 $GLOBALS['wpicp_pc_overrides'] = array();
 

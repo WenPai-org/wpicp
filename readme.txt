@@ -4,7 +4,7 @@ Tags: icp, compliance, china, beian, wangan
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,12 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 不会。文派备案采用零自定义数据表架构，配置存储于标准 `wp_options` / `wp_sitemeta` 中，默认卸载时保留备案配置以防误删。
 
 == Changelog ==
+
+= 1.1.0 =
+* 升级双核底座至 `wenpai-admin-ui v0.17.0` 与 `wenpai-plugin-core v0.2.0`，修复后台样式一致性问题。
+* 新增文派多站点（M1）全网默认配置、锁定键防篡改、来源徽章及子站菜单隐藏能力。
+* 新增默认关闭的零 PII 匿名用量遥测开关（`UsageBeacon`）与演示数据工具（`wp wpicp demo`）。
+* 完善停用与卸载清理逻辑，覆盖全部 6 个 WP-Cron 钩子、更新器缓存及多站点/演示状态，同时严格保留核心 `zh_cn_l10n_icp_num`。
 
 = 1.0.0 =
 * 发布文派备案（WPICP 1.0.0），接入 `wenpai-admin-ui` 标准后台架构（概览 / 备案资质 / 证照徽章 / 前台展示 / 合规巡检 / 工具）。

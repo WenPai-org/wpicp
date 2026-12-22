@@ -12,6 +12,9 @@
  */
 
 use WenPai\ICP\Admin\AdminPage;
+use WenPai\ICP\Admin\MultisiteUI;
+use WenPai\ICP\Demo\DemoFixtures;
+use WenPai\ICP\Options\MultisiteStore;
 use WenPai\ICP\Compliance\AccessMonitor;
 use WenPai\ICP\Compliance\SiteHealthCheck;
 use WenPai\ICP\Frontend\Renderer;
@@ -74,6 +77,15 @@ Wenpai_Admin_Shell::page_head(
 );
 
 echo $settings->notices_html( false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by kit.
+$wpicp_demo_notice = DemoFixtures::active_notice();
+if ( is_array( $wpicp_demo_notice ) ) {
+	Wenpai_Admin_UI::notice( $wpicp_demo_notice );
+}
+MultisiteUI::render_scope_banner(
+	$wpicp_is_network,
+	MultisiteStore::SECTION_KEY_GROUPS[ $wpicp_section ] ?? array(),
+	$wpicp_section
+);
 
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only network save confirmation flag.
 if ( $wpicp_is_network && isset( $_GET['updated'] ) && 'true' === $_GET['updated'] ) {
@@ -144,6 +156,9 @@ if ( 'filing' === $wpicp_section ) :
 	?>
 	<input type="hidden" name="_wpicp_section" value="filing">
 	<input type="hidden" name="_wpicp_mode" value="<?php echo esc_attr( $wpicp_mode ); ?>">
+	<?php if ( $wpicp_is_network ) : ?>
+		<input type="hidden" name="_wenpai_lock_scope" value="filing">
+	<?php endif; ?>
 
 	<?php
 	Wenpai_Admin_UI::card_open(
@@ -152,16 +167,16 @@ if ( 'filing' === $wpicp_section ) :
 			'tile'  => false,
 		)
 	);
-	$settings->render_field( 'icp_number' );
-	$settings->render_field( 'icp_site_name' );
-	$settings->render_field( 'province_abbr' );
-	$settings->render_field( 'public_security_code' );
-	$settings->render_field( 'company_legal_name' );
+	MultisiteUI::render_field( $settings, 'icp_number', $wpicp_is_network );
+	MultisiteUI::render_field( $settings, 'icp_site_name', $wpicp_is_network );
+	MultisiteUI::render_field( $settings, 'province_abbr', $wpicp_is_network );
+	MultisiteUI::render_field( $settings, 'public_security_code', $wpicp_is_network );
+	MultisiteUI::render_field( $settings, 'company_legal_name', $wpicp_is_network );
 	?>
 	<div<?php echo Wenpai_Admin_UI::mode_attrs( 'advanced' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- safe kit attribute helper. ?>>
 		<?php
-		$settings->render_field( 'report_email' );
-		$settings->render_field( 'report_phone' );
+		MultisiteUI::render_field( $settings, 'report_email', $wpicp_is_network );
+		MultisiteUI::render_field( $settings, 'report_phone', $wpicp_is_network );
 		?>
 	</div>
 	<div<?php echo Wenpai_Admin_UI::mode_attrs( 'simple' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- safe kit attribute helper. ?>>
@@ -193,11 +208,11 @@ if ( 'filing' === $wpicp_section ) :
 				'tile'  => false,
 			)
 		);
-		$settings->render_field( 'edi_number' );
-		$settings->render_field( 'aigc_number' );
-		$settings->render_field( 'algorithm_number' );
-		$settings->render_field( 'app_number' );
-		$settings->render_field( 'miniapp_number' );
+		MultisiteUI::render_field( $settings, 'edi_number', $wpicp_is_network );
+		MultisiteUI::render_field( $settings, 'aigc_number', $wpicp_is_network );
+		MultisiteUI::render_field( $settings, 'algorithm_number', $wpicp_is_network );
+		MultisiteUI::render_field( $settings, 'app_number', $wpicp_is_network );
+		MultisiteUI::render_field( $settings, 'miniapp_number', $wpicp_is_network );
 		Wenpai_Admin_UI::card_close();
 
 		Wenpai_Admin_UI::card_open(

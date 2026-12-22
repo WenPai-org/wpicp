@@ -92,11 +92,19 @@ wpicp_assert(
 	)
 );
 $wm_certs_html = do_test_shortcode( 'wpicp_certificates' );
-wpicp_assert(
-	false !== strpos( $wm_certs_html, 'wpicp/v1/certificate/42' )
-	&& false !== strpos( $wm_certs_html, 'data-wpicp-anti-save="1"' ),
-	'Certificate gallery routes image through server watermark REST endpoint and sets anti-save attribute'
-);
+if ( \WenPai\ICP\Media\CertificateWatermark::gd_available() ) {
+	wpicp_assert(
+		false !== strpos( $wm_certs_html, 'wpicp/v1/certificate/42' )
+		&& false !== strpos( $wm_certs_html, 'data-wpicp-anti-save="1"' ),
+		'Certificate gallery routes image through server watermark REST endpoint and sets anti-save attribute'
+	);
+} else {
+	wpicp_assert(
+		false !== strpos( $wm_certs_html, 'https://example.com/uploads/img-42-full.png' )
+		&& false !== strpos( $wm_certs_html, 'data-wpicp-anti-save="1"' ),
+		'Certificate gallery falls back cleanly to attachment URL when GD is unavailable and sets anti-save attribute'
+	);
+}
 
 // Public Certificates Directory & 4 Native Gutenberg Blocks.
 \WenPai\ICP\Options\SettingsStore::save_site(

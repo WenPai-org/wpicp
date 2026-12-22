@@ -12,7 +12,8 @@ jobs:
     with:
       runs_on: ubuntu-latest
       plugin_slug: wpicp
-      include_paths: "admin assets includes public wpicp.php uninstall.php style.css readme.txt LICENSE"
+      test_command: "bash scripts/gate.sh verify-all"
+      include_paths: "assets languages lib src templates wpicp.php uninstall.php readme.txt LICENSE"
       publish_package: true
     secrets:
       RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
