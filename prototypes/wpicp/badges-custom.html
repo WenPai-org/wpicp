@@ -185,7 +185,7 @@
 			<button type="button" class="btn btn-secondary btn-sm" data-wpicp-add-badge="1">添加第一枚徽章</button>		</div>
 		<div class="card-foot start"><span class="meta">自定义徽章将紧随官方预设徽章在页脚与「信任徽章」区块中输出。</span><button type="submit" class="btn btn-primary">保存自定义徽章</button></div></section>	</div>
 	<div class="wenpai-stack" data-wenpai-group="certificates" data-wenpai-view-hidden hidden>
-		<section class="card"><div class="card-head"><div><h2 class="card-title">电子证照与营业执照复印件管理</h2><p class="card-sub">支持批量上传营业执照、行业许可、软著商标与体系认证（最多 100 项），可自定义分类并实时预览输出水印。</p></div><div class="head-actions"><div class="wenpai-head-actions"><button type="submit" class="btn btn-ghost btn-sm" form="wpicp-create-cert-page-form">一键生成公示合集页</button><button type="button" class="btn btn-secondary btn-sm" data-wpicp-add-cert="1">批量上传证照</button></div></div></div>		<div class="wpicp-badges__bar" data-wpicp-cert-toolbar>
+		<section class="card"><div class="card-head"><div><h2 class="card-title">电子证照与营业执照复印件管理</h2><p class="card-sub">支持批量上传营业执照、行业许可、软著商标与体系认证（最多 100 项），可自定义分类并实时预览输出水印。</p></div><div class="head-actions"><div class="wenpai-actions"><button type="submit" class="btn btn-ghost btn-sm" form="wpicp-create-cert-page-form">一键生成公示合集页</button><button type="button" class="btn btn-secondary btn-sm" data-wpicp-add-cert="1">批量上传证照</button></div></div></div>		<div class="wpicp-badges__bar" data-wpicp-cert-toolbar>
 			<div class="wpicp-badges__filters" role="group" aria-label="按证照分类筛选" data-wpicp-cert-filters>
 									<button type="button" class="btn btn-secondary btn-sm" data-wpicp-cert-group="all" aria-pressed="true">全部 (2)</button>									<button type="button" class="btn btn-ghost btn-sm" data-wpicp-cert-group="营业执照" aria-pressed="false">营业执照</button>									<button type="button" class="btn btn-ghost btn-sm" data-wpicp-cert-group="电信许可" aria-pressed="false">电信许可</button>							</div>
 			<div class="wpicp-badges__right">
@@ -246,17 +246,17 @@
 		</div>
 
 		<dialog class="wenpai-native wenpai-dialog" id="wpicp-cert-dialog" aria-labelledby="wpicp-cert-dialog-title">
-			<div class="wenpai-dialog__head">
+			<div class="wpicp-certificates__dialog-head">
 				<h3 class="card-title" id="wpicp-cert-dialog-title">编辑证照台账信息</h3>
 			</div>
-			<div class="wenpai-dialog__body wenpai-stack">
+			<div class="wpicp-certificates__dialog-body wenpai-stack">
 				<div class="wenpai-field">
 					<label class="wenpai-field__label" for="wpicp-dlg-title">证照标题</label>
-					<div class="wenpai-field__control"><input id="wpicp-dlg-title" type="text" value=""></div>
+					<div class="field-ctl"><input id="wpicp-dlg-title" type="text" value=""></div>
 				</div>
 				<div class="wenpai-field">
 					<label class="wenpai-field__label" for="wpicp-dlg-type">证照分类（可自定义输入）</label>
-					<div class="wenpai-field__control">
+					<div class="field-ctl">
 						<input id="wpicp-dlg-type" type="text" list="wpicp-cert-type-presets" placeholder="点选常用分类或直接输入任意分类名">
 						<datalist id="wpicp-cert-type-presets">
 							<option value="营业执照">
@@ -277,20 +277,20 @@
 				</div>
 				<div class="wenpai-field">
 					<label class="wenpai-field__label" for="wpicp-dlg-number">证照编号</label>
-					<div class="wenpai-field__control"><input id="wpicp-dlg-number" type="text" placeholder="统一社会信用代码、许可证号或证书编号"></div>
+					<div class="field-ctl"><input id="wpicp-dlg-number" type="text" placeholder="统一社会信用代码、许可证号或证书编号"></div>
 				</div>
 				<div class="wenpai-field">
 					<label class="wenpai-field__label" for="wpicp-dlg-exp">有效期（到期前 30 天提醒）</label>
-					<div class="wenpai-field__control"><input id="wpicp-dlg-exp" type="text" placeholder="留空为长期有效，或填 YYYY-MM-DD"></div>
+					<div class="field-ctl"><input id="wpicp-dlg-exp" type="text" placeholder="留空为长期有效，或填 YYYY-MM-DD"></div>
 				</div>
 				<div class="wenpai-field">
 					<label class="wenpai-field__label" for="wpicp-dlg-visible">前台画廊展示</label>
-					<div class="wenpai-field__control">
+					<div class="field-ctl chk">
 						<label><input id="wpicp-dlg-visible" type="checkbox" checked> 在亮照画廊、公示合集页与区块中公开展示此证照</label>
 					</div>
 				</div>
 			</div>
-			<div class="wenpai-dialog__foot">
+			<div class="card-foot">
 				<button type="button" class="btn btn-ghost" data-wpicp-dlg-close>取消</button>
 				<button type="button" class="btn btn-secondary" data-wpicp-dlg-pick>更换扫描件</button>
 				<button type="button" class="btn btn-primary" data-wpicp-dlg-save>确定更新</button>
