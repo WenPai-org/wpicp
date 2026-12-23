@@ -21,6 +21,41 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait RendererCertificatesTrait {
 
 	/**
+	 * Resolve explicit `[width, height]` for a certificate or badge image without visual shift.
+	 *
+	 * @param int    $img_id     Attachment post ID (0 for bundled/demo image).
+	 * @param string $size       Requested WordPress image size.
+	 * @param string $url        Resolved image URL.
+	 * @param int    $fallback_w Fallback width when metadata is unavailable.
+	 * @param int    $fallback_h Fallback height when metadata is unavailable.
+	 * @return array{0:int, 1:int}
+	 */
+	private static function resolve_cert_dimensions( $img_id, $size, $url, $fallback_w, $fallback_h ) {
+		$id = absint( $img_id );
+		if ( $id > 0 && function_exists( 'wp_get_attachment_image_src' ) ) {
+			$src = wp_get_attachment_image_src( $id, $size );
+			if ( is_array( $src ) && ! empty( $src[1] ) && ! empty( $src[2] ) ) {
+				return array( (int) $src[1], (int) $src[2] );
+			}
+		}
+		if ( $id > 0 && function_exists( 'wp_get_attachment_metadata' ) ) {
+			$meta = wp_get_attachment_metadata( $id );
+			if ( is_array( $meta ) ) {
+				if ( 'full' !== $size && ! empty( $meta['sizes'][ $size ]['width'] ) && ! empty( $meta['sizes'][ $size ]['height'] ) ) {
+					return array( (int) $meta['sizes'][ $size ]['width'], (int) $meta['sizes'][ $size ]['height'] );
+				}
+				if ( ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ) {
+					return array( (int) $meta['width'], (int) $meta['height'] );
+				}
+			}
+		}
+		if ( '' !== $url && false !== strpos( $url, 'assets/images/' ) ) {
+			return BadgeCatalog::image_dimensions( $url, $fallback_w, $fallback_h );
+		}
+		return array( (int) $fallback_w, (int) $fallback_h );
+	}
+
+	/**
 	 * Legacy `[wpicp_certificates]` shortcode (zero inline styles, supports lightbox & gallery page).
 	 *
 	 * @param array<string, mixed>|string $atts Shortcode attributes.
@@ -113,12 +148,14 @@ trait RendererCertificatesTrait {
 			if ( array_key_exists( 'visible', $cert ) && ! $cert['visible'] ) {
 				continue;
 			}
-			$img_id    = isset( $cert['image_id'] ) ? absint( $cert['image_id'] ) : 0;
-			$title     = isset( $cert['title'] ) ? (string) $cert['title'] : '';
-			$thumb_url = $img_id > 0 ? CertificateWatermark::image_url( $img_id, $size, $cfg ) : '';
-			$full_url  = $img_id > 0 ? CertificateWatermark::image_url( $img_id, 'full', $cfg ) : '';
-			$img_html  = '' !== $thumb_url
-				? '<span class="wpicp-certificates__frame"><img class="wpicp-certificates__img" src="' . esc_url( $thumb_url ) . '" alt="' . esc_attr( $title ) . '" loading="lazy">'
+			$img_id             = isset( $cert['image_id'] ) ? absint( $cert['image_id'] ) : 0;
+			$title              = isset( $cert['title'] ) ? (string) $cert['title'] : '';
+			$thumb_url          = $img_id > 0 ? CertificateWatermark::image_url( $img_id, $size, $cfg ) : '';
+			$full_url           = $img_id > 0 ? CertificateWatermark::image_url( $img_id, 'full', $cfg ) : '';
+			list( $tw, $th )    = self::resolve_cert_dimensions( $img_id, $size, $thumb_url, 192, 136 );
+			list( $fw, $fh )    = self::resolve_cert_dimensions( $img_id, 'full', $full_url, 800, 566 );
+			$img_html           = '' !== $thumb_url
+				? '<span class="wpicp-certificates__frame"><img class="wpicp-certificates__img" src="' . esc_url( $thumb_url ) . '" alt="' . esc_attr( $title ) . '" width="' . (int) $tw . '" height="' . (int) $th . '" loading="lazy" decoding="async">'
 					. ( $wm_css_only ? '<span class="' . esc_attr( implode( ' ', $wm_cls ) ) . '" aria-hidden="true">' . esc_html( $wm_text ) . '</span>' : '' )
 					. '</span>'
 				: '';
@@ -138,7 +175,7 @@ trait RendererCertificatesTrait {
 				$out      .= '<button type="button" class="wpicp-certificates__trigger" data-wpicp-lightbox="' . esc_attr( $dialog_id ) . '">' . $inner . '</button>';
 				$out      .= '<dialog class="wpicp-certificates__dialog" id="' . esc_attr( $dialog_id ) . '" aria-label="' . esc_attr( '' !== $title ? $title : __( '电子证照查看', 'wpicp' ) ) . '"' . $anti_attr . '>';
 				$out      .= '<div class="wpicp-certificates__modal">';
-				$out      .= '<span class="wpicp-certificates__frame"><img class="wpicp-certificates__full" src="' . esc_url( $full_url ) . '" alt="' . esc_attr( $title ) . '">'
+				$out      .= '<span class="wpicp-certificates__frame"><img class="wpicp-certificates__full" src="' . esc_url( $full_url ) . '" alt="' . esc_attr( $title ) . '" width="' . (int) $fw . '" height="' . (int) $fh . '" decoding="async">'
 					. ( $wm_css_only ? '<span class="' . esc_attr( implode( ' ', $wm_cls ) ) . '" aria-hidden="true">' . esc_html( $wm_text ) . '</span>' : '' )
 					. '</span>';
 				if ( '' !== $title ) {
@@ -312,7 +349,9 @@ trait RendererCertificatesTrait {
 				$out .= '</div>';
 			}
 
-			$out .= '<div class="wpicp-certificates__cards wpicp-certificates__cards--cols-' . (int) $cols . '">';
+			$out          .= '<div class="wpicp-certificates__cards wpicp-certificates__cards--cols-' . (int) $cols . '">';
+			$init_modal_w = 800;
+			$init_modal_h = 566;
 			foreach ( $visible as $idx => $cert ) {
 				$img_id    = isset( $cert['image_id'] ) ? absint( $cert['image_id'] ) : 0;
 				$title     = isset( $cert['title'] ) && '' !== trim( (string) $cert['title'] ) ? (string) $cert['title'] : (string) $cert['type'];
@@ -325,11 +364,17 @@ trait RendererCertificatesTrait {
 				$full_url  = isset( $cert['demo_src'] )
 					? (string) $cert['demo_src']
 					: ( $img_id > 0 ? CertificateWatermark::image_url( $img_id, 'full', $cfg ) : $thumb_url );
+				list( $cw, $ch ) = self::resolve_cert_dimensions( $img_id, 'medium', $thumb_url, 240, 170 );
+				list( $mw, $mh ) = self::resolve_cert_dimensions( $img_id, 'full', $full_url, 800, 566 );
+				if ( 0 === (int) $idx ) {
+					$init_modal_w = (int) $mw;
+					$init_modal_h = (int) $mh;
+				}
 
-				$out .= '<article class="wpicp-certificates__card" data-wpicp-dir-card="' . (int) $idx . '" data-category="' . esc_attr( $type ) . '" data-full-url="' . esc_url( $full_url ) . '" data-title="' . esc_attr( $title ) . '" data-type="' . esc_attr( $type ) . '" data-number="' . esc_attr( $number ) . '" data-expires="' . esc_attr( '' !== $expires ? $expires : __( '长期有效', 'wpicp' ) ) . '">';
+				$out .= '<article class="wpicp-certificates__card" data-wpicp-dir-card="' . (int) $idx . '" data-category="' . esc_attr( $type ) . '" data-full-url="' . esc_url( $full_url ) . '" data-full-width="' . (int) $mw . '" data-full-height="' . (int) $mh . '" data-title="' . esc_attr( $title ) . '" data-type="' . esc_attr( $type ) . '" data-number="' . esc_attr( $number ) . '" data-expires="' . esc_attr( '' !== $expires ? $expires : __( '长期有效', 'wpicp' ) ) . '">';
 				$out .= '<button type="button" class="wpicp-certificates__card-btn" data-wpicp-dir-open="' . (int) $idx . '">';
 				$out .= '<span class="wpicp-certificates__card-stage"><span class="wpicp-certificates__frame">';
-				$out .= '<img class="wpicp-certificates__card-img" src="' . esc_url( $thumb_url ) . '" alt="' . esc_attr( $title ) . '" loading="lazy">';
+				$out .= '<img class="wpicp-certificates__card-img" src="' . esc_url( $thumb_url ) . '" alt="' . esc_attr( $title ) . '" width="' . (int) $cw . '" height="' . (int) $ch . '" loading="lazy" decoding="async">';
 				if ( $wm_css_only || ( $is_demo && $wm_on ) ) {
 					$out .= '<span class="' . esc_attr( $wm_class_str ) . '" aria-hidden="true">' . esc_html( $wm_text ) . '</span>';
 				}
@@ -356,7 +401,7 @@ trait RendererCertificatesTrait {
 			// Shared prev/next lightbox dialog for all cards in this directory.
 			$out .= '<dialog class="wpicp-certificates__dialog" data-wpicp-dir-dialog aria-label="' . esc_attr__( '电子证照高清查看', 'wpicp' ) . '"' . $anti_attr . '>';
 			$out .= '<div class="wpicp-certificates__modal">';
-			$out .= '<span class="wpicp-certificates__frame"><img class="wpicp-certificates__full" data-wpicp-dir-img alt="">';
+			$out .= '<span class="wpicp-certificates__frame"><img class="wpicp-certificates__full" data-wpicp-dir-img alt="" width="' . (int) $init_modal_w . '" height="' . (int) $init_modal_h . '" decoding="async">';
 			if ( $wm_css_only || ( $is_demo && $wm_on ) ) {
 				$out .= '<span class="' . esc_attr( $wm_class_str ) . '" aria-hidden="true">' . esc_html( $wm_text ) . '</span>';
 			}

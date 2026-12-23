@@ -5,6 +5,7 @@
  * Description:       文派备案（WPICP）：中国站点一站式 ICP 与公安网安备案公示、电子证照信任徽章与离线《广告法》内容合规巡检中枢。
  * Version:           1.1.0
  * Requires at least: 6.2
+ * Tested up to:      7.2
  * Requires PHP:      7.4
  * Author:            文派开源
  * Author URI:        https://wpcy.com
