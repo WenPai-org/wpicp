@@ -120,7 +120,7 @@ trait RendererShortcodesTrait {
 		}
 		self::enqueue_assets();
 		$icon_url = BadgeCatalog::image_url( 'gongan.png' );
-		$icon     = '<img class="wpicp-bar__emblem" src="' . esc_url( $icon_url ) . '" alt="" width="16" height="16" loading="lazy">';
+		$icon     = '<img class="wpicp-bar__emblem" src="' . esc_url( $icon_url ) . '" alt="" width="16" height="16" loading="lazy" decoding="async">';
 		return '<a class="wpicp-bar__link wpicp-bar__mps" href="' . esc_url( $mps_info['url'] ) . '" target="_blank" rel="nofollow noopener noreferrer">' . $icon . '<span>' . esc_html( $mps_info['formatted'] ) . '</span></a>';
 	}
 

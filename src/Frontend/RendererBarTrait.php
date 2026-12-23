@@ -119,17 +119,36 @@ trait RendererBarTrait {
 		foreach ( $all_badges as $item ) {
 			$title = (string) $item['title'];
 			if ( '' !== $item['preset_image'] ) {
-				$img = '<img class="wpicp-badges__img" src="' . esc_url( $item['preset_image'] ) . '" alt="' . esc_attr( $title ) . '" loading="lazy">';
+				list( $bw, $bh ) = BadgeCatalog::image_dimensions( $item['preset_image'], 132, 40 );
+				$img             = '<img class="wpicp-badges__img" src="' . esc_url( $item['preset_image'] ) . '" alt="' . esc_attr( $title ) . '" width="' . (int) $bw . '" height="' . (int) $bh . '" loading="lazy" decoding="async">';
 			} elseif ( $item['image_id'] > 0 && function_exists( 'wp_get_attachment_image' ) ) {
-				$img = wp_get_attachment_image(
+				$img = (string) wp_get_attachment_image(
 					$item['image_id'],
 					$size,
 					false,
 					array(
-						'class' => 'wpicp-badges__img',
-						'alt'   => $title,
+						'class'    => 'wpicp-badges__img',
+						'alt'      => $title,
+						'loading'  => 'lazy',
+						'decoding' => 'async',
 					)
 				);
+				if ( '' !== $img ) {
+					list( $cw, $ch ) = self::resolve_cert_dimensions( (int) $item['image_id'], $size, '', 132, 40 );
+					$extra           = '';
+					if ( ! preg_match( '/\bwidth\s*=/i', $img ) ) {
+						$extra .= ' width="' . (int) $cw . '"';
+					}
+					if ( ! preg_match( '/\bheight\s*=/i', $img ) ) {
+						$extra .= ' height="' . (int) $ch . '"';
+					}
+					if ( ! preg_match( '/\bdecoding\s*=/i', $img ) ) {
+						$extra .= ' decoding="async"';
+					}
+					if ( '' !== $extra ) {
+						$img = (string) preg_replace( '/<img\b/i', '<img' . $extra, $img, 1 );
+					}
+				}
 			} else {
 				$img = '';
 			}
@@ -206,7 +225,7 @@ trait RendererBarTrait {
 			if ( '' !== $mps_info['code'] ) {
 				$emblem         = 'minimal' === $preset
 					? ''
-					: '<img class="wpicp-bar__emblem" src="' . esc_url( BadgeCatalog::image_url( 'gongan.png' ) ) . '" alt="" width="16" height="16" loading="lazy">';
+					: '<img class="wpicp-bar__emblem" src="' . esc_url( BadgeCatalog::image_url( 'gongan.png' ) ) . '" alt="" width="16" height="16" loading="lazy" decoding="async">';
 				$primary_line[] = '<span class="wpicp-bar__item"><a class="wpicp-bar__link wpicp-bar__mps" href="' . esc_url( $mps_info['url'] ) . '" target="_blank" rel="nofollow noopener noreferrer">' . $emblem . '<span>' . esc_html( $mps_info['formatted'] ) . '</span></a></span>';
 			}
 		}

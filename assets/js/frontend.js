@@ -37,6 +37,12 @@
 		if ( img ) {
 			img.setAttribute( 'src', fullUrl );
 			img.alt = title;
+			var fw = parseInt( card.getAttribute( 'data-full-width' ) || '', 10 );
+			var fh = parseInt( card.getAttribute( 'data-full-height' ) || '', 10 );
+			if ( fw > 0 && fh > 0 ) {
+				img.setAttribute( 'width', String( fw ) );
+				img.setAttribute( 'height', String( fh ) );
+			}
 		}
 		if ( titleEl ) {
 			titleEl.textContent = title;

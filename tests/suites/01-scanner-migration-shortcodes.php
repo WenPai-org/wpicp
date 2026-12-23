@@ -152,6 +152,18 @@ wpicp_assert( false !== strpos( $certs_sc, '<dialog' ) && false === strpos( $cer
 wpicp_assert( false !== strpos( $badges_sc, '12377.jpg' ) && false === strpos( $badges_no_p, '12377.jpg' ), '[wpicp_badges] includes presets by default and excludes when preset="false"' );
 wpicp_assert( false === strpos( $bar_html . $badges_sc, 'style=' ), 'All frontend outputs have zero inline style attributes' );
 
+$dir_html       = \WenPai\ICP\Frontend\Renderer::render_certificates_directory( array( 'demo_fallback' => true ) );
+$all_front_html = $bar_html . $wangan_sc . $certs_sc . $badges_sc . $dir_html;
+preg_match_all( '/<img\b[^>]*>/i', $all_front_html, $front_imgs );
+$all_imgs_cls_safe = ! empty( $front_imgs[0] );
+foreach ( $front_imgs[0] as $img_tag ) {
+	if ( ! preg_match( '/\bwidth="\d+"/', $img_tag ) || ! preg_match( '/\bheight="\d+"/', $img_tag ) || false === strpos( $img_tag, 'decoding="async"' ) ) {
+		$all_imgs_cls_safe = false;
+		break;
+	}
+}
+wpicp_assert( $all_imgs_cls_safe && count( $front_imgs[0] ) >= 8, 'Every frontend badge, emblem, and certificate <img> carries explicit width, height, and decoding="async" for zero CLS' );
+
 // -----------------------------------------------------------------------------
 // 6. Multisite Inheritance (`allow_subsite_override`)
 // -----------------------------------------------------------------------------

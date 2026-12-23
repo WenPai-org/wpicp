@@ -201,6 +201,49 @@ class BadgeCatalog {
 	}
 
 	/**
+	 * Return intrinsic pixel dimensions `[width, height]` for bundled `assets/images/` files.
+	 *
+	 * @param string $filename_or_url File basename or asset URL.
+	 * @param int    $fallback_w      Fallback width when unknown.
+	 * @param int    $fallback_h      Fallback height when unknown.
+	 * @return array{0:int, 1:int}
+	 */
+	public static function image_dimensions( $filename_or_url, $fallback_w = 132, $fallback_h = 40 ) {
+		$raw = trim( (string) $filename_or_url );
+		if ( '' === $raw ) {
+			return array( (int) $fallback_w, (int) $fallback_h );
+		}
+		$qpos = strpos( $raw, '?' );
+		if ( false !== $qpos ) {
+			$raw = substr( $raw, 0, $qpos );
+		}
+		$name = strtolower( basename( $raw ) );
+		$map  = array(
+			'12315.jpg'     => array( 350, 80 ),
+			'12377.jpg'     => array( 522, 168 ),
+			'a11y.jpg'      => array( 435, 168 ),
+			'cac.svg'       => array( 132, 40 ),
+			'cnca.svg'      => array( 132, 40 ),
+			'cnipr.jpg'     => array( 170, 20 ),
+			'dzjg.png'      => array( 80, 80 ),
+			'dzyyzz.jpg'    => array( 65, 70 ),
+			'ebs.jpg'       => array( 435, 168 ),
+			'gongan.png'    => array( 16, 16 ),
+			'iso-27001.png' => array( 190, 190 ),
+			'iso-27018.png' => array( 192, 192 ),
+			'kxwz.jpg'      => array( 435, 168 ),
+			'miit.svg'      => array( 132, 40 ),
+			'piyao.jpg'     => array( 435, 168 ),
+			'psb.svg'       => array( 132, 40 ),
+			'sydw.png'      => array( 80, 80 ),
+			'sz315.jpg'     => array( 435, 168 ),
+			'trustasia.svg' => array( 132, 40 ),
+			'wenming.jpg'   => array( 435, 168 ),
+		);
+		return isset( $map[ $name ] ) ? $map[ $name ] : array( (int) $fallback_w, (int) $fallback_h );
+	}
+
+	/**
 	 * Parse an ICP filing number into normalized string, province abbreviation,
 	 * entity subject number, and optional `-1`/`-2` site sequence suffix.
 	 *

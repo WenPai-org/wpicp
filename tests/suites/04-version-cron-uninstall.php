@@ -22,6 +22,7 @@ $wpicp_tools_src  = (string) file_get_contents( $plugin_root . '/templates/admin
 
 wpicp_assert( 1 === preg_match( '/^\s*\*\s*Plugin Name:\s*文派备案\s*$/mu', $wpicp_main_src ), 'wpicp.php Plugin Name is pure Chinese 文派备案' );
 wpicp_assert( 1 === preg_match( '/^\s*\*\s*Version:\s*1\.1\.0\s*$/m', $wpicp_main_src ), 'wpicp.php header Version is 1.1.0' );
+wpicp_assert( 1 === preg_match( '/^\s*\*\s*Tested up to:\s*7\.2\s*$/m', $wpicp_main_src ), 'wpicp.php header Tested up to is 7.2' );
 wpicp_assert( 1 === preg_match( '/^\s*\*\s*Requires PHP:\s*7\.4\s*$/m', $wpicp_main_src ), 'wpicp.php header Requires PHP is 7.4' );
 wpicp_assert( 1 === preg_match( '/^\s*\*\s*Text Domain:\s*wpicp\s*$/m', $wpicp_main_src ), 'wpicp.php header declares Text Domain: wpicp' );
 wpicp_assert( 1 === preg_match( '/^\s*\*\s*Domain Path:\s*\/languages\s*$/m', $wpicp_main_src ), 'wpicp.php header declares Domain Path: /languages' );
