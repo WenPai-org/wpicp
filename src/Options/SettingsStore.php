@@ -142,6 +142,8 @@ class SettingsStore {
 			'ad_law_allowlist'       => array(),
 			'ai_engine'              => 'offline',
 			'ai_review_enabled'      => false,
+			'wpcy_suite_compliance_sync' => false,
+			'adlaw_wpmind_review'        => false,
 			'module_badges'          => false,
 			'module_access'          => false,
 			'module_adlaw'           => false,

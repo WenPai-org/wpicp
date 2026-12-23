@@ -282,6 +282,36 @@ trait SettingsFrameworkAuditTrait {
 					'value' => true,
 				),
 			),
+			'wpcy_suite_compliance_sync' => array(
+				'type'                 => 'toggle',
+				'tab'                  => 'audit_adlaw',
+				'default'              => $defaults['wpcy_suite_compliance_sync'],
+				'label'                => __( '全套白标与无言词库国内优选同步', 'wpicp' ),
+				'desc'                 => __( '启用文派叶子后自动继承全套白标隐藏官方链，并按国内优选线路同步无言词库；ICP/公安备案公示与本地离线扫描保持免费。', 'wpicp' ),
+				'requires_plugin'      => 'wp-china-yes',
+				'requires_plugin_args' => array(
+					'feature_desc' => __( '启用文派叶子后解锁全套白标隐藏官方链与无言词库国内优选同步；本地备案公示与离线广告法扫描保持免费。', 'wpicp' ),
+					'cta_label'    => __( '了解文派叶子', 'wpicp' ),
+					'manage_label' => __( '前往管理', 'wpicp' ),
+				),
+			),
+			'adlaw_wpmind_review'        => array(
+				'type'                 => 'toggle',
+				'tab'                  => 'audit_adlaw',
+				'default'              => $defaults['adlaw_wpmind_review'],
+				'label'                => __( '《广告法》极限词 AI 语境误报复核', 'wpicp' ),
+				'desc'                 => __( '启用文派心思后对离线命中的疑似极限词执行语境误报复核；未启用时纯离线词库扫描始终免费可用。', 'wpicp' ),
+				'requires_plugin'      => 'wpmind',
+				'requires_plugin_args' => array(
+					'feature_desc' => __( '启用文派心思（WPMind）后解锁《广告法》极限词 AI 语境误报复核；本地离线词库扫描始终免费。', 'wpicp' ),
+					'cta_label'    => __( '了解文派心思（WPMind）', 'wpicp' ),
+					'manage_label' => __( '前往管理', 'wpicp' ),
+				),
+				'depends_on'           => array(
+					'field' => 'ad_law_enabled',
+					'value' => true,
+				),
+			),
 			'ad_law_sync_interval'   => array(
 				'type'         => 'radio',
 				'presentation' => 'seg',

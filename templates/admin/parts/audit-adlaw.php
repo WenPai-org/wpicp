@@ -39,11 +39,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 					'value' => $wpicp_wy_ver,
 					'unit'  => $wpicp_wy_unit,
 				),
-				array(
-					'label' => __( '上次巡检结果', 'wpicp' ),
-					'value' => $wpicp_has_scan ? (string) $wpicp_last_hits : __( '未执行', 'wpicp' ),
-					'unit'  => $wpicp_has_scan ? __( '处风险', 'wpicp' ) : '',
-				),
+				$wpicp_has_scan
+					? array(
+						'label' => __( '上次巡检结果', 'wpicp' ),
+						'value' => (string) $wpicp_last_hits,
+						'unit'  => __( '处风险', 'wpicp' ),
+					)
+					: array(
+						'label'      => __( '上次巡检结果', 'wpicp' ),
+						'empty'      => true,
+						'empty_text' => __( '未执行', 'wpicp' ),
+					),
 			),
 		)
 	);
@@ -183,7 +189,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 		);
 		$settings->render_field( 'ad_law_enabled' );
 		$settings->render_field( 'ad_law_remote_sync' );
+		$settings->render_field( 'wpcy_suite_compliance_sync' );
 		$settings->render_field( 'ai_engine' );
+		$settings->render_field( 'adlaw_wpmind_review' );
 		$settings->render_field( 'ai_engine_status' );
 		$settings->render_field( 'ad_law_editor_panel' );
 		$settings->render_field( 'ad_law_allowlist' );

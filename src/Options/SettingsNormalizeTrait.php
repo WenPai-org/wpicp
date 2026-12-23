@@ -283,6 +283,8 @@ trait SettingsNormalizeTrait {
 		}
 		$merged['ai_engine']         = $ai_engine;
 		$merged['ai_review_enabled'] = 'wpmind' === $ai_engine;
+		$merged['wpcy_suite_compliance_sync'] = ! empty( $merged['wpcy_suite_compliance_sync'] ) && '0' !== (string) $merged['wpcy_suite_compliance_sync'];
+		$merged['adlaw_wpmind_review']        = ! empty( $merged['adlaw_wpmind_review'] ) && '0' !== (string) $merged['adlaw_wpmind_review'];
 
 		if ( array_key_exists( 'module_badges', $raw ) ) {
 			$merged['module_badges'] = ! empty( $raw['module_badges'] ) && '0' !== (string) $raw['module_badges'];

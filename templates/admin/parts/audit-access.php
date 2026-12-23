@@ -36,32 +36,50 @@ if ( ! defined( 'ABSPATH' ) ) {
 		array(
 			'drawer_id' => 'wpicp-access-drawer',
 			'stats'     => array(
-				array(
-					'label' => __( '首页合规检测', 'wpicp' ),
-					'value' => ! empty( $wpicp_home_snap )
-						? (int) ( $wpicp_home_snap['passed'] ?? 0 ) . ' / ' . (int) ( $wpicp_home_snap['total'] ?? 4 )
-						: __( '未执行', 'wpicp' ),
-					'unit'  => ! empty( $wpicp_home_snap ) ? ( ! empty( $wpicp_home_snap['ok'] ) ? __( '通过', 'wpicp' ) : __( '待修', 'wpicp' ) ) : '',
-				),
-				array(
-					'label' => __( '保活子域名 DNS', 'wpicp' ),
-					'value' => ! $wpicp_keep_on
-						? __( '未开启', 'wpicp' )
-						: ( empty( $wpicp_probe_snap )
-							? __( '待探测', 'wpicp' )
-							: ( ! empty( $wpicp_probe_snap['ip_matched'] ) ? __( '命中', 'wpicp' ) : __( '漂移', 'wpicp' ) ) ),
-					'unit'  => $wpicp_keep_on ? $wpicp_provider : __( '主站直连', 'wpicp' ),
-				),
+				! empty( $wpicp_home_snap )
+					? array(
+						'label' => __( '首页合规检测', 'wpicp' ),
+						'value' => (int) ( $wpicp_home_snap['passed'] ?? 0 ) . ' / ' . (int) ( $wpicp_home_snap['total'] ?? 4 ),
+						'unit'  => ! empty( $wpicp_home_snap['ok'] ) ? __( '通过', 'wpicp' ) : __( '待修', 'wpicp' ),
+					)
+					: array(
+						'label'      => __( '首页合规检测', 'wpicp' ),
+						'empty'      => true,
+						'empty_text' => __( '未执行', 'wpicp' ),
+					),
+				! $wpicp_keep_on
+					? array(
+						'label'      => __( '保活子域名 DNS', 'wpicp' ),
+						'empty'      => true,
+						'empty_text' => __( '未开启', 'wpicp' ),
+					)
+					: ( empty( $wpicp_probe_snap )
+						? array(
+							'label'      => __( '保活子域名 DNS', 'wpicp' ),
+							'empty'      => true,
+							'empty_text' => __( '待探测', 'wpicp' ),
+						)
+						: array(
+							'label' => __( '保活子域名 DNS', 'wpicp' ),
+							'value' => ! empty( $wpicp_probe_snap['ip_matched'] ) ? __( '命中', 'wpicp' ) : __( '漂移', 'wpicp' ),
+							'unit'  => $wpicp_provider,
+						) ),
 				array(
 					'label' => __( '近 10 次保活成功', 'wpicp' ),
 					'value' => ! empty( $wpicp_logs ) ? $wpicp_ok_logs . ' / ' . count( $wpicp_logs ) : '0',
 					'unit'  => __( '次', 'wpicp' ),
 				),
-				array(
-					'label' => __( '保活周期', 'wpicp' ),
-					'value' => $wpicp_keep_on ? AccessMonitor::interval_label( (string) $wpicp_effective['keepalive_interval'] ) : __( '未启用', 'wpicp' ),
-					'unit'  => '',
-				),
+				$wpicp_keep_on
+					? array(
+						'label' => __( '保活周期', 'wpicp' ),
+						'value' => AccessMonitor::interval_label( (string) $wpicp_effective['keepalive_interval'] ),
+						'unit'  => '',
+					)
+					: array(
+						'label'      => __( '保活周期', 'wpicp' ),
+						'empty'      => true,
+						'empty_text' => __( '未启用', 'wpicp' ),
+					),
 			),
 		)
 	);

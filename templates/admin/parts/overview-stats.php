@@ -115,50 +115,55 @@ $wpicp_stats = array(
 );
 
 if ( $wpicp_mod_access ) {
-	$wpicp_home_val  = __( '未检', 'wpicp' );
-	$wpicp_home_unit = '';
 	if ( ! empty( $wpicp_home_snap ) && isset( $wpicp_home_snap['passed'], $wpicp_home_snap['total'] ) ) {
-		$wpicp_home_val  = ! empty( $wpicp_home_snap['ok'] ) ? __( '通过', 'wpicp' ) : __( '待修', 'wpicp' );
-		$wpicp_home_unit = (int) $wpicp_home_snap['passed'] . '/' . (int) $wpicp_home_snap['total'];
+		$wpicp_stats[] = array(
+			'label' => __( '首页备案自检', 'wpicp' ),
+			'value' => ! empty( $wpicp_home_snap['ok'] ) ? __( '通过', 'wpicp' ) : __( '待修', 'wpicp' ),
+			'unit'  => (int) $wpicp_home_snap['passed'] . '/' . (int) $wpicp_home_snap['total'],
+		);
+	} else {
+		$wpicp_stats[] = array(
+			'label'      => __( '首页备案自检', 'wpicp' ),
+			'empty'      => true,
+			'empty_text' => __( '未检', 'wpicp' ),
+		);
 	}
-	$wpicp_stats[] = array(
-		'label' => __( '首页备案自检', 'wpicp' ),
-		'value' => $wpicp_home_val,
-		'unit'  => $wpicp_home_unit,
-	);
 
-	$wpicp_keep_val  = __( '未开启', 'wpicp' );
-	$wpicp_keep_unit = __( '主站直连', 'wpicp' );
-	if ( $wpicp_keepalive_on ) {
-		if ( empty( $wpicp_probe_snap ) ) {
-			$wpicp_keep_val  = __( '待探测', 'wpicp' );
-			$wpicp_keep_unit = AccessMonitor::interval_label( (string) $wpicp_effective['keepalive_interval'] );
-		} elseif ( ! empty( $wpicp_probe_snap['ok'] ) ) {
-			$wpicp_keep_val  = __( '正常', 'wpicp' );
-			$wpicp_keep_unit = '200 OK';
-		} else {
-			$wpicp_keep_val  = __( '异常', 'wpicp' );
-			$wpicp_keep_unit = isset( $wpicp_probe_snap['result_label'] ) ? (string) $wpicp_probe_snap['result_label'] : '';
-		}
+	if ( ! $wpicp_keepalive_on ) {
+		$wpicp_stats[] = array(
+			'label'      => __( '接入商保活', 'wpicp' ),
+			'empty'      => true,
+			'empty_text' => __( '未开启', 'wpicp' ),
+		);
+	} elseif ( empty( $wpicp_probe_snap ) ) {
+		$wpicp_stats[] = array(
+			'label'      => __( '接入商保活', 'wpicp' ),
+			'empty'      => true,
+			'empty_text' => __( '待探测', 'wpicp' ),
+		);
+	} else {
+		$wpicp_stats[] = array(
+			'label' => __( '接入商保活', 'wpicp' ),
+			'value' => ! empty( $wpicp_probe_snap['ok'] ) ? __( '正常', 'wpicp' ) : __( '异常', 'wpicp' ),
+			'unit'  => ! empty( $wpicp_probe_snap['ok'] )
+				? '200 OK'
+				: ( isset( $wpicp_probe_snap['result_label'] ) ? (string) $wpicp_probe_snap['result_label'] : '' ),
+		);
 	}
-	$wpicp_stats[] = array(
-		'label' => __( '接入商保活', 'wpicp' ),
-		'value' => $wpicp_keep_val,
-		'unit'  => $wpicp_keep_unit,
-	);
 } else {
-	$wpicp_filing_state_val  = $wpicp_audit['is_empty']
-		? __( '待填写', 'wpicp' )
-		: ( 'bad' === $wpicp_audit['overall_state'] ? __( '有异常', 'wpicp' ) : __( '正常', 'wpicp' ) );
-	$wpicp_filing_state_unit = $wpicp_audit['is_empty']
-		? __( '未登记', 'wpicp' )
-		: ( '' !== (string) $wpicp_effective['public_security_code'] ? __( 'ICP + 公安', 'wpicp' ) : __( '已登记 ICP', 'wpicp' ) );
-
-	$wpicp_stats[] = array(
-		'label' => __( '备案格式校验', 'wpicp' ),
-		'value' => $wpicp_filing_state_val,
-		'unit'  => $wpicp_filing_state_unit,
-	);
+	if ( $wpicp_audit['is_empty'] ) {
+		$wpicp_stats[] = array(
+			'label'      => __( '备案格式校验', 'wpicp' ),
+			'empty'      => true,
+			'empty_text' => __( '待填写', 'wpicp' ),
+		);
+	} else {
+		$wpicp_stats[] = array(
+			'label' => __( '备案格式校验', 'wpicp' ),
+			'value' => 'bad' === $wpicp_audit['overall_state'] ? __( '有异常', 'wpicp' ) : __( '正常', 'wpicp' ),
+			'unit'  => '' !== (string) $wpicp_effective['public_security_code'] ? __( 'ICP + 公安', 'wpicp' ) : __( '已登记 ICP', 'wpicp' ),
+		);
+	}
 	$wpicp_stats[] = array(
 		'label' => __( '前台输出通道', 'wpicp' ),
 		'value' => ! empty( $wpicp_effective['auto_footer'] ) ? __( '自动注入', 'wpicp' ) : __( '手动调用', 'wpicp' ),
@@ -167,11 +172,17 @@ if ( $wpicp_mod_access ) {
 }
 
 if ( $wpicp_mod_adlaw ) {
-	$wpicp_stats[] = array(
-		'label' => __( '广告法风险', 'wpicp' ),
-		'value' => $wpicp_has_scan ? (string) $wpicp_scan_hits : __( '未执行', 'wpicp' ),
-		'unit'  => $wpicp_has_scan ? __( '处', 'wpicp' ) : '',
-	);
+	$wpicp_stats[] = $wpicp_has_scan
+		? array(
+			'label' => __( '广告法风险', 'wpicp' ),
+			'value' => (string) $wpicp_scan_hits,
+			'unit'  => __( '处', 'wpicp' ),
+		)
+		: array(
+			'label'      => __( '广告法风险', 'wpicp' ),
+			'empty'      => true,
+			'empty_text' => __( '未执行', 'wpicp' ),
+		);
 } elseif ( $wpicp_mod_badges ) {
 	$wpicp_cert_count = is_array( $wpicp_effective['certificates'] ) ? count( $wpicp_effective['certificates'] ) : 0;
 	$wpicp_stats[]    = array(
@@ -180,11 +191,17 @@ if ( $wpicp_mod_adlaw ) {
 		'unit'  => __( '项', 'wpicp' ),
 	);
 } else {
-	$wpicp_stats[] = array(
-		'label' => __( '核心双向同步', 'wpicp' ),
-		'value' => $wpicp_core_synced ? __( '已同步', 'wpicp' ) : __( '待同步', 'wpicp' ),
-		'unit'  => 'WordPress',
-	);
+	$wpicp_stats[] = $wpicp_core_synced
+		? array(
+			'label' => __( '核心双向同步', 'wpicp' ),
+			'value' => __( '已同步', 'wpicp' ),
+			'unit'  => 'WordPress',
+		)
+		: array(
+			'label'      => __( '核心双向同步', 'wpicp' ),
+			'empty'      => true,
+			'empty_text' => __( '待同步', 'wpicp' ),
+		);
 }
 
 Wenpai_Admin_UI::stat_hub(
