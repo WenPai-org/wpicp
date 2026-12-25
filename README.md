@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".wordpress-org/og-1200x630-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset=".wordpress-org/og-1200x630.png">
+    <img alt="文派备案（WPICP）" src=".wordpress-org/og-1200x630.png" width="100%">
+  </picture>
+</p>
+
 # WPICP（文派备案）
 
 中国 WordPress 站点一站式备案资质公示、电子证照信任徽章与离线《广告法》内容合规巡检中枢。
