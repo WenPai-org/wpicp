@@ -33,5 +33,10 @@
     "lib",
     "src",
     "templates"
-  ]
+  ],
+  "visual": {
+    "store_assets_dir": ".wordpress-org",
+    "accent": "#3B74C4",
+    "archetype": "compliance-seal-badge"
+  }
 }
