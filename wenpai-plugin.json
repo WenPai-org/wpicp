@@ -21,7 +21,8 @@
   "affiliated_plugins": [
     "wp-china-yes",
     "wpmind",
-    "bisheng"
+    "bisheng",
+    "wpfonts"
   ],
   "include_paths": [
     "wpicp.php",
