@@ -430,7 +430,7 @@ class AuditController {
 		}
 
 		if ( ! WpmindReviewer::is_wpmind_available() || ! function_exists( 'wpmind_chat' ) ) {
-			return new WP_Error( 'wpicp_wpmind_unavailable', __( '未检测到可用的文派心思（WPMind）AI 通道。', 'wpicp' ), array( 'status' => 400 ) );
+			return new WP_Error( 'wpicp_wpmind_unavailable', __( '未检测到可用的文派心思 AI 通道。', 'wpicp' ), array( 'status' => 400 ) );
 		}
 
 		$prompt = sprintf(

@@ -150,7 +150,7 @@ class WpmindReviewer {
 			'missing_status'   => array(
 				'text' => __( '未安装', 'wpicp' ),
 				'desc' => array(
-					__( '安装文派心思（WPMind）后可开启广告法语义复核，甄别客观陈述与误报。', 'wpicp' ),
+					__( '安装文派心思后可开启广告法语义复核，甄别客观陈述与误报。', 'wpicp' ),
 				),
 			),
 		);
@@ -203,7 +203,7 @@ class WpmindReviewer {
 			'level' => 'mute',
 			'text'  => __( '未安装', 'wpicp' ),
 			'desc'  => array(
-				__( '未检测到可用的文派心思（WPMind），当前仅使用纯离线词库扫描。', 'wpicp' ),
+				__( '未检测到可用的文派心思，当前仅使用纯离线词库扫描。', 'wpicp' ),
 			),
 		);
 	}

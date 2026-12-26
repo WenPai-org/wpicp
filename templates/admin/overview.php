@@ -128,7 +128,9 @@ if ( method_exists( 'Wenpai_Admin_UI', 'unlock_gate' ) ) {
 		array(
 			'requires_plugin' => 'wp-china-yes',
 			'feature_title'   => __( '全套白标与全站合规统一诊断', 'wpicp' ),
-			'feature_desc'    => __( '启用文派叶子后隐藏官方外链、收纳至统一文派菜单并汇总备案健康状态；本地备案公示与离线巡检始终免费。', 'wpicp' ),
+			'feature_desc'    => __( '启用文派叶子后解锁全套白标与备案诊断汇总。', 'wpicp' ),
+			'active_desc'     => __( '已联动文派叶子，白标与诊断同步已就绪。', 'wpicp' ),
+			'manage_label'    => __( '打开设置', 'wpicp' ),
 			'whitelabel'      => ! empty( $display['whitelabel'] ),
 		)
 	);

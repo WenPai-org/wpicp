@@ -83,7 +83,7 @@ if ( $wpicp_audit['is_empty'] ) {
 				__( '全站巡检发现 %d 处《广告法》风险表达', 'wpicp' ),
 				$wpicp_scan_hits
 			),
-			'desc'    => __( '建议前往合规巡检页复核修订，或将专有名词加入豁免白名单。', 'wpicp' ),
+			'desc'    => __( '建议在合规巡检页复核修订，或将专有名词加入豁免白名单。', 'wpicp' ),
 			'actions' => array(
 				array(
 					'label'   => __( '查看巡检详情', 'wpicp' ),

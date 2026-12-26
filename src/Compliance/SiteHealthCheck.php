@@ -86,7 +86,7 @@ class SiteHealthCheck {
 				'color' => 'good' === $status ? 'blue' : 'orange',
 			),
 			'description' => '<p>' . esc_html( $desc ) . '</p>',
-			'actions'     => '<p><a href="' . esc_url( $manage_url ) . '">' . esc_html__( '前往文派备案设置', 'wpicp' ) . '</a></p>',
+			'actions'     => '<p><a href="' . esc_url( $manage_url ) . '">' . esc_html__( '打开备案设置', 'wpicp' ) . '</a></p>',
 			'test'        => 'wpicp_filing_completeness',
 		);
 	}
@@ -268,7 +268,7 @@ class SiteHealthCheck {
 				'label'  => __( '前台合规输出通道', 'wpicp' ),
 				'value'  => __( '笔笙画布接管', 'wpicp' ),
 				'state'  => 'ok',
-				'detail' => __( '已通过生态契约向笔笙（Bisheng）页脚合规槽同步资质。', 'wpicp' ),
+				'detail' => __( '已通过生态契约向笔笙页脚合规槽同步资质。', 'wpicp' ),
 			);
 		} else {
 			$checks[] = array(
@@ -296,7 +296,7 @@ class SiteHealthCheck {
 			),
 			array(
 				'id'    => 'wordyeah',
-				'label' => __( '无言（WordYeah）合规', 'wpicp' ),
+				'label' => __( '无言合规', 'wpicp' ),
 				'value' => ! $adlaw_mod
 					? __( '未开启', 'wpicp' )
 					: ( $wy_remote ? $wy_version . ' · api.wpcy.com' : __( '本地内置模式', 'wpicp' ) ),
@@ -304,13 +304,13 @@ class SiteHealthCheck {
 			),
 			array(
 				'id'    => 'wpcy',
-				'label' => __( '文派叶子（WPCY）', 'wpicp' ),
+				'label' => __( '文派叶子', 'wpicp' ),
 				'value' => $wpcy_on ? __( '服务页已协同', 'wpicp' ) : __( '未启用', 'wpicp' ),
 				'state' => $wpcy_on ? 'ok' : '',
 			),
 			array(
 				'id'    => 'bisheng',
-				'label' => __( '笔笙（Bisheng HTML）', 'wpicp' ),
+				'label' => __( '笔笙编辑器', 'wpicp' ),
 				'value' => $bisheng_on ? __( '资质与词库已共享', 'wpicp' ) : __( '待接入', 'wpicp' ),
 				'state' => $bisheng_on ? 'ok' : '',
 			),
@@ -360,7 +360,7 @@ class SiteHealthCheck {
 
 		$overall = $has_bad ? 'bad' : ( $has_warn ? 'warn' : 'ok' );
 		if ( $is_empty ) {
-			$summary = __( '尚未填写 ICP 备案号与主体信息，请前往设置页完成登记。', 'wpicp' );
+			$summary = __( '尚未填写 ICP 备案号与主体信息，请在设置页完成登记。', 'wpicp' );
 		} elseif ( $has_bad ) {
 			$summary = __( '检测到备案编号格式有误，请核对工信部或公安网安备案号。', 'wpicp' );
 		} elseif ( $has_warn ) {

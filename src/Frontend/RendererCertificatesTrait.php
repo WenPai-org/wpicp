@@ -332,7 +332,7 @@ trait RendererCertificatesTrait {
 		}
 
 		if ( empty( $visible ) ) {
-			$out .= '<p class="wpicp-certificates__empty">' . esc_html__( '暂未上传公开展示的电子证照复印件，请前往后台「设置 → 备案 → 证照徽章」上传。', 'wpicp' ) . '</p>';
+			$out .= '<p class="wpicp-certificates__empty">' . esc_html__( '暂未上传公开展示的电子证照复印件，请在后台「设置 → 备案 → 证照徽章」上传。', 'wpicp' ) . '</p>';
 		} else {
 			if ( $show_filters && '' === $only_cat && count( $cat_counts ) > 1 ) {
 				$out .= '<div class="wpicp-certificates__filters" role="group" aria-label="' . esc_attr__( '按证照分类筛选', 'wpicp' ) . '">';

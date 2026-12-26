@@ -118,7 +118,7 @@ if ( $wpicp_subsite_locked ) {
 	$wpicp_net_actions = array();
 	if ( function_exists( 'current_user_can' ) && current_user_can( 'manage_network_options' ) && function_exists( 'network_admin_url' ) ) {
 		$wpicp_net_actions[] = array(
-			'label'   => __( '前往网络管理中心修改', 'wpicp' ),
+			'label'   => __( '打开网络管理', 'wpicp' ),
 			'href'    => network_admin_url( 'settings.php?page=wpicp&tab=badges' ),
 			'variant' => 'primary',
 		);
