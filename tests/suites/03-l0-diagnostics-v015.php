@@ -181,10 +181,11 @@ wpicp_assert(
 	&& false === strpos( $help_normal_html, '浏览更多文派联属插件' )
 	&& false === strpos( $help_normal_html, '生态伙伴插件' )
 	&& false === strpos( $help_normal_html, '文派别名' )
-	&& false === strpos( $help_normal_html, '文派字库' )
+	&& false !== strpos( $help_normal_html, '文派字库' )
+	&& false === strpos( $help_normal_html, '文派日历' )
 	&& false !== strpos( $help_normal_html, '环境与支持信息' )
 	&& false !== strpos( $help_normal_html, 'wpcy.com' ),
-	'Help tab uses unified Wenpai_Admin_UI::help_page() (quick_bar, dotless FAQs, D-54 diagnostics, zero duplicate links), D-53 clean footer, and affiliated_plugins limited to wp-china-yes, wpmind, bisheng'
+	'Help tab uses unified Wenpai_Admin_UI::help_page() (quick_bar, dotless FAQs, D-54 diagnostics, zero duplicate links), D-53 clean footer, and affiliated_plugins limited to Tier 1 wp-china-yes, wpmind, bisheng, wpfonts'
 );
 
 // Apply white-label override with whitelabel=true (no custom URL overrides).

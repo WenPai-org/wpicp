@@ -57,20 +57,16 @@ foreach ( $wpicp_audit['suite'] as $wpicp_item ) {
 $wpicp_core_synced = isset( $wpicp_audit['suite'][0]['state'] ) && 'ok' === $wpicp_audit['suite'][0]['state'];
 $wpicp_probe_bad   = $wpicp_keepalive_on && ! empty( $wpicp_probe_snap ) && empty( $wpicp_probe_snap['ok'] );
 
-if ( $wpicp_audit['is_empty'] ) {
-	$wpicp_lede = __( '尚未登记站点备案号，填写后将自动同步全站页脚并可在设置中按需开启扩展功能。', 'wpicp' );
-} elseif ( $wpicp_probe_bad ) {
-	$wpicp_lede = __( '检测到接入商保活子域名异常，请及时核查 DNS 与服务可达性避免触发取消接入。', 'wpicp' );
-} elseif ( 'bad' === $wpicp_audit['overall_state'] ) {
-	$wpicp_lede = __( '检测到备案号格式异常，请核对后重新保存。', 'wpicp' );
+if ( $wpicp_audit['is_empty'] || $wpicp_probe_bad || 'bad' === $wpicp_audit['overall_state'] ) {
+	$wpicp_lede = '';
 } elseif ( $wpicp_mod_adlaw && $wpicp_scan_hits > 0 ) {
 	$wpicp_lede = sprintf(
 		/* translators: %d: hit count */
-		__( '备案公示正常，最近一次《广告法》巡检发现 %d 处待复核表达。', 'wpicp' ),
+		__( '备案公示正常，最近巡检发现 %d 处待复核。', 'wpicp' ),
 		$wpicp_scan_hits
 	);
 } else {
-	$wpicp_lede = __( '备案公示已启用，单点数据已同步至 WordPress 核心与文派生态。', 'wpicp' );
+	$wpicp_lede = __( '备案公示已启用，数据已同步至全站。', 'wpicp' );
 }
 
 $wpicp_head_actions  = '<div class="wenpai-actions">';
@@ -127,6 +123,16 @@ Wenpai_Admin_Shell::page_head(
 require __DIR__ . '/parts/overview-stats.php';
 require __DIR__ . '/parts/overview-cards.php';
 require __DIR__ . '/parts/overview-preview.php';
+if ( method_exists( 'Wenpai_Admin_UI', 'unlock_gate' ) ) {
+	Wenpai_Admin_UI::unlock_gate(
+		array(
+			'requires_plugin' => 'wp-china-yes',
+			'feature_title'   => __( '全套白标与全站合规统一诊断', 'wpicp' ),
+			'feature_desc'    => __( '启用文派叶子后隐藏官方外链、收纳至统一文派菜单并汇总备案健康状态；本地备案公示与离线巡检始终免费。', 'wpicp' ),
+			'whitelabel'      => ! empty( $display['whitelabel'] ),
+		)
+	);
+}
 ?>
 </div>
 <?php

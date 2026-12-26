@@ -80,7 +80,7 @@ $wpicp_help_groups = array(
 	),
 	array(
 		'title' => __( '接入商合规保活与无言（WordYeah）远程词库', 'wpicp' ),
-		'desc'  => __( '按天/周低频保活探测与 api.wpcy.com 单向词库同步', 'wpicp' ),
+		'desc'  => __( '按天/周低频保活探测与官方云端增量规则同步', 'wpicp' ),
 		'icon'  => 'cloud',
 		'open'  => false,
 		'steps' => array(
@@ -90,7 +90,7 @@ $wpicp_help_groups = array(
 			),
 			array(
 				'title' => __( '无言（WordYeah）合规词库服务', 'wpicp' ),
-				'body'  => __( '《广告法》极限词库与安全复合词由合规品牌无言（WordYeah）持续维护，插件通过 https://api.wpcy.com/wordyeah/v1/ad-law-rules.json 单向拉取规则 JSON 至本地缓存，不回传任何站点文章内容；网络受限时自动回退至内置基础词库。', 'wpicp' ),
+				'body'  => __( '《广告法》极限词库与安全复合词由官方离线词库与云端增量规则持续维护，插件仅单向拉取规则更新至本地缓存，不回传任何站点文章内容；网络受限时自动回退至内置基础词库。', 'wpicp' ),
 			),
 		),
 	),
@@ -138,7 +138,7 @@ $wpicp_diagnostics = Plugin::diagnostics_card();
 Wenpai_Admin_Shell::open( $shell );
 Wenpai_Admin_Shell::page_head(
 	__( '使用帮助', 'wpicp' ),
-	__( '了解备案同步、接入商子域名保活、电子证照水印与无言（WordYeah）合规巡检。', 'wpicp' )
+	__( '备案同步、接入保活与合规巡检指南。', 'wpicp' )
 );
 ?>
 <div class="wenpai-stack">
@@ -158,11 +158,12 @@ if ( method_exists( 'Wenpai_Admin_UI', 'affiliated_plugins' ) ) {
 	Wenpai_Admin_UI::affiliated_plugins(
 		array(
 			'current_slug'    => 'wpicp',
-			'only'            => array( 'wp-china-yes', 'wpmind', 'bisheng' ),
+			'only'            => array( 'wp-china-yes', 'wpmind', 'bisheng', 'wpfonts' ),
 			'synergies'       => array(
-				'wp-china-yes' => __( '提供菜单收纳与品牌白标继承，并在服务页与诊断页汇总站点备案状态。', 'wpicp' ),
-				'wpmind'       => __( '为《广告法》极限词巡检提供站内 AI 语境复核，自动剔除客观事实类误报。', 'wpicp' ),
-				'bisheng'      => __( '页脚直接读取文派备案登记的 ICP 与公安网安备案号，无需重复维护。', 'wpicp' ),
+				'wp-china-yes' => __( '提供菜单收纳、品牌白标与全站备案状态汇总', 'wpicp' ),
+				'wpmind'       => __( '为极限词巡检提供站内 AI 语境误报复核', 'wpicp' ),
+				'bisheng'      => __( '页脚自动读取站点备案号，无需重复维护', 'wpicp' ),
+				'wpfonts'      => __( '为企业官网提供合规中文字体与本地化加载', 'wpicp' ),
 			),
 			'show_all_drawer' => false,
 			'show_partners'   => false,

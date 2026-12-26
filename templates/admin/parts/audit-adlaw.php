@@ -84,16 +84,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 		<div class="wpicp-audit__results" data-wpicp-scan-results>
 			<?php if ( ! $wpicp_has_scan ) : ?>
-				<div class="wpicp-editor__empty">
-					<div class="wpicp-editor__empty-main">
-						<?php echo Wenpai_Admin_UI::tile_html( array( 'icon' => 'shield-check' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- safe kit HTML. ?>
-						<div>
-							<div class="wpicp-editor__empty-title"><?php esc_html_e( '尚未执行全站极限词巡检', 'wpicp' ); ?></div>
-							<div class="wpicp-editor__empty-desc"><?php esc_html_e( '点击右上角「开始全站巡检」，将自动剥离脚本样式并检测文章、页面及站点副标题中的绝对化用语。', 'wpicp' ); ?></div>
-						</div>
-					</div>
-					<span class="meta"><?php esc_html_e( '本地毫秒级离线扫描', 'wpicp' ); ?></span>
-				</div>
+				<?php
+				Wenpai_Admin_UI::empty_state(
+					array(
+						'icon'  => 'shield-check',
+						'title' => __( '尚未执行全站极限词巡检', 'wpicp' ),
+						'desc'  => __( '点击右上角「开始全站巡检」，将在本地毫秒级离线检测文章、页面及副标题中的绝对化用语。', 'wpicp' ),
+					)
+				);
+				?>
 			<?php elseif ( 0 === $wpicp_last_hits ) : ?>
 				<?php
 				Wenpai_Admin_UI::notice(
@@ -127,9 +126,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	endif;
 
 	$wpicp_wy_desc = sprintf(
-		/* translators: 1: endpoint url, 2: sync status, 3: remote count, 4: builtin count */
+		/* translators: 1: data source label, 2: sync status, 3: remote count, 4: builtin count */
 		__( '数据源：%1$s · %2$s（远程 %3$d 条 + 内置 %4$d 条）', 'wpicp' ),
-		WordYeahClient::endpoint_url(),
+		__( '官方离线词库与云端增量规则', 'wpicp' ),
 		'' !== $wpicp_wy_cache['synced_at']
 			? sprintf(
 				/* translators: %s: timestamp */
